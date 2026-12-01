@@ -5,6 +5,28 @@ shared setup on pages 1–10, sprint comparison on pages 15–16, Project 1 on p
 20–29, and finish checklist on pages 55–57. The reduced sprint is not selected:
 streaming, semantic caching, the CI eval gate, and the 100-question gold set stay in scope.
 
+User scope update, 2026-12-01: keep the active corpus to two already-downloaded
+PDFs to simplify the demo and conserve the Groq free-plan allowance. Only BNS 2023
+and the Consumer Protection Act 2019 are selected in [data/manifest.yaml](data/manifest.yaml).
+Broader corpus requirements below are retained as the original backlog; they are
+not prerequisites for this two-document version. No further PDF downloads are
+needed for the current corpus. Downloaded BNSS, BSA and original IT Act files are
+inactive. Supported answers and evaluation questions must match the active corpus;
+questions requiring other laws or RBI directions must receive the not-found response.
+These PDFs are versions of the enacted texts, not a claim of complete current-law coverage.
+
+Groq usage requirements for later implementation: embed and search locally; send
+only relevant retrieved passages, never whole PDFs; enforce a token-counted total
+prompt budget that includes instructions, question, history, context and reserved
+output; cap answer length; bound graph calls, rewrites and regenerations. Cache
+repeated answers and judge calls, serialize live evaluations with --limit 10 during
+development, and respect Retry-After with bounded retries for HTTP 429. A daily
+quota exhaustion must be reported clearly without an indefinite retry loop.
+Keep the original baseline/agentic comparisons; record actual calls and tokens.
+Model selection and numeric token/request budgets remain pending the account's
+actual limits. No free-tier capacity or model availability is assumed.
+Reference: [Groq rate limits](https://console.groq.com/docs/rate-limits).
+
 This record distinguishes implementation, local checks, live checks, and developer
 review. A local test pass does not establish that a live service or evaluation works.
 No metric may be written without the corresponding saved evaluation output.
@@ -24,8 +46,8 @@ No metric may be written without the corresponding saved evaluation output.
       and current Ubuntu home; existing files were not overwritten.
 - [x] Both pre-commit and commit-msg hooks installed; file guards pass.
 - [ ] Developer confirms Git author/committer name and email match GitHub.
-- [ ] Empty public nyaya-sahayak remote created, without initial README or ignores.
-- [ ] Main branch pushed by developer; GitHub CI is green.
+- [x] Empty public nyaya-sahayak remote created, without initial README or ignores.
+- [x] Main branch pushed by developer; GitHub CI is green for be961d9.
 - [ ] LLM provider account and local key; spending control around INR 800/month.
 - [ ] Groq account/key for cheaper routing, grading and comparisons.
 - [ ] Qdrant Cloud URL/key; Langfuse public/secret keys and host.
@@ -63,6 +85,17 @@ the audit patterns or add publication exceptions.
 
 ## Data preparation (developer verification required)
 
+Active two-PDF corpus:
+
+- [x] BNS 2023 downloaded by developer; file present; official URL recorded.
+- [x] Consumer Protection Act 2019 downloaded by developer; file present; official URL recorded.
+- [x] Manifest selects exactly these two files; other downloads remain excluded from ingestion.
+- [ ] Developer spot-checks the PDF contents and later parsed chunks.
+- [ ] Official IPC/BNS correspondence source verified for the mapping table; this
+      can use an official web table and does not require another corpus PDF.
+
+Original full-corpus backlog (deferred by user request):
+
 - [ ] Manually download official PDFs from India Code, RBI and the Gazette into
       ignored `data/raw/`; do not scrape the sites.
 - [ ] Bharatiya Nyaya Sanhita 2023 (BNS).
@@ -94,23 +127,59 @@ the audit patterns or add publication exceptions.
       fastapi, uvicorn, langgraph, langchain-core, openai, ragas, redis, langfuse,
       streamlit. Lockfile saved; hooks installed.
 - [x] `uv sync` and `uv run pytest -q` pass; output recorded below.
-- [ ] Developer checks locally, commits, pushes and confirms green remote CI.
+- [x] Developer checks locally, commits, pushes and confirms green remote CI.
 
 ## Step 2: settings, models, LLM and costs
 
-- [ ] Settings and example variables: OPENAI_API_KEY, GROQ_API_KEY, LLM_MODEL,
+- [x] Settings and example variables: OPENAI_API_KEY, GROQ_API_KEY, LLM_MODEL,
       JUDGE_MODEL, EMBED_MODEL, QDRANT_URL, QDRANT_API_KEY,
       QDRANT_COLLECTION=laws, REDIS_URL, LANGFUSE_PUBLIC_KEY,
       LANGFUSE_SECRET_KEY, LANGFUSE_HOST, TOP_K_RETRIEVE=20, TOP_K_RERANK=5,
       MAX_REWRITES=2; inexpensive configured default model.
-- [ ] Chunk: id, act, year, chapter, section_no, section_title, text, source_url,
+- [x] Chunk: id, act, year, chapter, section_no, section_title, text, source_url,
       page_start; Citation: act, section_no; AskRequest: question, optional top_k;
       AskResponse: answer, citations, sources, route, latency_ms, cost_inr, cached.
-- [ ] Central chat wrapper returns text and usage; model/temperature/response_format
+- [x] Central chat wrapper returns text and usage; model/temperature/response_format
       options; structured chat_json validates Pydantic outputs; tenacity retries.
-- [ ] groq/ prefix routes through the Groq OpenAI-compatible endpoint.
-- [ ] Configurable per-model INR prices per million input/output tokens; cost helper.
-- [ ] Mocked-client tests pass; developer runs live 'Say hi' wrapper check.
+- [x] groq/ prefix routes through the Groq OpenAI-compatible endpoint.
+- [x] Configurable per-model INR prices per million input/output tokens; cost helper.
+- [x] Mocked-client, model, configuration and cost tests pass (27 tests).
+- [x] Developer runs the live 'Say hi' wrapper check.
+- [ ] Developer independently verifies the latest tests.
+
+2026-12-01 live check: the developer received 'Hi!' from Groq with 78 input
+tokens and 16 output tokens. Configured cost was INR 0 using the configured
+free-plan rates. This verifies connectivity, not legal-answer quality or billing.
+
+2026-12-01 implementation: model defaults to groq/openai/gpt-oss-20b, with
+structured JSON-schema requests and local Pydantic validation. Schema support was
+checked against the provider documentation; the greeting check confirmed model
+availability for this account. Every call uses the central wrapper and returns measured
+input/output usage. capture_usage also retains per-model usage for structured
+calls and rejected/truncated completions. Missing usage is an error; an unknown
+price is an error. Configured zero rates represent the selected free-plan setup,
+not a paid-price comparison or measured benchmark.
+
+User budget override: TOP_K_RERANK defaults to 3 instead of the source guide's 5.
+Estimated prompt budget is 2,000 tokens, maximum completion 1,024 tokens including
+any reasoning, and at most two attempts per wrapper call. The cl100k estimate
+includes serialized messages and schemas plus framing allowance; it is not the
+provider tokenizer or an account-wide quota tracker. SDK automatic retries are
+disabled. Retry-After is honored within the configured maximum wait; longer waits
+and explicit daily-quota failures return immediately. Authentication failures do
+not retry. Incomplete responses and invalid JSON fail without extra generation.
+Graph-wide request budgeting and total prompt/output budget enforcement remain
+for integration; this wrapper bounds each individual call.
+
+Use `uv run python scripts/check_llm.py --config-only` to check that a key loads
+without contacting a provider. To run the guide's live greeting check, omit
+`--config-only`; this sends a small request and prints the answer, token usage and
+configured cost. Run from the project root so the local .env can be found. Local
+configuration is left untouched, ignored by Git, and never included in output.
+
+References: [provider compatibility](https://console.groq.com/docs/openai),
+[models](https://console.groq.com/docs/models),
+[structured output support](https://console.groq.com/docs/structured-outputs).
 
 ## Step 3: parsing and section-aware chunking
 
@@ -384,3 +453,11 @@ Ubuntu shell ran as root. Added this repository's exact Linux path to that user'
 global safe.directory configuration and verified Git status and whitespace checks.
 Connected origin to https://github.com/HarshSrivastava77/nyaya-sahayak.git.
 Staging, committing and pushing remain developer actions.
+
+2026-12-01: Repaired Ubuntu's default login: WSL registration pointed to missing
+UID 1000, while the developer account sriva exists at UID 1001. Set the default
+user to sriva through WSL's management command. Copied the existing Python 3.11.18
+runtime to /opt/nyaya-python and repointed the virtual environment with
+--allow-existing, preserving installed packages. Configured the normal account's
+repository trust and Windows credential helper, and installed its shared global
+rules. Existing source files, downloaded PDFs and local credentials were preserved.
