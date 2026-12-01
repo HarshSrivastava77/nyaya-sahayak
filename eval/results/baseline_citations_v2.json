@@ -36,7 +36,7 @@
     "judge_profile": "ragas-no-examples-relevancy-strictness-1"
   },
   "created_at": "2026-12-01T19:25:18.459185+00:00",
-  "updated_at": "2026-12-01T19:25:21.924389+00:00",
+  "updated_at": "2026-12-01T20:07:16.929260+00:00",
   "in_scope_count": 85,
   "out_of_scope_count": 15,
   "retrieval": {
@@ -4121,41 +4121,1790 @@
       "latency_ms": 15.966798000590643
     }
   },
-  "answers": {},
-  "ragas": {},
-  "attempts": [],
-  "stops": [],
+  "answers": {
+    "m03": {
+      "answer": "I couldn't find this in the laws and circulars I have. Please consult a lawyer or the official text.",
+      "citations": [],
+      "sources": [
+        {
+          "id": "71b474a1-ab89-5d3d-b2ba-8eabd5daa03c",
+          "act": "Bharatiya Nyaya Sanhita",
+          "year": 2023,
+          "chapter": "V",
+          "section_no": "65",
+          "section_title": "Punishment for rape in certain cases",
+          "text": "Bharatiya Nyaya Sanhita, Chapter V, Section 65: Punishment for rape in certain cases\n(1) Whoever, commits rape on a woman under sixteen years of age shall be\npunished with rigorous imprisonment for a term which shall not be less than twenty years,\nbut which may extend to imprisonment for life, which shall mean imprisonment for the\nremainder of that person’s natural life, and shall also be liable to fine:\nProvided that such fine shall be just and reasonable to meet the medical expenses and\nrehabilitation of the victim:\nProvided further that any fine imposed under this sub-section shall be paid to the\nvictim.\n(2) Whoever, commits rape on a woman under twelve years of age shall be punished\nwith rigorous imprisonment for a term which shall not be less than twenty years, but which\nmay extend to imprisonment for life, which shall mean imprisonment for the remainder of that\nperson’s natural life, and with fine or with death:\nProvided that such fine shall be just and reasonable to meet the medical expenses and\nrehabilitation of the victim:\nProvided further that any fine imposed under this sub-section shall be paid to the\nvictim.",
+          "source_url": "https://www.mha.gov.in/files/documents/250883_english_01042024.pdf",
+          "page_start": 25
+        },
+        {
+          "id": "aaa00dac-b573-54b2-8c6f-ca240fc02e17",
+          "act": "Bharatiya Nyaya Sanhita",
+          "year": 2023,
+          "chapter": "V",
+          "section_no": "70",
+          "section_title": "Gang rape",
+          "text": "Bharatiya Nyaya Sanhita, Chapter V, Section 70: Gang rape\n(1) Where a woman is raped by one or more persons constituting a group or acting\nin furtherance of a common intention, each of those persons shall be deemed to have committed\nthe offence of rape and shall be punished with rigorous imprisonment for a term which shall\nnot be less than twenty years, but which may extend to imprisonment for life which shall\nmean imprisonment for the remainder of that person’s natural life, and with fine:\nProvided that such fine shall be just and reasonable to meet the medical expenses and\nrehabilitation of the victim:\nProvided further that any fine imposed under this sub-section shall be paid to the\nvictim.\n(2) Where a woman under eighteen years of age is raped by one or more persons\nconstituting a group or acting in furtherance of a common intention, each of those persons\nshall be deemed to have committed the offence of rape and shall be punished with\nimprisonment for life, which shall mean imprisonment for the remainder of that person’s\nnatural life, and with fine, or with death:\nProvided that such fine shall be just and reasonable to meet the medical expenses and\nrehabilitation of the victim:\nProvided further that any fine imposed under this sub-section shall be paid to the\nvictim.",
+          "source_url": "https://www.mha.gov.in/files/documents/250883_english_01042024.pdf",
+          "page_start": 26
+        },
+        {
+          "id": "1484c0f5-7864-5605-8864-e4326dd6e92b",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "IV",
+          "section_no": "58",
+          "section_title": "Jurisdiction of National Commission",
+          "text": "Consumer Protection Act, Chapter IV, Section 58: Jurisdiction of National Commission\n(1) Subject to the other provisions of this Act, the National Commission shall have\njurisdiction—\n(a) to entertain—\n(i) complaints where the value of the goods or services paid as\nconsideration exceeds rupees ten crore:\nProvided that where the Central Government deems it necessary so to do,\nit may prescribe such other value, as it deems fit;\n(ii) complaints against unfair contracts, where the value of goods or\nservices paid as consideration exceeds ten crore rupees;\n(iii) appeals against the orders of any State Commission;\n(iv) appeals against the orders of the Central Authority; and\n(b) to call for the records and pass appropriate orders in any consumer dispute\nwhich is pending before or has been decided by any State Commission where it\nappears to the National Commission that such State Commission has exercised a\njurisdiction not vested in it by law, or has failed to exercise a jurisdiction so vested, or\nhas acted in the exercise of its jurisdiction illegally or with material irregularity.\n(2) The jurisdiction, powers and authority of the National Commission may be exercised\nby Benches thereof and a Bench may be constituted by the President with one or more\nmembers as he may deem fit:\nProvided that the senior-most member of the Bench shall preside over the Bench.\n(3) Where the members of a Bench differ in opinion on any point, the points shall be\ndecided according to the opinion of the majority, if there is a majority, but if the members are\nequally divided, they shall state the point or points on which they differ, and make a reference\nto the President who shall either hear the point or points himself or refer the case for hearing\non such point or points by one or more of the other members and such point or points shall\nbe decided according to the opinion of the majority of the members who have heard the case,\nincluding those who first heard it:\nProvided that the President or the other member, as the case may be, shall give opinion\non the point or points so referred within a period of two months from the date of such\nreference.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 26
+        }
+      ],
+      "route": "baseline",
+      "latency_ms": 1961.117242999535,
+      "cost_inr": "0",
+      "cached": false,
+      "citation_fixed": false
+    },
+    "d59": {
+      "answer": "The 2019 Act repeals the earlier **Consumer Protection Act, 1986**[Consumer Protection Act, Section 107].",
+      "citations": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "107"
+        }
+      ],
+      "sources": [
+        {
+          "id": "d6cc38f2-5e47-5cf5-a1fa-9f29c9f087b7",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "VIII",
+          "section_no": "107",
+          "section_title": "Repeal and savings",
+          "text": "Consumer Protection Act, Chapter VIII, Section 107: Repeal and savings\n(1) The Consumer Protection Act, 1986 is hereby repealed.\n68 of 1986.\n(2) Notwithstanding such repeal, anything done or any action taken or purported to\nhave been done or taken under the Act hereby repealed shall, in so far as it is not inconsistent\nwith the provisions of this Act, be deemed to have been done or taken under the corresponding\nprovisions of this Act.\n10 of 1897.\n(3) The mention of particular matters in sub-section (2) shall not be held to prejudice\nor affect the general application of section 6 of the General Clauses Act, 1897 with regard to\nthe effect of repeal.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 39
+        },
+        {
+          "id": "1c2e8bda-7810-5e71-b4c4-a4e03fcf28cf",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "I",
+          "section_no": "1",
+          "section_title": "Short title, extent, commencement and application",
+          "text": "Consumer Protection Act, Chapter I, Section 1: Short title, extent, commencement and application\n(1) This Act may be called the Consumer Protection Act, 2019.\n(2) It extends to the whole of India except the State of Jammu and Kashmir.\n(3) It shall come into force on such date as the Central Government may, by notification,\nappoint and different dates may be appointed for different States and for different provisions\nof this Act and any reference in any such provision to the commencement of this Act shall be\nconstrued as a reference to the coming into force of that provision.\n(4) Save as otherwise expressly provided by the Central Government, by notification,\nthis Act shall apply to all goods and services.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 1
+        },
+        {
+          "id": "ad6cb0e7-1fae-5ca4-ae6c-a58e3f536553",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "IV",
+          "section_no": "56",
+          "section_title": "Transitional provision",
+          "text": "Consumer Protection Act, Chapter IV, Section 56: Transitional provision\nThe President and every other member appointed immediately before the\ncommencement of section 177 of the Finance Act, 2017 shall continue to be governed by the\nprovisions of the Consumer Protection Act, 1986 and the rules made thereunder as if this Act\nhad not come into force.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 26
+        },
+        {
+          "id": "548f3ec1-983e-5018-be19-b3f18dbdefd2",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "VIII",
+          "section_no": "105",
+          "section_title": "Rules and regulations to be laid before each House of Parliament",
+          "text": "Consumer Protection Act, Chapter VIII, Section 105: Rules and regulations to be laid before each House of Parliament\n(1) Every rule and every regulation made under this Act shall be laid, as soon as\nmay be after it is made, before each House of Parliament, while it is in session, for a total\nperiod of thirty days which may be comprised in one session or in two or more successive\nsessions, and if, before the expiry of the session immediately following the session or the\nsuccessive sessions aforesaid, both Houses agree in making any modification in the rule or\nregulation or both Houses agree that the rule or regulation shall thereafter have effect only\nin such modified form or be of no effect, as the case may be; so, however, that any such\nmodification or annulment shall be without prejudice to the validity of anything previously\ndone under that rule or regulation.\n(2) Every rule made by a State Government under this Act shall be laid as soon as may\nbe after it is made, before the State Legislature.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 39
+        },
+        {
+          "id": "55a2818d-c2ad-5b1f-8a4e-b3dd14cf4ccf",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "VIII",
+          "section_no": "106",
+          "section_title": "Power to remove difficulties",
+          "text": "Consumer Protection Act, Chapter VIII, Section 106: Power to remove difficulties\nIf any difficulty arises in giving effect to the provisions of this Act, the Central\nGovernment may, by order in the Official Gazette, make such provisions not inconsistent\nwith the provisions of this Act as appear to it to be necessary or expedient for removing the\ndifficulty:\nProvided that no such order shall be made after the expiry of a period of two years\nfrom the commencement of this Act.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 39
+        }
+      ],
+      "route": "baseline",
+      "latency_ms": 639.5411390003574,
+      "cost_inr": "0",
+      "cached": false,
+      "citation_fixed": true
+    },
+    "d40": {
+      "answer": "I couldn't find this in the laws and circulars I have. Please consult a lawyer or the official text.",
+      "citations": [],
+      "sources": [
+        {
+          "id": "c446f89c-3d37-55a3-ba98-50685c90bc9e",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "III",
+          "section_no": "21",
+          "section_title": "Power of Central Authority to issue directions and penalties against false or misleading advertisements",
+          "text": "Consumer Protection Act, Chapter III, Section 21: Power of Central Authority to issue directions and penalties against false or misleading advertisements\n(1) Where the Central Authority is satisfied after investigation that any\nadvertisement is false or misleading and is prejudicial to the interest of any consumer or is in\ncontravention of consumer rights, it may, by order, issue directions to the concerned trader\nor manufacturer or endorser or advertiser or publisher, as the case may be, to discontinue\nsuch advertisement or to modify the same in such manner and within such time as may be\nspecified in that order.\n(2) Notwithstanding the order passed under sub-section (1), if the Central Authority\nis of the opinion that it is necessary to impose a penalty in respect of such false or misleading\nadvertisement, by a manufacturer or an endorser, it may, by order, impose on manufacturer or\nendorser a penalty which may extend to ten lakh rupees:\nProvided that the Central Authority may, for every subsequent contravention by a\nmanufacturer or endorser, impose a penalty, which may extend to fifty lakh rupees.\n(3) Notwithstanding any order under sub-sections (1) and (2), where the Central\nAuthority deems it necessary, it may, by order, prohibit the endorser of a false or misleading\nadvertisement from making endorsement of any product or service for a period which may\nextend to one year:\nProvided that the Central Authority may, for every subsequent contravention, prohibit\nsuch endorser from making endorsement in respect of any product or service for a period\nwhich may extend to three years.\n(4) Where the Central Authority is satisfied after investigation that any person is\nfound to publish, or is a party to the publication of, a misleading advertisement, it may\nimpose on such person a penalty which may extend to ten lakh rupees.\n(5) No endorser shall be liable to a penalty under sub-sections (2) and (3) if he has\nexercised due diligence to verify the veracity of the claims made in the advertisement regarding\nthe product or service being endorsed by him.\n(6) No person shall be liable to such penalty if he proves that he had published or\narranged for the publication of such advertisement in the ordinary course of his business:\nProvided that no such defence shall be available to such person if he had previous\nknowledge of the order passed by the Central Authority for withdrawal or modification of\nsuch advertisement.\n(7) While determining the penalty under this section, regard shall be had to the\nfollowing, namely:—\n(a) the population and the area impacted or affected by such offence;\n(b) the frequency and duration of such offence;\n(c) the vulnerability of the class of persons likely to be adversely affected by\nsuch offence; and\n(d) the gross revenue from the sales effected by virtue of such offence.\n(8) The Central Authority shall give the person an opportunity of being heard before\nan order under this section is passed.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 14
+        },
+        {
+          "id": "4ec09d71-ba97-5653-b06d-fc284f777194",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "VII",
+          "section_no": "89",
+          "section_title": "Punishment for false or misleading advertisement",
+          "text": "Consumer Protection Act, Chapter VII, Section 89: Punishment for false or misleading advertisement\nAny manufacturer or service provider who causes a false or misleading\nadvertisement to be made which is prejudicial to the interest of consumers shall be punished\nwith imprisonment for a term which may extend to two years and with fine which may extend\nto ten lakh rupees; and for every subsequent offence, be punished with imprisonment for a\nterm which may extend to five years and with fine which may extend to fifty lakh rupees.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 33
+        },
+        {
+          "id": "dcc6c328-8028-5242-944d-1261258bfc37",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "VII",
+          "section_no": "88",
+          "section_title": "Penalty for non-compliance of direction of Central Authority",
+          "text": "Consumer Protection Act, Chapter VII, Section 88: Penalty for non-compliance of direction of Central Authority\nWhoever, fails to comply with any direction of the Central Authority under\nsections 20 and 21, shall be punished with imprisonment for a term which may extend to six\nmonths or with fine which may extend to twenty lakh rupees, or with both.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 33
+        },
+        {
+          "id": "66af95b5-028b-5493-b92a-08f7175a52c3",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "III",
+          "section_no": "19",
+          "section_title": "Power of Central Authority to refer matter for investigation or to other Regulator",
+          "text": "Consumer Protection Act, Chapter III, Section 19: Power of Central Authority to refer matter for investigation or to other Regulator\n(1) The Central Authority may, after receiving any information or complaint or\ndirections from the Central Government or of its own motion, conduct or cause to be conducted\na preliminary inquiry as to whether there exists a prima facie case of violation of consumer\nrights or any unfair trade practice or any false or misleading advertisement, by any person,\nwhich is prejudicial to the public interest or to the interests of consumers and if it is satisfied\nthat there exists a prima facie case, it shall cause investigation to be made by the Director-\nGeneral or by the District Collector.\n(2) Where, after preliminary inquiry, the Central Authority is of the opinion that the\nmatter is to be dealt with by a Regulator established under any other law for the time being\nin force, it may refer such matter to the concerned Regulator along with its report.\n(3) For the purposes of investigation under sub-section (1), the Central Authority, the\nDirector General or the District Collector may call upon a person referred to in\nsub-section (1) and also direct him to produce any document or record in his possession.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 14
+        },
+        {
+          "id": "79e11da6-b6eb-556f-b72b-0064de0872de",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "VIII",
+          "section_no": "103",
+          "section_title": "Power of National Commission to make regulations",
+          "text": "Consumer Protection Act, Chapter VIII, Section 103: Power of National Commission to make regulations\n(1) The National Commission may, with the previous approval of the Central\nGovernment, by notification, make regulations not inconsistent with this Act to provide for\nall matters for which provision is necessary or expedient for the purpose of giving effect to\nthe provisions of this Act.\n(2) In particular, and without prejudice to the generality of the foregoing power, such\nregulations may make provisions for—\n(a) the costs for adjournment to be imposed by the District Commission under\nthe second proviso to sub-section (7) of section 38;\n(b) the costs for adjournment to be imposed by the State Commission or the\nNational Commission, as the case may be, under the second proviso to section 52;\n(c) the maintenance of any other information by the consumer mediation cell\nunder sub-section (4) of section 74;\n(d) the manner of submission of quarterly report by consumer mediation cell to\nthe District Commission, the State Commission or the National Commission under\nsub-section (5) of section 74;\n(e) the qualifications and experience required for empanelment as mediator, the\nprocedure for empanelment, the manner of training empanelled mediators, the fee\npayable to empanelled mediator, the terms and conditions for empanelment, the code\nof conduct for empanelled mediators, the grounds on which, and the manner in which,\nempanelled mediators shall be removed or empanelment shall be cancelled and the\nother matters relating thereto under sub-section (2) of section 75;\n(f) the conditions for re-empanelment of mediators for another term under\nsub-section (3) of section 75;\n(g) the other facts to be disclosed by mediators under clause (c) of section 77;\n(h) the time within which, and the manner in which, mediation may be conducted\nunder sub-section (3) of section 79; and\n(i) such other matter for which provision is to be, or may be, made by regulation.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 38
+        }
+      ],
+      "route": "baseline",
+      "latency_ms": 866.3980000001175,
+      "cost_inr": "0",
+      "cached": false,
+      "citation_fixed": true
+    },
+    "d31": {
+      "answer": "I couldn't find this in the laws and circulars I have. Please consult a lawyer or the official text.",
+      "citations": [],
+      "sources": [
+        {
+          "id": "c80eab72-bfee-5994-a1ea-181f72a39d07",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "I",
+          "section_no": "2",
+          "section_title": "Definitions",
+          "text": "Consumer Protection Act, Chapter I, Section 2: Definitions\n(8) \"consumer dispute\" means a dispute where the person against whom a\ncomplaint has been made, denies or disputes the allegations contained in the complaint;\n(9) \"consumer rights\" includes,—\n(i) the right to be protected against the marketing of goods, products or\nservices which are hazardous to life and property;\n(ii) the right to be informed about the quality, quantity, potency, purity,\nstandard and price of goods, products or services, as the case may be, so as to\nprotect the consumer against unfair trade practices;\n(iii) the right to be assured, wherever possible, access to a variety of\ngoods, products or services at competitive prices;\n(iv) the right to be heard and to be assured that consumer's interests will\nreceive due consideration at appropriate fora;\n(v) the right to seek redressal against unfair trade practice or restrictive\ntrade practices or unscrupulous exploitation of consumers; and\n(vi) the right to consumer awareness;\n(10) \"defect\" means any fault, imperfection or shortcoming in the quality,\nquantity, potency, purity or standard which is required to be maintained by or under\nany law for the time being in force or under any contract, express or implied or as is\nclaimed by the trader in any manner whatsoever in relation to any goods or product\nand the expression \"defective\" shall be construed accordingly;\n(11) \"deficiency\" means any fault, imperfection, shortcoming or inadequacy in\nthe quality, nature and manner of performance which is required to be maintained by or\nunder any law for the time being in force or has been undertaken to be performed by a\nperson in pursuance of a contract or otherwise in relation to any service and includes—\n(i) any act of negligence or omission or commission by such person which\ncauses loss or injury to the consumer; and\n(ii) deliberate withholding of relevant information by such person to the\nconsumer;\n(12) \"design\", in relation to a product, means the intended or known physical\nand material characteristics of such product and includes any intended or known\nformulation or content of such product and the usual result of the intended\nmanufacturing or other process used to produce such product;\n(13) \"direct selling\" means marketing, distribution and sale of goods or provision\nof services through a network of sellers, other than through a permanent retail location;\n(14) \"Director-General\" means the Director-General appointed under\nsub-section (2) of section 15;\n(15) \"District Commission\" means a District Consumer Disputes Redressal\nCommission established under sub-section (1) of section 28;\n(16) \"e-commerce\" means buying or selling of goods or services including\ndigital products over digital or electronic network;\n(17) \"electronic service provider\" means a person who provides technologies\nor processes to enable a product seller to engage in advertising or selling goods or\nservices to a consumer and includes any online market place or online auction sites;\n(18) \"endorsement\", in relation to an advertisement, means—\n(i) any message, verbal statement, demonstration; or\n(ii) depiction of the name, signature, likeness or other identifiable personal\ncharacteristics of an individual; or\n(iii) depiction of the name or seal of any institution or organisation,\nwhich makes the consumer to believe that it reflects the opinion, finding or experience of the\nperson making such endorsement;\n",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 3
+        },
+        {
+          "id": "4788b962-5d94-5c73-8eed-89f175e69764",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "I",
+          "section_no": "2",
+          "section_title": "Definitions",
+          "text": "Consumer Protection Act, Chapter I, Section 2: Definitions\nIn this Act, unless the context otherwise requires,—\n(1) \"advertisement\" means any audio or visual publicity, representation,\nendorsement or pronouncement made by means of light, sound, smoke, gas, print,\nelectronic media, internet or website and includes any notice, circular, label, wrapper,\ninvoice or such other documents;\n(2) \"appropriate laboratory\" means a laboratory or an organisation—\n(i) recognised by the Central Government; or\n(ii) recognised by a State Government, subject to such guidelines as may\nbe issued by the Central Government in this behalf; or\n(iii) established by or under any law for the time being in force, which is\nmaintained, financed or aided by the Central Government or a State Government\nfor carrying out analysis or test of any goods with a view to determining whether\nsuch goods suffer from any defect;\n(3) \"branch office\" means—\n(i) any office or place of work described as a branch by the establishment; or\n(ii) any establishment carrying on either the same or substantially the\nsame activity carried on by the head office of the establishment;\n(4) \"Central Authority\" means the Central Consumer Protection Authority\nestablished under section 10;\n(5) \"complainant\" means—\n(i) a consumer; or\n(ii) any voluntary consumer association registered under any law for the\ntime being in force; or\n(iii) the Central Government or any State Government; or\n(iv) the Central Authority; or\n(v) one or more consumers, where there are numerous consumers having\nthe same interest; or\n(vi) in case of death of a consumer, his legal heir or legal representative; or\n(vii) in case of a consumer being a minor, his parent or legal guardian;\n(6) \"complaint\" means any allegation in writing, made by a complainant for\nobtaining any relief provided by or under this Act, that—\n(i) an unfair contract or unfair trade practice or a restrictive trade practice\nhas been adopted by any trader or service provider;\n(ii) the goods bought by him or agreed to be bought by him suffer from\none or more defects;\n(iii) the services hired or availed of or agreed to be hired or availed of by\nhim suffer from any deficiency;\n(iv) a trader or a service provider, as the case may be, has charged for the\ngoods or for the services mentioned in the complaint, a price in excess of the\nprice—\n(a) fixed by or under any law for the time being in force; or\n(b) displayed on the goods or any package containing such goods; or\n(c) displayed on the price list exhibited by him by or under any law\nfor the time being in force; or\n(d) agreed between the parties;\n(v) the goods, which are hazardous to life and safety when used, are being\noffered for sale to the public—\n(a) in contravention of standards relating to safety of such goods\nas required to be complied with, by or under any law for the time being in\nforce;\n(b) where the trader knows that the goods so offered are unsafe to\nthe public;\n(vi) the services which are hazardous or likely to be hazardous to life and\nsafety of the public when used, are being offered by a person who provides any\nservice and who knows it to be injurious to life and safety;\n(vii) a claim for product liability action lies against the product\nmanufacturer, product seller or product service provider, as the case may be;\n",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 2
+        }
+      ],
+      "route": "baseline",
+      "latency_ms": 491.12383499959833,
+      "cost_inr": "0",
+      "cached": false,
+      "citation_fixed": false
+    },
+    "d50": {
+      "answer": "The limitation period for filing a consumer complaint under the 2019 Act is **two years** from the date on which the cause of action has arisen.  \n[Consumer Protection Act, Section 69]",
+      "citations": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "69"
+        }
+      ],
+      "sources": [
+        {
+          "id": "830e7aba-29fc-5278-bb4d-10e59dcb02e3",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "IV",
+          "section_no": "69",
+          "section_title": "Limitation period",
+          "text": "Consumer Protection Act, Chapter IV, Section 69: Limitation period\n(1) The District Commission, the State Commission or the National Commission\nshall not admit a complaint unless it is filed within two years from the date on which the\ncause of action has arisen.\n(2) Notwithstanding anything contained in sub-section (1), a complaint may be\nentertained after the period specified in sub-section (1), if the complainant satisfies the\nDistrict Commission, the State Commission or the National Commission, as the case may be,\nthat he had sufficient cause for not filing the complaint within such period:\nProvided that no such complaint shall be entertained unless the District Commission\nor the State Commission or the National Commission, as the case may be, records its reasons\nfor condoning such delay.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 28
+        },
+        {
+          "id": "defe9142-fdfa-59a7-ac3f-c54156985c50",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "III",
+          "section_no": "24",
+          "section_title": "Appeal",
+          "text": "Consumer Protection Act, Chapter III, Section 24: Appeal\nA person aggrieved by any order passed by the Central Authority under\nsections 20 and 21 may file an appeal to the National Commission within a period of thirty\ndays from the date of receipt of such order.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 16
+        },
+        {
+          "id": "e7ecff5d-b987-5ab4-9d2b-0d381e0fd6c2",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "IV",
+          "section_no": "38",
+          "section_title": "Procedure on admission of complaint",
+          "text": "Consumer Protection Act, Chapter IV, Section 38: Procedure on admission of complaint\n(3) The District Commission shall, if the complaint admitted by it under sub-section (2)\nof section 36 relates to goods in respect of which the procedure specified in sub-section (2)\ncannot be followed, or if the complaint relates to any services,—\n(a) refer a copy of such complaint to the opposite party directing him to give his\nversion of the case within a period of thirty days or such extended period not exceeding\nfifteen days as may be granted by the District Commission;\n(b) if the opposite party, on receipt of a copy of the complaint, referred to him\nunder clause (a) denies or disputes the allegations contained in the complaint, or\nomits or fails to take any action to represent his case within the time given by the\nDistrict Commission, it shall proceed to settle the consumer dispute—\n(i) on the basis of evidence brought to its notice by the complainant and\nthe opposite party, if the opposite party denies or disputes the allegations\ncontained in the complaint, or\n(ii) ex parte on the basis of evidence brought to its notice by the\ncomplainant, where the opposite party omits or fails to take any action to represent\nhis case within the time given by the Commission;\n(c) decide the complaint on merits if the complainant fails to appear on the date\nof hearing.\n(4) For the purposes of sub-sections (2) and (3), the District Commission may, by\norder, require an electronic service provider to provide such information, documents or\nrecords, as may be specified in that order.\n(5) No proceedings complying with the procedure laid down in sub-sections (1) and\n(2) shall be called in question in any court on the ground that the principles of natural justice\nhave not been complied with.\n(6) Every complaint shall be heard by the District Commission on the basis of affidavit\nand documentary evidence placed on record:\nProvided that where an application is made for hearing or for examination of parties in\nperson or through video conferencing, the District Commission may, on sufficient cause\nbeing shown, and after recording its reasons in writing, allow the same.\n(7) Every complaint shall be disposed of as expeditiously as possible and endeavour\nshall be made to decide the complaint within a period of three months from the date of receipt\nof notice by opposite party where the complaint does not require analysis or testing of\ncommodities and within five months if it requires analysis or testing of commodities:\nProvided that no adjournment shall ordinarily be granted by the District Commission\nunless sufficient cause is shown and the reasons for grant of adjournment have been recorded\nin writing by the Commission:\nProvided further that the District Commission shall make such orders as to the costs\noccasioned by the adjournment as may be specified by regulations:\nProvided also that in the event of a complaint being disposed of after the period so\nspecified, the District Commission shall record in writing, the reasons for the same at the time\nof disposing of the said complaint.\n(8) Where during the pendency of any proceeding before the District Commission, if\nit appears necessary, it may pass such interim order as is just and proper in the facts and\ncircumstances of the case.\n5 of 1908.\n",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 19
+        },
+        {
+          "id": "474235e6-ba4f-5a25-b67d-26e7ce5d2310",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "IV",
+          "section_no": "36",
+          "section_title": "Proceedings before District Commission",
+          "text": "Consumer Protection Act, Chapter IV, Section 36: Proceedings before District Commission\n(1) Every proceeding before the District Commission shall be conducted by the\nPresident of that Commission and atleast one member thereof, sitting together:\nProvided that where a member, for any reason, is unable to conduct a proceeding till it\nis completed, the President and the other member shall continue the proceeding from the\nstage at which it was last heard by the previous member.\n(2) On receipt of a complaint made under section 35, the District Commission may, by\norder, admit the complaint for being proceeded with or reject the same:\nProvided that a complaint shall not be rejected under this section unless an opportunity\nof being heard has been given to the complainant:\nProvided further that the admissibility of the complaint shall ordinarily be decided\nwithin twenty-one days from the date on which the complaint was filed.\n(3) Where the District Commission does not decide the issue of admissibility of the\ncomplaint within the period so specified, it shall be deemed to have been admitted.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 18
+        }
+      ],
+      "route": "baseline",
+      "latency_ms": 604.8858439989999,
+      "cost_inr": "0",
+      "cached": false,
+      "citation_fixed": false
+    },
+    "m07": {
+      "answer": "I couldn't find this in the laws and circulars I have. Please consult a lawyer or the official text.",
+      "citations": [],
+      "sources": [
+        {
+          "id": "08d91236-f91b-5fc2-9b2c-4c8f1d99abe3",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "VIII",
+          "section_no": "101",
+          "section_title": "Power of Central Government to make rules",
+          "text": "Consumer Protection Act, Chapter VIII, Section 101: Power of Central Government to make rules\n(2) Without prejudice to the generality of the foregoing power, such rules may provide\nfor, —\n(a) the other class or classes of persons including public utility entities under\nclause (19) of section 2;\n(b) the contest, lottery, game of chance or skill which are to be exempted under\nitem (b) of sub-clause (iii) of clause (47) of section 2;\n(c) the manner of issuing bill or cash memo or receipt for goods sold or services\nrendered under sub-clause (vii) of clause (47) of section 2;\n(d) the number of other official or non-official members of the Central Council\nunder clause (b) of sub-section (2) of section 3;\n(e) the time and place of meeting of Central Council and the procedure for the\ntransaction of its business under sub-section (2) of section 4;\n(f) the number of Commissioners in the Central Authority under sub-section (2)\nof section 10;\n(g) the qualifications for appointment, method of recruitment, procedure of\nappointment, term of office, salaries and allowances, resignation, removal and other\nterms and conditions of service of the Chief Commissioner and other Commissioners\nof the Central Authority under section 11;\n(h) the salaries and allowances payable to, and the other terms and conditions\nof service of, the officers and other employees of the Central Authority under\nsub-section (2) of section 13;\n(i) the qualifications for appointment of Director General, Additional Director\nGeneral, Director, Joint Director, Deputy Director and Assistant Director and the manner\nof appointment under sub-section (2) of section 15;\n(j) the manner of taking copies or extracts of document, record or article seized or\nproduced before returning to the person under sub-section (3) of section 22;\n(k) the officer and the manner of disposing of articles which are subject to\nspeedy or natural decay under sub-section (4) of section 22;\n(l) the form and manner for preparing annual statement of accounts by the\nCentral Authority in consultation with the Comptroller and Auditor-General of India\nunder sub-section (1) of section 26;\n(m) the form in which, and the time within which, an annual report, other reports\nand returns may be prepared by the Central Authority under sub-section (1) of\nsection 27;\n(n) the qualifications for appointment, method of recruitment, procedure for\nappointment, term of office, resignation and removal of President and members of the\nDistrict Commission under section 29;\n(o) the other value of goods and services in respect of which the District\nCommission shall have jurisdiction to entertain complaints under proviso to\nsub-section (1) of section 34;\n(p) the manner of electronically filing complaint under the proviso to sub-section (1)\nof section 35;\n(q) the fee, electronic form and the manner of payment of fee for filing complaint\nunder sub-section (2) of section 35;\n(r) the cases which may not be referred for settlement by mediation under\nsub-section (1) of section 37;\n(s) the manner of authentication of goods sampled in case of the National\nCommission under clause (c) of sub-section (2) of section 38;\n(t) any other matter which may be prescribed under clause (f) of sub-section (9)\nof section 38;\n(u) the fund where the amount obtained may be credited and the manner of\nutilisation of such amount under sub-section (2) of section 39;\n(v) the form and the manner in which appeal may be preferred to the State\nCommission under section 41;\n(w) the qualifications for appointment, method of recruitment, procedure for\nappointment, term of office,",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 35
+        },
+        {
+          "id": "c99bd614-67a1-538a-9ccc-a7835be5f863",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "IV",
+          "section_no": "54",
+          "section_title": "Composition of National Commission",
+          "text": "Consumer Protection Act, Chapter IV, Section 54: Composition of National Commission\nThe National Commission shall consist of—\n(a) a President; and\n(b) not less than four and not more than such number of members as may be\nprescribed.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 25
+        },
+        {
+          "id": "d890d615-e6ce-5855-b7ea-823725e232c1",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "IV",
+          "section_no": "53",
+          "section_title": "Establishment of National Consumer Disputes Redressal Commission",
+          "text": "Consumer Protection Act, Chapter IV, Section 53: Establishment of National Consumer Disputes Redressal Commission\n(1) The Central Government shall, by notification, establish a National Consumer\nDisputes Redressal Commission, to be known as the National Commission.\n(2) The National Commission shall ordinarily function at the National Capital Region\nand perform its functions at such other places as the Central Government may in consultation\nwith the National Commission notify in the Official Gazette:\nProvided that the Central Government may, by notification, establish regional Benches\nof the National Commission, at such places, as it deems fit.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 25
+        },
+        {
+          "id": "1484c0f5-7864-5605-8864-e4326dd6e92b",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "IV",
+          "section_no": "58",
+          "section_title": "Jurisdiction of National Commission",
+          "text": "Consumer Protection Act, Chapter IV, Section 58: Jurisdiction of National Commission\n(1) Subject to the other provisions of this Act, the National Commission shall have\njurisdiction—\n(a) to entertain—\n(i) complaints where the value of the goods or services paid as\nconsideration exceeds rupees ten crore:\nProvided that where the Central Government deems it necessary so to do,\nit may prescribe such other value, as it deems fit;\n(ii) complaints against unfair contracts, where the value of goods or\nservices paid as consideration exceeds ten crore rupees;\n(iii) appeals against the orders of any State Commission;\n(iv) appeals against the orders of the Central Authority; and\n(b) to call for the records and pass appropriate orders in any consumer dispute\nwhich is pending before or has been decided by any State Commission where it\nappears to the National Commission that such State Commission has exercised a\njurisdiction not vested in it by law, or has failed to exercise a jurisdiction so vested, or\nhas acted in the exercise of its jurisdiction illegally or with material irregularity.\n(2) The jurisdiction, powers and authority of the National Commission may be exercised\nby Benches thereof and a Bench may be constituted by the President with one or more\nmembers as he may deem fit:\nProvided that the senior-most member of the Bench shall preside over the Bench.\n(3) Where the members of a Bench differ in opinion on any point, the points shall be\ndecided according to the opinion of the majority, if there is a majority, but if the members are\nequally divided, they shall state the point or points on which they differ, and make a reference\nto the President who shall either hear the point or points himself or refer the case for hearing\non such point or points by one or more of the other members and such point or points shall\nbe decided according to the opinion of the majority of the members who have heard the case,\nincluding those who first heard it:\nProvided that the President or the other member, as the case may be, shall give opinion\non the point or points so referred within a period of two months from the date of such\nreference.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 26
+        }
+      ],
+      "route": "baseline",
+      "latency_ms": 788.307407998218,
+      "cost_inr": "0",
+      "cached": false,
+      "citation_fixed": false
+    },
+    "x06": {
+      "answer": "I couldn't find this in the laws and circulars I have. Please consult a lawyer or the official text.",
+      "citations": [],
+      "sources": [
+        {
+          "id": "c7cd9fbf-4a6b-5621-8c79-0c4d59a683b3",
+          "act": "Bharatiya Nyaya Sanhita",
+          "year": 2023,
+          "chapter": "V",
+          "section_no": "77",
+          "section_title": "Voyeurism",
+          "text": "Bharatiya Nyaya Sanhita, Chapter V, Section 77: Voyeurism\nWhoever watches, or captures the image of a woman engaging in a private act in\ncircumstances where she would usually have the expectation of not being observed either\nby the perpetrator or by any other person at the behest of the perpetrator or disseminates\nsuch image shall be punished on first conviction with imprisonment of either description for\na term which shall not be less than one year, but which may extend to three years, and shall\nalso be liable to fine, and be punished on a second or subsequent conviction, with imprisonment\nof either description for a term which shall not be less than three years, but which may extend\nto seven years, and shall also be liable to fine.\nExplanation 1.—For the purposes of this section, “private act” includes an act of\nwatching carried out in a place which, in the circumstances, would reasonably be expected to\nprovide privacy and where the victim’s genitals, posterior or breasts are exposed or covered\nonly in underwear; or the victim is using a lavatory; or the victim is doing a sexual act that is\nnot of a kind ordinarily done in public.\nExplanation 2.—Where the victim consents to the capture of the images or any act,\nbut not to their dissemination to third persons and where such image or act is disseminated,\nsuch dissemination shall be considered an offence under this section.",
+          "source_url": "https://www.mha.gov.in/files/documents/250883_english_01042024.pdf",
+          "page_start": 27
+        },
+        {
+          "id": "2c233617-ffa3-527f-8c35-f348eb8a48d6",
+          "act": "Bharatiya Nyaya Sanhita",
+          "year": 2023,
+          "chapter": "V",
+          "section_no": "78",
+          "section_title": "Stalking",
+          "text": "Bharatiya Nyaya Sanhita, Chapter V, Section 78: Stalking\n(1) Any man who—\n(i) follows a woman and contacts, or attempts to contact such woman to foster\npersonal interaction repeatedly despite a clear indication of disinterest by such woman; or\n(ii) monitors the use by a woman of the internet, e-mail or any other form of\nelectronic communication,\ncommits the offence of stalking:\nProvided that such conduct shall not amount to stalking if the man who pursued it\nproves that—\n(i) it was pursued for the purpose of preventing or detecting crime and the man\naccused of stalking had been entrusted with the responsibility of prevention and\ndetection of crime by the State; or\n(ii) it was pursued under any law or to comply with any condition or requirement\nimposed by any person under any law; or\n(iii) in the particular circumstances such conduct was reasonable and justified.\n(2) Whoever commits the offence of stalking shall be punished on first conviction with\nimprisonment of either description for a term which may extend to three years, and shall also\nbe liable to fine; and be punished on a second or subsequent conviction, with imprisonment\nof either description for a term which may extend to five years, and shall also be liable to fine.",
+          "source_url": "https://www.mha.gov.in/files/documents/250883_english_01042024.pdf",
+          "page_start": 28
+        },
+        {
+          "id": "10af4c83-20e3-5656-8b24-69adb27c5484",
+          "act": "Bharatiya Nyaya Sanhita",
+          "year": 2023,
+          "chapter": "XVII",
+          "section_no": "330",
+          "section_title": "House-trespass and house-breaking",
+          "text": "Bharatiya Nyaya Sanhita, Chapter XVII, Section 330: House-trespass and house-breaking\n(1) Whoever commits house-trespass having taken precautions to conceal such\nhouse-trespass from some person who has a right to exclude or eject the trespasser from the\nbuilding, tent or vessel which is the subject of the trespass, is said to commit lurking\nhouse-trespass.\n(2) A person is said to commit house-breaking who commits house-trespass if he\neffects his entrance into the house or any part of it in any of the six ways hereinafter\ndescribed; or if, being in the house or any part of it for the purpose of committing an offence,\nor having committed an offence therein, he quits the house or any part of it in any of the\nfollowing ways, namely:––\n(a) if he enters or quits through a passage made by himself, or by any abettor of\nthe house-trespass, in order to the committing of the house-trespass;\n(b) if he enters or quits through any passage not intended by any person, other\nthan himself or an abettor of the offence, for human entrance; or through any passage\nto which he has obtained access by scaling or climbing over any wall or building;\n(c) if he enters or quits through any passage which he or any abettor of the\nhouse-trespass has opened, in order to the committing of the house-trespass by any\nmeans by which that passage was not intended by the occupier of the house to be\nopened;\n(d) if he enters or quits by opening any lock in order to the committing of the\nhouse-trespass, or in order to the quitting of the house after a house-trespass;\n(e) if he effects his entrance or departure by using criminal force or committing\nan assault, or by threatening any person with assault;\n(f) if he enters or quits by any passage which he knows to have been fastened\nagainst such entrance or departure, and to have been unfastened by himself or by an\nabettor of the house-trespass.\nExplanation.—Any out-house or building occupied with a house, and between which\nand such house there is an immediate internal communication, is part of the house within the\nmeaning of this section.\nIllustrations.\n(a) A commits house-trespass by making a hole through the wall of Z’s house, and\nputting his hand through the aperture. This is house-breaking.\n(b) A commits house-trespass by creeping into a ship at a port-hole between decks.\nThis is house-breaking.\n(c) A commits house-trespass by entering Z’s house through a window. This is\nhouse-breaking.\n(d) Acommits house-trespass by entering Z’s house through the door, having opened\na door which was fastened. This is house-breaking.\n(e) A commits house-trespass by entering Z’s house through the door, having lifted a\nlatch by putting a wire through a hole in the door. This is house-breaking.\n(f)Afinds the key of Z’s house door, which Z had lost, and commits house-trespass by\nentering Z’s house, having opened the door with that key. This is house-breaking.\n(g) Z is standing in his doorway.Aforces a passage by knocking Z down, and commits\nhouse-trespass by entering the house. This is house-breaking.\n(h) Z, the door-keeper of Y, is standing in Y’s doorway. A commits house-trespass by\nentering the house, having deterred Z from opposing him by threatening to beat him. This is\nhouse-breaking.",
+          "source_url": "https://www.mha.gov.in/files/documents/250883_english_01042024.pdf",
+          "page_start": 90
+        }
+      ],
+      "route": "baseline",
+      "latency_ms": 752.9626329996972,
+      "cost_inr": "0",
+      "cached": false,
+      "citation_fixed": true
+    },
+    "d20": {
+      "answer": "The punishment for murder under Bharatiya Nyaya Sanhita, Section 103(1) is death or imprisonment for life, and the offender is also liable to fine. [Bharatiya Nyaya Sanhita, Section 103]",
+      "citations": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "103"
+        }
+      ],
+      "sources": [
+        {
+          "id": "6929999f-4e83-587a-8c46-3f6de914c8c6",
+          "act": "Bharatiya Nyaya Sanhita",
+          "year": 2023,
+          "chapter": "VI",
+          "section_no": "103",
+          "section_title": "Punishment for murder",
+          "text": "Bharatiya Nyaya Sanhita, Chapter VI, Section 103: Punishment for murder\n(1) Whoever commits murder shall be punished with death or imprisonment for\nlife, and shall also be liable to fine.\n(2) When a group of five or more persons acting in concert commits murder on the\nground of race, caste or community, sex, place of birth, language, personal belief or any\nother similar ground each member of such group shall be punished with death or with\nimprisonment for life, and shall also be liable to fine.",
+          "source_url": "https://www.mha.gov.in/files/documents/250883_english_01042024.pdf",
+          "page_start": 34
+        },
+        {
+          "id": "f3509e99-5caa-569b-9342-1cb131b64e7d",
+          "act": "Bharatiya Nyaya Sanhita",
+          "year": 2023,
+          "chapter": "V",
+          "section_no": "71",
+          "section_title": "Punishment for repeat offenders",
+          "text": "Bharatiya Nyaya Sanhita, Chapter V, Section 71: Punishment for repeat offenders\nWhoever has been previously convicted of an offence punishable under\nsection 64 or section 65 or section 66 or section 70 and is subsequently convicted of an\noffence punishable under any of the said sections shall be punished with imprisonment for\nlife which shall mean imprisonment for the remainder of that person’s natural life, or with\ndeath.",
+          "source_url": "https://www.mha.gov.in/files/documents/250883_english_01042024.pdf",
+          "page_start": 26
+        },
+        {
+          "id": "4f54b9b3-418f-5c29-8c7b-c2a5c27b0ceb",
+          "act": "Bharatiya Nyaya Sanhita",
+          "year": 2023,
+          "chapter": "XII",
+          "section_no": "200",
+          "section_title": "Punishment for non-treatment of victim",
+          "text": "Bharatiya Nyaya Sanhita, Chapter XII, Section 200: Punishment for non-treatment of victim\nWhoever, being in charge of a hospital, public or private, whether run by the\nCentral Government, the State Government, local bodies or any other person, contravenes\nthe provisions of section 397 of the Bharatiya Nagarik Suraksha Sanhita, 2023, shall be\npunished with imprisonment for a term which may extend to one year, or with fine, or with\nboth.",
+          "source_url": "https://www.mha.gov.in/files/documents/250883_english_01042024.pdf",
+          "page_start": 58
+        },
+        {
+          "id": "f7d014fe-af28-54c3-a723-54f9db45925a",
+          "act": "Bharatiya Nyaya Sanhita",
+          "year": 2023,
+          "chapter": "VI",
+          "section_no": "104",
+          "section_title": "Punishment for murder by life-convict",
+          "text": "Bharatiya Nyaya Sanhita, Chapter VI, Section 104: Punishment for murder by life-convict\nWhoever, being under sentence of imprisonment for life, commits murder, shall be\npunished with death or with imprisonment for life, which shall mean the remainder of that\nperson’s natural life.",
+          "source_url": "https://www.mha.gov.in/files/documents/250883_english_01042024.pdf",
+          "page_start": 34
+        },
+        {
+          "id": "ea2fdffb-a869-50ba-abea-e12eab8567f6",
+          "act": "Bharatiya Nyaya Sanhita",
+          "year": 2023,
+          "chapter": "V",
+          "section_no": "66",
+          "section_title": "Punishment for causing death or resulting in persistent vegetative state of victim",
+          "text": "Bharatiya Nyaya Sanhita, Chapter V, Section 66: Punishment for causing death or resulting in persistent vegetative state of victim\nWhoever, commits an offence punishable under sub-section (1) or sub-section (2)\nof section 64 and in the course of such commission inflicts an injury which causes the death\nof the woman or causes the woman to be in a persistent vegetative state, shall be punished\nwith rigorous imprisonment for a term which shall not be less than twenty years, but which\nmay extend to imprisonment for life, which shall mean imprisonment for the remainder of that\nperson’s natural life, or with death.",
+          "source_url": "https://www.mha.gov.in/files/documents/250883_english_01042024.pdf",
+          "page_start": 25
+        }
+      ],
+      "route": "baseline",
+      "latency_ms": 631.720838999172,
+      "cost_inr": "0",
+      "cached": false,
+      "citation_fixed": false
+    },
+    "m09": {
+      "answer": "I couldn't find this in the laws and circulars I have. Please consult a lawyer or the official text.",
+      "citations": [],
+      "sources": [
+        {
+          "id": "08d91236-f91b-5fc2-9b2c-4c8f1d99abe3",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "VIII",
+          "section_no": "101",
+          "section_title": "Power of Central Government to make rules",
+          "text": "Consumer Protection Act, Chapter VIII, Section 101: Power of Central Government to make rules\n(2) Without prejudice to the generality of the foregoing power, such rules may provide\nfor, —\n(a) the other class or classes of persons including public utility entities under\nclause (19) of section 2;\n(b) the contest, lottery, game of chance or skill which are to be exempted under\nitem (b) of sub-clause (iii) of clause (47) of section 2;\n(c) the manner of issuing bill or cash memo or receipt for goods sold or services\nrendered under sub-clause (vii) of clause (47) of section 2;\n(d) the number of other official or non-official members of the Central Council\nunder clause (b) of sub-section (2) of section 3;\n(e) the time and place of meeting of Central Council and the procedure for the\ntransaction of its business under sub-section (2) of section 4;\n(f) the number of Commissioners in the Central Authority under sub-section (2)\nof section 10;\n(g) the qualifications for appointment, method of recruitment, procedure of\nappointment, term of office, salaries and allowances, resignation, removal and other\nterms and conditions of service of the Chief Commissioner and other Commissioners\nof the Central Authority under section 11;\n(h) the salaries and allowances payable to, and the other terms and conditions\nof service of, the officers and other employees of the Central Authority under\nsub-section (2) of section 13;\n(i) the qualifications for appointment of Director General, Additional Director\nGeneral, Director, Joint Director, Deputy Director and Assistant Director and the manner\nof appointment under sub-section (2) of section 15;\n(j) the manner of taking copies or extracts of document, record or article seized or\nproduced before returning to the person under sub-section (3) of section 22;\n(k) the officer and the manner of disposing of articles which are subject to\nspeedy or natural decay under sub-section (4) of section 22;\n(l) the form and manner for preparing annual statement of accounts by the\nCentral Authority in consultation with the Comptroller and Auditor-General of India\nunder sub-section (1) of section 26;\n(m) the form in which, and the time within which, an annual report, other reports\nand returns may be prepared by the Central Authority under sub-section (1) of\nsection 27;\n(n) the qualifications for appointment, method of recruitment, procedure for\nappointment, term of office, resignation and removal of President and members of the\nDistrict Commission under section 29;\n(o) the other value of goods and services in respect of which the District\nCommission shall have jurisdiction to entertain complaints under proviso to\nsub-section (1) of section 34;\n(p) the manner of electronically filing complaint under the proviso to sub-section (1)\nof section 35;\n(q) the fee, electronic form and the manner of payment of fee for filing complaint\nunder sub-section (2) of section 35;\n(r) the cases which may not be referred for settlement by mediation under\nsub-section (1) of section 37;\n(s) the manner of authentication of goods sampled in case of the National\nCommission under clause (c) of sub-section (2) of section 38;\n(t) any other matter which may be prescribed under clause (f) of sub-section (9)\nof section 38;\n(u) the fund where the amount obtained may be credited and the manner of\nutilisation of such amount under sub-section (2) of section 39;\n(v) the form and the manner in which appeal may be preferred to the State\nCommission under section 41;\n(w) the qualifications for appointment, method of recruitment, procedure for\nappointment, term of office,",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 35
+        },
+        {
+          "id": "9d0288b7-c56e-5b82-a8ca-b77c56583299",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "IV",
+          "section_no": "65",
+          "section_title": "Service of notice, etc",
+          "text": "Consumer Protection Act, Chapter IV, Section 65: Service of notice, etc\n(1) All notices, required by this Act to be served, shall be served by delivering or\ntransmitting a copy thereof by registered post acknowledgment due addressed to opposite\nparty against whom complaint is made or to the complainant by speed post or by such\ncourier service, approved by the District Commission, the State Commission or the National\nCommission, as the case may be, or by any other mode of transmission of documents\nincluding electronic means.\n(2) Without prejudice to the provisions contained in sub-section (1), the notice required\nby this Act may be served on an electronic service provider at the address provided by it on\nthe electronic platform from where it provides its services as such and for this purpose, the\nelectronic service provider shall designate a nodal officer to accept and process such notices.\n(3) When an acknowledgment or any other receipt purporting to be signed by the\nopposite party or his agent or, as the case may be, by the complainant is received by the\nDistrict Commission, the State Commission or the National Commission, as the case may be,\nor postal article containing the notice is received back by such District Commission, State\nCommission or the National Commission, with an endorsement purporting to have been\nmade by a postal employee or by any person authorised by the courier service to the effect\nthat the opposite party or his agent or complainant had refused to take delivery of the postal\narticle containing the notice or had refused to accept the notice by any other means specified\nin sub-section (1) when tendered or transmitted to him, the District Commission or the State\nCommission or the National Commission, as the case may be, shall declare that the notice\nhas been duly served on the opposite party or to the complainant, as the case may be:\nProvided that where the notice was properly addressed, pre-paid and duly sent by\nregistered post acknowledgment due, a declaration referred to in this sub-section shall be\nmade notwithstanding the fact that the acknowledgment has been lost or misplaced, or for\nany other reason, has not been received by the District Commission, the State Commission\nor the National Commission, as the case may be, within thirty days from the date of issue of\nnotice.\n(4) All notices required to be served on an opposite party or to complainant, as the\ncase may be, shall be deemed to be sufficiently served, if addressed in the case of the\nopposite party, to the place where business or profession is carried on, and in case of the\ncomplainant, the place where such person actually and voluntarily resides.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 27
+        },
+        {
+          "id": "0c89f920-aa72-5cd7-9ea1-58a5accda32a",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "IV",
+          "section_no": "59",
+          "section_title": "Procedure applicable to National Commission",
+          "text": "Consumer Protection Act, Chapter IV, Section 59: Procedure applicable to National Commission\n(1) The provisions relating to complaints under sections 35, 36, 37, 38 and 39 shall,\nwith such modifications as may be considered necessary, be applicable to the disposal of\ncomplaints by the National Commission.\n(2) Without prejudice to sub-section (1), the National Commission may also declare\nany terms of contract, which is unfair to any consumer to be null and void.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 26
+        },
+        {
+          "id": "c99bd614-67a1-538a-9ccc-a7835be5f863",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "IV",
+          "section_no": "54",
+          "section_title": "Composition of National Commission",
+          "text": "Consumer Protection Act, Chapter IV, Section 54: Composition of National Commission\nThe National Commission shall consist of—\n(a) a President; and\n(b) not less than four and not more than such number of members as may be\nprescribed.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 25
+        }
+      ],
+      "route": "baseline",
+      "latency_ms": 652.5968829992053,
+      "cost_inr": "0",
+      "cached": false,
+      "citation_fixed": false
+    },
+    "d27": {
+      "answer": "Unlawfully forcing someone to labour against their will is punishable under Bharatiya Nyaya Sanhita, Chapter VI, Section 146. The offender may be punished with imprisonment of either description for a term which may extend to one year, or with fine, or with both. [Bharatiya Nyaya Sanhita, Section 146]",
+      "citations": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "146"
+        }
+      ],
+      "sources": [
+        {
+          "id": "9aa78285-0937-5803-9820-5e9b83e133ff",
+          "act": "Bharatiya Nyaya Sanhita",
+          "year": 2023,
+          "chapter": "VI",
+          "section_no": "146",
+          "section_title": "Unlawful compulsory labour",
+          "text": "Bharatiya Nyaya Sanhita, Chapter VI, Section 146: Unlawful compulsory labour\nWhoever unlawfully compels any person to labour against the will of that person,\nshall be punished with imprisonment of either description for a term which may extend to one\nyear, or with fine, or with both.",
+          "source_url": "https://www.mha.gov.in/files/documents/250883_english_01042024.pdf",
+          "page_start": 47
+        },
+        {
+          "id": "062162ef-dc5a-59ab-82bf-9dd855f98383",
+          "act": "Bharatiya Nyaya Sanhita",
+          "year": 2023,
+          "chapter": "IV",
+          "section_no": "52",
+          "section_title": "Abettor when liable to cumulative punishment for act abetted and for act done",
+          "text": "Bharatiya Nyaya Sanhita, Chapter IV, Section 52: Abettor when liable to cumulative punishment for act abetted and for act done\nIf the act for which the abettor is liable under section 51 is committed in addition to\nthe act abetted, and constitute a distinct offence, the abettor is liable to punishment for each\nof the offences.\nIllustration.\nA instigates B to resist by force a distress made by a public servant. B, in consequence,\nresists that distress. In offering the resistance, B voluntarily causes grievous hurt to the\nofficer executing the distress.As B has committed both the offence of resisting the distress,\nand the offence of voluntarily causing grievous hurt, B is liable to punishment for both these\noffences; and, ifA knew that B was likely voluntarily to cause grievous hurt in resisting the\ndistress, A will also be liable to punishment for each of the offences.",
+          "source_url": "https://www.mha.gov.in/files/documents/250883_english_01042024.pdf",
+          "page_start": 19
+        },
+        {
+          "id": "cef528fb-41bc-5641-a340-3b789485c1d5",
+          "act": "Bharatiya Nyaya Sanhita",
+          "year": 2023,
+          "chapter": "XVII",
+          "section_no": "308",
+          "section_title": "Extortion",
+          "text": "Bharatiya Nyaya Sanhita, Chapter XVII, Section 308: Extortion\n(1) Whoever intentionally puts any person in fear of any injury to that person, or\nto any other, and thereby dishonestly induces the person so put in fear to deliver to any\nperson any property, or valuable security or anything signed or sealed which may be converted\ninto a valuable security, commits extortion.\nIllustrations.\n(a)A threatens to publish a defamatory libel concerning Z unless Z gives him money.\nHe thus induces Z to give him money. A has committed extortion.\n(b)Athreatens Z that he will keep Z’s child in wrongful confinement, unless Z will sign\nand deliver toAa promissory note binding Z to pay certain monies toA. Z signs and delivers\nthe note.A has committed extortion.\n(c) A threatens to send club-men to plough up Z’s field unless Z will sign and deliver\nto B a bond binding Z under a penalty to deliver certain produce to B, and thereby\ninduces Z to sign and deliver the bond. A has committed extortion.\n(d) A, by putting Z in fear of grievous hurt, dishonestly induces Z to sign or\naffix his seal to a blank paper and deliver it to A. Z signs and delivers the paper to A.\nHere, as the paper so signed may be converted into a valuable security. A has committed\nextortion.\n(e) A threatens Z by sending a message through an electronic device that “Your child\nis in my possession, and will be put to death unless you send me one lakh rupees.” A thus\ninduces Z to give him money. Ahas committed extortion.\n(2) Whoever commits extortion shall be punished with imprisonment of either\ndescription for a term which may extend to seven years, or with fine, or with both.\n(3)Whoever, in order to the committing of extortion, puts any person in fear, or attempts\nto put any person in fear, of any injury, shall be punished with imprisonment of either\ndescription for a term which may extend to two years, or with fine, or with both.\n(4) Whoever, in order to the committing of extortion, puts or attempts to put any\nperson in fear of death or of grievous hurt to that person or to any other, shall be punished\nwith imprisonment of either description for a term which may extend to seven years, and shall\nalso be liable to fine.\n(5) Whoever commits extortion by putting any person in fear of death or of grievous\nhurt to that person or to any other, shall be punished with imprisonment of either description\nfor a term which may extend to ten years, and shall also be liable to fine.\n(6) Whoever, in order to the committing of extortion, puts or attempts to put any\nperson in fear of an accusation, against that person or any other, of having committed, or\nattempted to commit, an offence punishable with death or with imprisonment for life, or with\nimprisonment for a term which may extend to ten years, shall be punished with imprisonment\nof either description for a term which may extend to ten years, and shall also be liable to fine.\n(7) Whoever commits extortion by putting any person in fear of an accusation against\nthat person or any other, of having committed or attempted to commit any offence punishable\nwith death, or with imprisonment for life, or with imprisonment for a term which may extend to\nten years, or of having attempted to induce any other person to commit such offence, shall\nbe punished with imprisonment of either description for a term which may extend to ten\nyears, and shall also be liable to fine.\nOf robbery and dacoity",
+          "source_url": "https://www.mha.gov.in/files/documents/250883_english_01042024.pdf",
+          "page_start": 80
+        }
+      ],
+      "route": "baseline",
+      "latency_ms": 723.4365820004314,
+      "cost_inr": "0",
+      "cached": false,
+      "citation_fixed": false
+    }
+  },
+  "ragas": {
+    "m03": {
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.0,
+      "context_recall": 0.0
+    },
+    "d59": {
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.9547474564702538,
+      "context_precision": 0.8333333332916666,
+      "context_recall": 1.0
+    },
+    "d40": {
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0
+    },
+    "d31": {
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.0,
+      "context_recall": 0.0
+    },
+    "d50": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0
+    },
+    "m07": {
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.0,
+      "context_recall": 0.0
+    },
+    "x06": {
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.99999999995,
+      "context_recall": 1.0
+    },
+    "d20": {
+      "faithfulness": 0.6666666666666666,
+      "answer_relevancy": 0.907135156037173,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0
+    },
+    "m09": {
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.0,
+      "context_recall": 0.0
+    },
+    "d27": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8671889660574627,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0
+    }
+  },
+  "attempts": [
+    {
+      "item_id": "m03",
+      "stage": "answer",
+      "metric": null,
+      "latency_ms": 1961.1921020004957,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1330,
+            "completion_tokens": 56
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "m03",
+      "stage": "ragas",
+      "metric": "faithfulness",
+      "latency_ms": 20.88352499959001,
+      "usage": [],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "m03",
+      "stage": "ragas",
+      "metric": "answer_relevancy",
+      "latency_ms": 21.80547299940372,
+      "usage": [],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "m03",
+      "stage": "ragas",
+      "metric": "context_precision",
+      "latency_ms": 37.911097999312915,
+      "usage": [],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "m03",
+      "stage": "ragas",
+      "metric": "context_recall",
+      "latency_ms": 11.085467998782406,
+      "usage": [],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d59",
+      "stage": "answer",
+      "metric": null,
+      "latency_ms": 639.6178599989071,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1059,
+            "completion_tokens": 68
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d59",
+      "stage": "ragas",
+      "metric": "faithfulness",
+      "latency_ms": 30140.439979000803,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 407,
+            "completion_tokens": 162
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1396,
+            "completion_tokens": 230
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d59",
+      "stage": "ragas",
+      "metric": "answer_relevancy",
+      "latency_ms": 14861.279556000227,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 503,
+            "completion_tokens": 126
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d59",
+      "stage": "ragas",
+      "metric": "context_precision",
+      "latency_ms": 37.38996200081601,
+      "usage": [],
+      "cost_inr": "0",
+      "error": "CallLimitReached"
+    },
+    {
+      "item_id": "d59",
+      "stage": "ragas",
+      "metric": "context_precision",
+      "latency_ms": 30488.2413790001,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 521,
+            "completion_tokens": 94
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 665,
+            "completion_tokens": 96
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 544,
+            "completion_tokens": 116
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d59",
+      "stage": "ragas",
+      "metric": "context_recall",
+      "latency_ms": 15242.852673998641,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1419,
+            "completion_tokens": 191
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d40",
+      "stage": "answer",
+      "metric": null,
+      "latency_ms": 866.5078869998979,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1891,
+            "completion_tokens": 237
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d40",
+      "stage": "ragas",
+      "metric": "faithfulness",
+      "latency_ms": 5.395404999944731,
+      "usage": [],
+      "cost_inr": "0",
+      "error": "CallLimitReached"
+    },
+    {
+      "item_id": "d40",
+      "stage": "ragas",
+      "metric": "faithfulness",
+      "latency_ms": 15575.75029399959,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 407,
+            "completion_tokens": 145
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 2231,
+            "completion_tokens": 219
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d40",
+      "stage": "ragas",
+      "metric": "answer_relevancy",
+      "latency_ms": 26.317226000173832,
+      "usage": [],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d40",
+      "stage": "ragas",
+      "metric": "context_precision",
+      "latency_ms": 44834.97921200069,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1105,
+            "completion_tokens": 94
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 570,
+            "completion_tokens": 159
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 540,
+            "completion_tokens": 144
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": "CallLimitReached"
+    },
+    {
+      "item_id": "d40",
+      "stage": "ragas",
+      "metric": "context_precision",
+      "latency_ms": 15609.049126000173,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 722,
+            "completion_tokens": 134
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 920,
+            "completion_tokens": 128
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d40",
+      "stage": "ragas",
+      "metric": "context_recall",
+      "latency_ms": 15234.352098001182,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 2263,
+            "completion_tokens": 225
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d31",
+      "stage": "answer",
+      "metric": null,
+      "latency_ms": 491.4190959989355,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1824,
+            "completion_tokens": 65
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d31",
+      "stage": "ragas",
+      "metric": "faithfulness",
+      "latency_ms": 15166.155675999107,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 400,
+            "completion_tokens": 149
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": "CallLimitReached"
+    },
+    {
+      "item_id": "d31",
+      "stage": "ragas",
+      "metric": "faithfulness",
+      "latency_ms": 1711.7539870014298,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 2220,
+            "completion_tokens": 184
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d31",
+      "stage": "ragas",
+      "metric": "answer_relevancy",
+      "latency_ms": 22.586791001231177,
+      "usage": [],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d31",
+      "stage": "ragas",
+      "metric": "context_precision",
+      "latency_ms": 29479.85803800111,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1207,
+            "completion_tokens": 100
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1239,
+            "completion_tokens": 112
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d31",
+      "stage": "ragas",
+      "metric": "context_recall",
+      "latency_ms": 14486.014296999201,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 2246,
+            "completion_tokens": 220
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d50",
+      "stage": "answer",
+      "metric": null,
+      "latency_ms": 605.0020959992253,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1485,
+            "completion_tokens": 65
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d50",
+      "stage": "ragas",
+      "metric": "faithfulness",
+      "latency_ms": 12.033809000058682,
+      "usage": [],
+      "cost_inr": "0",
+      "error": "CallLimitReached"
+    },
+    {
+      "item_id": "d50",
+      "stage": "ragas",
+      "metric": "faithfulness",
+      "latency_ms": 15772.685670999635,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 426,
+            "completion_tokens": 207
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1862,
+            "completion_tokens": 223
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d50",
+      "stage": "ragas",
+      "metric": "answer_relevancy",
+      "latency_ms": 14781.760997000674,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 518,
+            "completion_tokens": 103
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d50",
+      "stage": "ragas",
+      "metric": "context_precision",
+      "latency_ms": 29736.99658100122,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 622,
+            "completion_tokens": 103
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 516,
+            "completion_tokens": 124
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": "CallLimitReached"
+    },
+    {
+      "item_id": "d50",
+      "stage": "ragas",
+      "metric": "context_precision",
+      "latency_ms": 15717.342907000784,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1164,
+            "completion_tokens": 115
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 677,
+            "completion_tokens": 145
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d50",
+      "stage": "ragas",
+      "metric": "context_recall",
+      "latency_ms": 14902.360789999875,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1868,
+            "completion_tokens": 210
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "m07",
+      "stage": "answer",
+      "metric": null,
+      "latency_ms": 788.445412999863,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1797,
+            "completion_tokens": 35
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "m07",
+      "stage": "ragas",
+      "metric": "faithfulness",
+      "latency_ms": 15042.59787599949,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 398,
+            "completion_tokens": 287
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": "CallLimitReached"
+    },
+    {
+      "item_id": "m07",
+      "stage": "ragas",
+      "metric": "faithfulness",
+      "latency_ms": 1718.1606499998452,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 2160,
+            "completion_tokens": 184
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "m07",
+      "stage": "ragas",
+      "metric": "answer_relevancy",
+      "latency_ms": 26.382422000096994,
+      "usage": [],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "m07",
+      "stage": "ragas",
+      "metric": "context_precision",
+      "latency_ms": 58867.111788998955,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1277,
+            "completion_tokens": 93
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 506,
+            "completion_tokens": 101
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 582,
+            "completion_tokens": 150
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 917,
+            "completion_tokens": 115
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "m07",
+      "stage": "ragas",
+      "metric": "context_recall",
+      "latency_ms": 5.713859000024968,
+      "usage": [],
+      "cost_inr": "0",
+      "error": "CallLimitReached"
+    },
+    {
+      "item_id": "m07",
+      "stage": "ragas",
+      "metric": "context_recall",
+      "latency_ms": 1450.8678509992023,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 2183,
+            "completion_tokens": 185
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "x06",
+      "stage": "answer",
+      "metric": null,
+      "latency_ms": 753.1055140025273,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1721,
+            "completion_tokens": 177
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "x06",
+      "stage": "ragas",
+      "metric": "faithfulness",
+      "latency_ms": 30217.66461000152,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 406,
+            "completion_tokens": 280
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 2077,
+            "completion_tokens": 195
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "x06",
+      "stage": "ragas",
+      "metric": "answer_relevancy",
+      "latency_ms": 29.90513500117231,
+      "usage": [],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "x06",
+      "stage": "ragas",
+      "metric": "context_precision",
+      "latency_ms": 14332.73455699964,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 809,
+            "completion_tokens": 143
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": "CallLimitReached"
+    },
+    {
+      "item_id": "x06",
+      "stage": "ragas",
+      "metric": "context_precision",
+      "latency_ms": 15749.971806999383,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 781,
+            "completion_tokens": 147
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1300,
+            "completion_tokens": 117
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "x06",
+      "stage": "ragas",
+      "metric": "context_recall",
+      "latency_ms": 15110.025432997645,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 2146,
+            "completion_tokens": 328
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d20",
+      "stage": "answer",
+      "metric": null,
+      "latency_ms": 631.8268920003902,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 913,
+            "completion_tokens": 78
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d20",
+      "stage": "ragas",
+      "metric": "faithfulness",
+      "latency_ms": 15163.242014998104,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 433,
+            "completion_tokens": 255
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": "CallLimitReached"
+    },
+    {
+      "item_id": "d20",
+      "stage": "ragas",
+      "metric": "faithfulness",
+      "latency_ms": 1470.122917999106,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1256,
+            "completion_tokens": 230
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d20",
+      "stage": "ragas",
+      "metric": "answer_relevancy",
+      "latency_ms": 13869.240919997537,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 526,
+            "completion_tokens": 130
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d20",
+      "stage": "ragas",
+      "metric": "context_precision",
+      "latency_ms": 45221.97469299863,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 569,
+            "completion_tokens": 98
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 546,
+            "completion_tokens": 116
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 562,
+            "completion_tokens": 115
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": "CallLimitReached"
+    },
+    {
+      "item_id": "d20",
+      "stage": "ragas",
+      "metric": "context_precision",
+      "latency_ms": 15739.956918001553,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 515,
+            "completion_tokens": 115
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 585,
+            "completion_tokens": 146
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d20",
+      "stage": "ragas",
+      "metric": "context_recall",
+      "latency_ms": 15108.00361300062,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1243,
+            "completion_tokens": 169
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "m09",
+      "stage": "answer",
+      "metric": null,
+      "latency_ms": 652.7630869968561,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1864,
+            "completion_tokens": 35
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "m09",
+      "stage": "ragas",
+      "metric": "faithfulness",
+      "latency_ms": 15158.047146000172,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 399,
+            "completion_tokens": 287
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": "CallLimitReached"
+    },
+    {
+      "item_id": "m09",
+      "stage": "ragas",
+      "metric": "faithfulness",
+      "latency_ms": 2031.1014010003419,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 2229,
+            "completion_tokens": 213
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "m09",
+      "stage": "ragas",
+      "metric": "answer_relevancy",
+      "latency_ms": 20.638488000258803,
+      "usage": [],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "m09",
+      "stage": "ragas",
+      "metric": "context_precision",
+      "latency_ms": 58338.59064100034,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1285,
+            "completion_tokens": 103
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1017,
+            "completion_tokens": 91
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 564,
+            "completion_tokens": 112
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 514,
+            "completion_tokens": 103
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "m09",
+      "stage": "ragas",
+      "metric": "context_recall",
+      "latency_ms": 15369.710008999391,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 2257,
+            "completion_tokens": 217
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d27",
+      "stage": "answer",
+      "metric": null,
+      "latency_ms": 723.586370000703,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1414,
+            "completion_tokens": 118
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d27",
+      "stage": "ragas",
+      "metric": "faithfulness",
+      "latency_ms": 30166.333883000334,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 457,
+            "completion_tokens": 304
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1829,
+            "completion_tokens": 301
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d27",
+      "stage": "ragas",
+      "metric": "answer_relevancy",
+      "latency_ms": 14522.573392001505,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 549,
+            "completion_tokens": 131
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d27",
+      "stage": "ragas",
+      "metric": "context_precision",
+      "latency_ms": 45212.2245319988,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 526,
+            "completion_tokens": 73
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 663,
+            "completion_tokens": 108
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1261,
+            "completion_tokens": 113
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d27",
+      "stage": "ragas",
+      "metric": "context_recall",
+      "latency_ms": 15104.205086001457,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1796,
+            "completion_tokens": 187
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    }
+  ],
+  "stops": [
+    "ragas: call allowance reached; resume with the same run name",
+    "ragas: call allowance reached; resume with the same run name",
+    "ragas: call allowance reached; resume with the same run name",
+    "ragas: call allowance reached; resume with the same run name",
+    "ragas: call allowance reached; resume with the same run name",
+    "ragas: call allowance reached; resume with the same run name",
+    "ragas: call allowance reached; resume with the same run name",
+    "ragas: call allowance reached; resume with the same run name",
+    "ragas: call allowance reached; resume with the same run name",
+    "ragas: call allowance reached; resume with the same run name",
+    "ragas: call allowance reached; resume with the same run name",
+    "ragas: call allowance reached; resume with the same run name"
+  ],
   "summary": {
     "retrieval_completed": 85,
     "in_scope_total": 85,
     "out_of_scope_total": 15,
-    "answers_completed": 0,
-    "ragas_completed": 0,
+    "answers_completed": 10,
+    "ragas_completed": 10,
     "complete": false,
     "hit_at_1": 0.7176470588235294,
     "hit_at_5": 0.8941176470588236,
     "mrr_at_10": 0.781484593837535,
     "refusal_completed": 0,
     "refusal_correct": null,
-    "false_refusal_completed": 0,
-    "false_refusal": null,
-    "citation_accuracy": null,
-    "p50_latency_ms": null,
-    "p95_latency_ms": null,
+    "false_refusal_completed": 10,
+    "false_refusal": 0.6,
+    "citation_accuracy": 0.4,
+    "p50_latency_ms": 688.0167324998183,
+    "p95_latency_ms": 1468.493583649796,
     "retrieval_p50_ms": 14.60464900083025,
     "retrieval_p95_ms": 25.604946600287803,
-    "avg_cost_inr": null,
+    "avg_cost_inr": "0",
     "total_attempt_cost_inr": "0",
-    "prompt_tokens": 0,
-    "completion_tokens": 0,
-    "observed_completions": 0,
-    "faithfulness": null,
-    "faithfulness_count": 0,
-    "answer_relevancy": null,
-    "answer_relevancy_count": 0,
-    "context_precision": null,
-    "context_precision_count": 0,
-    "context_recall": null,
-    "context_recall_count": 0
+    "prompt_tokens": 81599,
+    "completion_tokens": 11234,
+    "observed_completions": 74,
+    "faithfulness": 0.26666666666666666,
+    "faithfulness_count": 10,
+    "answer_relevancy": 0.3729071578564889,
+    "answer_relevancy_count": 10,
+    "context_precision": 0.5833333332841667,
+    "context_precision_count": 10,
+    "context_recall": 0.6,
+    "context_recall_count": 10
   }
 }

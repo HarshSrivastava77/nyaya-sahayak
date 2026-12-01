@@ -502,6 +502,45 @@ resuming the original name. A fresh local retrieval run and generated table star
 that version without provider usage. No old answer or metric is manually patched
 into the new run. Full corrected answer/refusal/RAGAS coverage remains pending.
 
+2026-12-02 first ten-question quality checkpoint: the developer completed the
+fixed-seed prefix for baseline_citations_v2. The saved run has all 85 retrieval
+items, ten answers and ten four-metric rows. Its measured answer-sample metrics
+are faithfulness 0.26666666666666666, answer relevancy 0.3729071578564889,
+context precision 0.5833333332841667, context recall 0.6, citation accuracy 0.4
+and false refusal 0.6. No out-of-scope items have been answered, so refusal
+correctness is undefined. These ten questions are a development sample, not the
+full 100-question benchmark. The overall run remains partial.
+
+Read-only inspection of the saved answers and cached judge responses found:
+
+- Three refused IPC/BNS correspondence questions: m03, m07 and m09. The baseline
+  has no correspondence lookup/rewrite tool; that remains a graph feature.
+- Two citation-validation refusals despite relevant source passages: d40 and x06.
+  The stored final answers establish rejection but do not retain the original
+  model output, so the exact rejected label format is unknown. No extra diagnostic
+  provider calls were made for these cases and no validator rule was changed.
+- d31 refused with two Section 2 chunks that did not contain the relevant online
+  purchase definition. A parent-section Hit@k does not guarantee the correct
+  passage of a long split section; context recall captured this miss.
+- d59 returned a supported repeal answer, yet the cached faithfulness judge
+  rejected the attribution to the 2019 Act even though the supplied context
+  included Section 1 naming that Act and Section 107 stating the repeal. d20's
+  actual punishment claims were supported, but its standalone citation label
+  became an additional unsupported statement. Treat these judge outputs as
+  imperfect measurements, not verified legal-error labels. Original scores are
+  retained without hand correction or selective exclusion.
+
+The saved run records 74 observed completions, 81,599 prompt tokens and 11,234
+completion tokens for this work, with configured cost INR 0 under the current
+free-plan prices. Reused judge-cache calls do not count as new completions.
+This inspection used no provider calls. Preserve the checkpoint before expanding
+coverage. The five-call allowance caused excessive manual restarts; subsequent
+bounded commands may use --max-calls 30 with the existing pacing and stop on
+provider errors. Full baseline answers, refusal coverage and all 85 judge rows
+remain required before claiming a complete baseline comparison. Planned hybrid
+retrieval, mapping and citation-verifier improvements should be evaluated as
+separate versions rather than rewriting this baseline's measured failures.
+
 ## Step 7: hybrid retrieval and reranking
 
 - [ ] Qdrant prefetch dense+sparse with RRF, top 20; optional named-act filter.
