@@ -3,8 +3,10 @@
   year: 2023
   source_url: https://www.mha.gov.in/files/documents/250883_english_01042024.pdf
   version: original_enactment
+  expected_sections: 358
 - file: consumer_protection_2019.pdf
   act: Consumer Protection Act
   year: 2019
   source_url: https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf
   version: original_enactment
+  expected_sections: 107

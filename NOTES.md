@@ -90,7 +90,7 @@ Active two-PDF corpus:
 - [x] BNS 2023 downloaded by developer; file present; official URL recorded.
 - [x] Consumer Protection Act 2019 downloaded by developer; file present; official URL recorded.
 - [x] Manifest selects exactly these two files; other downloads remain excluded from ingestion.
-- [ ] Developer spot-checks the PDF contents and later parsed chunks.
+- [x] Source PDF and parsed-chunk spot-checks completed at the developer's request.
 - [ ] Official IPC/BNS correspondence source verified for the mapping table; this
       can use an official web table and does not require another corpus PDF.
 
@@ -145,7 +145,7 @@ Original full-corpus backlog (deferred by user request):
 - [x] Configurable per-model INR prices per million input/output tokens; cost helper.
 - [x] Mocked-client, model, configuration and cost tests pass (27 tests).
 - [x] Developer runs the live 'Say hi' wrapper check.
-- [ ] Developer independently verifies the latest tests.
+- [x] Developer independently runs the latest tests and local ingestion dry run.
 
 2026-12-01 live check: the developer received 'Hi!' from Groq with 78 input
 tokens and 16 output tokens. Configured cost was INR 0 using the configured
@@ -192,17 +192,53 @@ page (capped at 90 points) is eligible for margin removal. Repeated lines requir
 at least two pages, with changing numeric header fields normalized for matching.
 Body text is retained even when it matches a repeated header. Textless PDFs fail
 with an OCR requirement; OCR is not implemented in this step. Local checks cover
-both manifest PDFs; Gazette side headings still need section-aware handling in
-the next step. Extraction uses no provider calls.
-- [ ] Detect chapter and numbered titled sections; keep subsections, explanations
+both manifest PDFs. Text coordinates are retained so the chunker can attach
+Gazette side headings to their section starts. Extraction uses no provider calls.
+- [x] Detect chapter and numbered titled sections; keep subsections, explanations
       and illustrations with their section; one chunk per section.
-- [ ] Above 800 cl100k tokens split at subsection boundaries with one-subsection
+- [x] Above 800 cl100k tokens split at subsection boundaries with one-subsection
       overlap, retaining section number; prepend Act/Chapter/Section/title header.
-- [ ] RBI fallback recognizes numbered paragraphs, including 2.1.
-- [ ] Dry-run reads manifest, saves chunks.jsonl, reports counts and three samples
+- [x] RBI fallback recognizes numbered paragraphs, including 2.1.
+- [x] Dry-run reads manifest, saves chunks.jsonl, reports counts and three samples
       per file. Tests check a three-section fixture and explanation boundaries.
-- [ ] Developer spot-checks 20 chunks, including BNS 318 titled Cheating, and
-      resolves parser issues until approximately 95% of samples look correct.
+- [x] Review 20 selected chunks against the source PDFs, including BNS 318 titled
+      Cheating; the developer delegated this review. The guide's approximately
+      95% target is a spot-check goal, not a measured quality benchmark.
+
+2026-12-01 chunker implementation: titles are attached using PDF coordinates;
+marginal Act references remain text rather than becoming titles. Both spaced and
+unspaced section markers are supported. Terminal Gazette publication notices are
+excluded. Chunk IDs use UUID5 over Act/year/version/section/part and split parts
+keep their actual starting PDF page. The manifest records expected section
+counts, and ingestion fails on missing or duplicate sections or absent titles.
+Circular fallback is available with kind: circular; the selected corpus still
+contains only two Acts.
+
+The 800-token cap includes the repeated Act/Chapter/Section/title header. A whole
+previous subsection is overlapped when it fits alongside the next subsection.
+When their combined size cannot fit, overlap is omitted with a logged warning;
+an individually oversized subsection is split at word boundaries where possible,
+preserving all characters. These explicit fallbacks keep the token cap intact.
+The guide's single-chunk BNS 318 example exceeds that cap in the selected PDF:
+Section 318 is therefore two chunks, both titled Cheating, starting on PDF pages
+86 and 87. No statutory body text is truncated to force a single chunk.
+
+The local dry run found all 358 BNS and 107 Consumer Protection sections and
+wrote 382 and 118 chunks respectively. The measured maximum was 800 cl100k_base
+tokens including headers. These counts are extraction checks, not answer-quality
+metrics. Run uv run python scripts/ingest.py --dry-run; data/chunks.jsonl remains
+ignored. Source review of 20 samples is complete; no quality percentage has been
+assigned. Titles were visually compared with rendered original PDF headings.
+Chapters and page bounds were checked against the originals, and sampled body
+text was checked in source order while ignoring whitespace and the placement of
+marginal Act references. These checks establish source correspondence for the
+selected samples, not an exhaustive proof of completeness or legal currency.
+
+Known extraction limitation: the BNS PDF text layer contains joined words such
+as ThisAct, intoforce and herebyrepealed. Those strings also occur in direct
+PyMuPDF extraction from the original PDF. They are preserved rather than changed
+using guessed word boundaries. Marginal references such as 10 of 1897 remain in
+body text, although their extracted order can differ from the printed layout.
 
 ## Step 4: hybrid index
 

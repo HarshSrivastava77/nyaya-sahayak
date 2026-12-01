@@ -13,13 +13,18 @@ logger = logging.getLogger(__name__)
 _PAGE_NUMBER = re.compile(r"(?:page\s+)?\d+(?:\s+(?:of|/)\s+\d+)?", re.IGNORECASE)
 
 
+class TextLine(DomainModel):
+    text: str
+    bbox: tuple[float, float, float, float]
+
+
 class Page(DomainModel):
     text: str
     page_no: int = Field(ge=1)
+    lines: list[TextLine] = Field(default_factory=list)
 
 
-class _Line(DomainModel):
-    text: str
+class _Line(TextLine):
     edge: bool
 
 
@@ -47,6 +52,7 @@ def parse_pdf(path: str | Path) -> list[Page]:
                         lines.append(
                             _Line(
                                 text=text,
+                                bbox=tuple(line["bbox"]),
                                 edge=bottom <= page.rect.y0 + margin
                                 or top >= page.rect.y1 - margin,
                             )
@@ -57,24 +63,23 @@ def parse_pdf(path: str | Path) -> list[Page]:
         key for lines in pages for key in {_edge_key(line.text) for line in lines if line.edge}
     )
     repeated = {key for key, count in frequencies.items() if count >= 2 and count > len(pages) / 2}
-    result = [
-        Page(
-            page_no=number,
-            text="\n".join(
-                line.text
-                for line in lines
-                if not (
-                    line.edge
-                    and (
-                        _edge_key(line.text) in repeated
-                        or _PAGE_NUMBER.fullmatch(line.text.strip(" -–—"))
-                        or re.fullmatch(r"[_─—-]{3,}", line.text)
-                    )
+    result: list[Page] = []
+    for number, lines in enumerate(pages, start=1):
+        retained = [
+            TextLine(text=line.text, bbox=line.bbox)
+            for line in lines
+            if not (
+                line.edge
+                and (
+                    _edge_key(line.text) in repeated
+                    or _PAGE_NUMBER.fullmatch(line.text.strip(" -–—"))
+                    or re.fullmatch(r"[_─—-]{3,}", line.text)
                 )
-            ),
+            )
+        ]
+        result.append(
+            Page(page_no=number, text="\n".join(line.text for line in retained), lines=retained)
         )
-        for number, lines in enumerate(pages, start=1)
-    ]
     if not any(page.text for page in result):
         raise ValueError("PDF has no extractable text; OCR is required for scanned documents")
     logger.info("Parsed PDF", extra={"file": str(path), "pages": len(result)})
