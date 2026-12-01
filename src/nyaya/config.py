@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -14,10 +15,14 @@ class Settings(BaseSettings):
     openai_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
     llm_model: str = "groq/openai/gpt-oss-20b"
     judge_model: str = "groq/openai/gpt-oss-20b"
-    embed_model: str = "BAAI/bge-small-en-v1.5"
+    embed_model: str = "jinaai/jina-embeddings-v2-small-en"
+    embed_batch_size: int = Field(default=8, ge=1, le=128)
+    embed_threads: int = Field(default=2, ge=1, le=16)
+    embed_cache_dir: Path = Field(default_factory=lambda: Path.home() / ".cache/nyaya/fastembed")
     qdrant_url: str = "http://localhost:6333"
     qdrant_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
     qdrant_collection: str = "laws"
+    qdrant_timeout_seconds: int = Field(default=30, ge=1, le=120)
     redis_url: SecretStr = Field(default_factory=lambda: SecretStr("redis://localhost:6379/0"))
     langfuse_public_key: str = ""
     langfuse_secret_key: SecretStr = Field(default_factory=lambda: SecretStr(""))

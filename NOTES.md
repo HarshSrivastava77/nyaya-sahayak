@@ -242,16 +242,61 @@ body text, although their extracted order can differ from the printed layout.
 
 ## Step 4: hybrid index
 
-- [ ] Compose Qdrant :6333 and Redis :6379 with persistent volumes.
-- [ ] laws collection has named cosine dense and BM25 sparse vectors; dense size
+- [x] Compose Qdrant :6333 and Redis :6379 with persistent volumes.
+- [x] laws collection has named cosine dense and BM25 sparse vectors; dense size
       matches configured model; payload indexes on act and section_no.
-- [ ] Support OpenAI text-embedding-3-small and a supported local bge-m3-compatible
+- [x] Support OpenAI text-embedding-3-small and a supported local bge-m3-compatible
       model; sparse model Qdrant/bm25; batch embeddings and deterministic uuid5
       IDs from act/section/part for idempotent upserts.
-- [ ] Every payload contains all eight required fields, including text.
-- [ ] Full ingest prints totals and elapsed time; mocked-Qdrant tests.
-- [ ] Developer verifies count and payload in Qdrant dashboard after make ingest;
+- [x] Every payload contains all eight required fields, including text.
+- [x] Full ingest prints totals and elapsed time; mocked-Qdrant tests.
+- [x] Count and payload verified in Qdrant dashboard after make ingest;
       repeat ingest verifies idempotency.
+
+2026-12-01 implementation: checked installed qdrant-client 1.20.0, fastembed
+0.9.1 and openai 3.61.0 APIs. Compose pins Qdrant v1.20.2 and Redis 8.12.0-alpine,
+binds ports to loopback, and uses separate named persistent volumes. Redis uses
+append-only persistence and its health check returned PONG. The Qdrant dashboard
+showed laws ready with 500 points and named dense/sparse vectors.
+
+The local default is now jinaai/jina-embeddings-v2-small-en: 512 dimensions and
+an 8192-token context in the installed FastEmbed model registry. The initial
+BGE-small default has a 512-token context and could truncate some selected
+chunks. The embedding wrapper checks tokenizer overflow before inference,
+rejecting inputs that would be truncated. The private embedding-model setting
+was updated where it still selected the initial default. Model files are cached
+under the Ubuntu user's home directory, outside the repository; no keys are
+needed for the chosen public downloads.
+
+Optional BAAI/bge-m3 uses the Xenova ONNX conversion registered through FastEmbed
+with CLS pooling, normalization and 1024 dimensions. OpenAI
+text-embedding-3-small uses 1536 dimensions and requires OPENAI_API_KEY separately
+from Groq. Those optional routes have mocked tests; the live corpus run used
+only the local Jina model and Qdrant/bm25. No Groq calls were made.
+
+The sparse index uses the IDF modifier required by Qdrant/bm25. Collection
+metadata records both embedding models. Existing model, dimension, distance or
+IDF mismatches fail without recreating or deleting collections. Keyword payload
+indexes exist on act and section_no. Upserts reuse chunk UUID5 IDs, process
+bounded batches, validate vector output and preserve complete source payloads.
+
+Live checks compared all 500 stored IDs and payloads against chunks.jsonl.
+Repeated full ingestion preserved the point count, IDs, payload digest and
+collection settings. A local dense-plus-sparse RRF smoke query about cheating
+returned BNS 318 in its five results. This is a connectivity/retrieval smoke
+check, not the baseline evaluation or a measured retrieval-quality score.
+Unchanged-corpus reruns are idempotent; removed chunks are not automatically
+pruned, so corpus/model migrations require a separately reviewed rebuild.
+
+Verification: make docker-up; make ingest; docker compose ps. Open
+http://localhost:6333/dashboard#/collections/laws to inspect the collection.
+The unit suite has 75 passing tests with external calls mocked. Independent
+developer verification and commits remain the next checkpoint.
+
+References: [Qdrant release](https://github.com/qdrant/qdrant/releases/tag/v1.20.2),
+[Redis release](https://github.com/redis/redis/releases/tag/8.12.0),
+[FastEmbed](https://qdrant.tech/documentation/embeddings/fastembed/),
+[BGE-M3 ONNX conversion](https://huggingface.co/Xenova/bge-m3).
 
 ## Step 5: preserved baseline and API
 

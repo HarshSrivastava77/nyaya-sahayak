@@ -1,6 +1,7 @@
 import argparse
 import logging
 from pathlib import Path
+from time import perf_counter
 
 import yaml
 from pydantic import TypeAdapter
@@ -11,14 +12,13 @@ from nyaya.models import Chunk
 
 
 def main() -> None:
+    started = perf_counter()
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--manifest", type=Path, default=Path("data/manifest.yaml"))
     parser.add_argument("--raw-dir", type=Path, default=Path("data/raw"))
     parser.add_argument("--output", type=Path, default=Path("data/chunks.jsonl"))
     args = parser.parse_args()
-    if not args.dry_run:
-        parser.error("Indexing is not implemented yet; use --dry-run to parse and chunk locally")
     logging.basicConfig(level=logging.WARNING)
     manifest = TypeAdapter(list[ActMeta]).validate_python(
         yaml.safe_load(args.manifest.read_text(encoding="utf-8"))
@@ -48,7 +48,28 @@ def main() -> None:
         "".join(chunk.model_dump_json() + "\n" for chunk in chunks), encoding="utf-8"
     )
     temporary.replace(args.output)
-    print(f"Wrote {len(chunks)} chunks to {args.output}; no provider calls were made.")
+    if args.dry_run:
+        print(f"Wrote {len(chunks)} chunks to {args.output}; no provider calls were made.")
+    else:
+        print("Preparing embedding models and the local index...", flush=True)
+        from nyaya.config import get_settings
+        from nyaya.embeddings import DenseEmbedder, SparseEmbedder
+        from nyaya.ingest.index import get_client, index_chunks
+
+        settings = get_settings()
+        client = get_client(settings)
+        dense: DenseEmbedder | None = None
+        try:
+            dense = DenseEmbedder(settings)
+            sparse = SparseEmbedder(settings)
+            print(f"Indexing {len(chunks)} chunks with {settings.embed_model}...", flush=True)
+            count = index_chunks(chunks, client, dense, sparse, settings)
+            print(f"Indexed {count} chunks into {settings.qdrant_collection}.")
+        finally:
+            if dense is not None:
+                dense.close()
+            client.close()
+    print(f"Elapsed: {perf_counter() - started:.2f} seconds")
 
 
 if __name__ == "__main__":
