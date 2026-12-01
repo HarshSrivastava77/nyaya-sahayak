@@ -38,6 +38,10 @@ class Settings(BaseSettings):
     llm_max_retry_wait_seconds: float = Field(default=30, ge=0, le=60)
     llm_max_output_tokens: int = Field(default=1024, ge=1, le=4096)
     llm_prompt_token_budget: int = Field(default=2000, ge=128, le=16384)
+    eval_judge_prompt_token_budget: int = Field(default=4096, ge=128, le=16384)
+    eval_seed: int = 42
+    eval_max_calls: int = Field(default=10, ge=0, le=1000)
+    eval_call_interval_seconds: float = Field(default=15, ge=0, le=60)
     model_prices_inr: dict[str, ModelPrice] = Field(
         default_factory=lambda: {
             "groq/openai/gpt-oss-20b": ModelPrice(input_inr_per_million=0, output_inr_per_million=0)

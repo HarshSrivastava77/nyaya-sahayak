@@ -21,3 +21,6 @@ data/chunks.jsonl
 wandb/
 .DS_Store
 Thumbs.db
+eval/.cache/
+eval/results/*.lock
+eval/results/*.tmp

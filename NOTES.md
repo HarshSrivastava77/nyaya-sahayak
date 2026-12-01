@@ -362,13 +362,13 @@ Independent developer checks and commit review remain the next checkpoint.
       15 out-of-scope; at most 30 initially drafted from chunks, all verified.
 - [ ] Rows include id, question, reference_answer, expected_act, expected_sections,
       type=in_scope|out_of_scope. References checked against the actual PDFs.
-- [ ] Retrieval Hit@1, Hit@5, MRR@10 require matching act AND expected section.
-- [ ] RAGAS faithfulness, answer_relevancy, context_precision, context_recall;
+- [x] Retrieval Hit@1, Hit@5, MRR@10 require matching act AND expected section.
+- [x] RAGAS faithfulness, answer_relevancy, context_precision, context_recall;
       citation_accuracy; per-item rows and aggregates using configured judge.
-- [ ] Refusal correctness on out-of-scope and false-refusal rate on in-scope.
-- [ ] Results contain run/config/models/top_k, timestamp, p50/p95 latency and average
+- [x] Refusal correctness on out-of-scope and false-refusal rate on in-scope.
+- [x] Results contain run/config/models/top_k, timestamp, p50/p95 latency and average
       cost; fixed random seed and disk-cached judge calls.
-- [ ] Each harness preserves the other harness results rather than overwriting them.
+- [x] Each harness preserves the other harness results rather than overwriting them.
 - [ ] make eval RUN=baseline MODE=baseline completes; generated TABLE.md has the
       baseline row; developer commits actual results.
 
@@ -414,6 +414,66 @@ not an unseen holdout. Independent developer review remains pending. See
 The retrieval/RAGAS/refusal scripts, resumable provider calls, saved baseline
 results and generated comparison table are the next checkpoint; make eval is not
 ready yet. No evaluation score has been claimed.
+
+2026-12-02 evaluation-harness checkpoint supersedes that implementation status:
+all four evaluation entrypoints now exist, and make eval runs retrieval, RAGAS,
+refusal and table generation in order. Only baseline is implemented; other mode
+names fail explicitly. The generator remains dense top five. Retrieval-only
+measurement requests ten results to calculate MRR@10, with Hit@1/5 over the same
+ranked list. Hit requires both canonical Act and expected parent section; the
+multi-section rule remains any expected section, matching the guide.
+
+The installed RAGAS 0.4.4 collections are called through adapters for the central
+wrapper and existing local embeddings. All four actual scoring implementations
+are exercised with mocked judge outputs in unit tests. The low-quota profile
+removes few-shot examples, uses answer-relevancy strictness 1 and records those
+choices. Judge prompts retain all actual answer contexts and have a separate
+4,096-token cap; production generation keeps its existing 2,000-token cap.
+Generator and judge currently use the same configured model, so judge bias is a
+limitation. No independent-judge quality claim is made.
+
+Per-item JSON records merge into one named run, including the code/gold/corpus
+and indexed-payload fingerprints, vector configuration, models, package versions,
+prices, seed, prompt limits, per-stage timings and observed completion usage.
+Resume rejects incompatible configurations. Per-run locks and atomic replacement
+protect saved output. Judge subcalls are cached on disk, including work within a
+partially completed metric. Successful answers are shared by RAGAS/refusal stages.
+Failures are saved, never converted to refusals or zero scores. Undefined metric
+outputs remain null with explicit scored-item counts. Table rows show coverage;
+answer latency/cost and judge/failed-attempt costs are distinguished.
+
+Live evaluation is serialized, paced 15 seconds between new reservations by
+default, and limited to ten wrapper reservations per invocation unless overridden.
+Existing wrapper retries may multiply HTTP attempts by LLM_MAX_ATTEMPTS. Limits
+and provider failures stop with saved progress. Repeat the same run name after
+the quota reset when necessary. A fixed --limit selects the same shuffled prefix,
+not a different batch. See eval/README.md for exact commands and interpretation.
+
+Actual saved run: eval/results/baseline.json. All 85 in-scope retrieval questions
+completed locally with Hit@1 = 0.7176470588235294, Hit@5 = 0.8941176470588236 and
+MRR@10 = 0.781484593837535. No provider calls were used for retrieval. These
+measure retrieval on the development set, not answer accuracy. The generated
+eval/results/TABLE.md labels the overall run partial.
+
+A live --limit 1 --max-calls 3 smoke run completed one answer and the two judge
+subcalls for faithfulness, then stopped at the allowance. It used three observed
+completions, 3,430 prompt tokens and 464 completion tokens; configured INR cost
+was zero. The selected IPC-correspondence question m03 was refused by the baseline;
+this failure and its individual judge output are retained rather than hidden.
+One item is not a quality benchmark. A zero-call resume preserved the answer,
+retrieval results and completed metric while making no new provider calls.
+Remaining answer, refusal and RAGAS coverage is still pending; do not claim a
+complete baseline row or advance comparative quality claims from this sample.
+
+Verification: Ruff and formatting passed, editor diagnostics were clear, and the
+suite reported 130 passed. One deprecation warning originates inside RAGAS's
+optional langchain-community import; application adapters use the installed modern
+interfaces. Tests cover Act-aware ranking through rank ten, metrics through the
+actual installed RAGAS scoring classes with mocked judges, cache reuse and
+invalidation, interruption inside a metric, zero-call limits, pacing, JSON usage
+round trips, locks, changed-config rejection, merged stages, provider failures,
+strict refusal detection, undefined scores and generated tables. Provider planning
+and zero-call resume checks completed; the full live quality run remains pending.
 
 ## Step 7: hybrid retrieval and reranking
 
