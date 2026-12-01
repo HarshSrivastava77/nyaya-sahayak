@@ -1,0 +1,386 @@
+# NyayaSahayak build record
+
+Scope: the full Project 1, all 14 steps. Source: supplied portfolio build guide,
+shared setup on pages 1–10, sprint comparison on pages 15–16, Project 1 on pages
+20–29, and finish checklist on pages 55–57. The reduced sprint is not selected:
+streaming, semantic caching, the CI eval gate, and the 100-question gold set stay in scope.
+
+This record distinguishes implementation, local checks, live checks, and developer
+review. A local test pass does not establish that a live service or evaluation works.
+No metric may be written without the corresponding saved evaluation output.
+
+## Day 0: shared setup
+
+- [x] Parent is a plain folder; Project 1 has its own repository on branch main.
+- [x] Existing Git identity inspected; no placeholder identity or remote installed.
+- [x] MIT license; Python ignores; local instruction and scratch exclusions.
+- [x] Full source document preserved locally for requirement checks.
+- [x] WSL2 Ubuntu installed.
+- [x] Python 3.11, uv, Git and GNU Make verified in Ubuntu.
+- [x] Docker Desktop started, Ubuntu WSL integration and hello-world verified.
+- [x] Windows Node v24.22.1 and editor CLI v0.166.0 verified; editor integration is
+      the guide's alternative to installing the CLI inside Ubuntu.
+- [x] Shared global instructions installed outside the repository in both host
+      and current Ubuntu home; existing files were not overwritten.
+- [x] Both pre-commit and commit-msg hooks installed; file guards pass.
+- [ ] Developer confirms Git author/committer name and email match GitHub.
+- [ ] Empty public nyaya-sahayak remote created, without initial README or ignores.
+- [ ] Main branch pushed by developer; GitHub CI is green.
+- [ ] LLM provider account and local key; spending control around INR 800/month.
+- [ ] Groq account/key for cheaper routing, grading and comparisons.
+- [ ] Qdrant Cloud URL/key; Langfuse public/secret keys and host.
+- [ ] Render or Railway account, Streamlit Community Cloud account, Upstash account.
+- [ ] Loom and Excalidraw available for the final demo and architecture drawing.
+- [ ] Later-project setup retained for later: four sibling repos, data.gov.in,
+      Hugging Face write token, W&B, and Neon/Supabase accounts. No sibling work is
+      part of this repository; cross-project calls use configured URLs only.
+
+Never put credentials in chat, source, commit history or screenshots. Store them in
+ignored `.env` and deployment secrets; document empty variables in `.env.example`.
+
+## Working rules for every step
+
+1. Developer creates the step branch or commits the previous verified change.
+2. Implement one small, testable step; keep changes inside this repository.
+3. Inspect installed library versions and their matching APIs before coding.
+4. Run `uv run ruff check . --fix`, `uv run ruff format .`, `uv run pytest -q`.
+5. Developer independently runs the step's Check and reviews the diff. Resolve
+   failures at their root cause and rerun; inspect unfamiliar code before proceeding.
+6. Developer commits and pushes, using the plan below and auditing before each push.
+7. Record what changed, what broke, and measured results in this record.
+
+Use uv with exact dependency pins and a lockfile; Python 3.11+; type hints;
+Pydantic v2 boundary models; settings from `.env`; logging rather than library print
+calls; async FastAPI; httpx timeouts/retries; a single LLM wrapper. Unit tests mock
+network and LLM calls. Live tests require explicit `-m live` selection. Keep large
+data over 50 MB and weights out of Git. Use comments for reasons rather than obvious
+operations. Preserve real commit history; no backdating or bulk artificial history.
+
+Before every push, run the four exact publication audits from source page 8,
+preserved in the local operational reference. The identity audit must contain only
+the developer's name/email; the other three must have no matches. Do not weaken
+the audit patterns or add publication exceptions.
+
+## Data preparation (developer verification required)
+
+- [ ] Manually download official PDFs from India Code, RBI and the Gazette into
+      ignored `data/raw/`; do not scrape the sites.
+- [ ] Bharatiya Nyaya Sanhita 2023 (BNS).
+- [ ] Bharatiya Nagarik Suraksha Sanhita 2023 (BNSS).
+- [ ] Bharatiya Sakshya Adhiniyam 2023 (BSA).
+- [ ] Consumer Protection Act 2019.
+- [ ] Information Technology Act 2000.
+- [ ] Digital Personal Data Protection Act 2023.
+- [ ] Payment and Settlement Systems Act 2007.
+- [ ] Five to ten RBI Master Directions covering KYC, digital lending, customer
+      service and fraud reporting.
+- [ ] Optional corpus additions decided: Code on Wages 2019 and Code on Social
+      Security 2020. Optional means they are not silently assumed to exist.
+- [ ] Manifest entry per PDF: file, act, year, exact official source_url.
+- [ ] About 50 IPC/BNS mappings copied from the official correspondence table;
+      columns old_code, old_section, new_code, new_section, title. Include commonly
+      requested sections 420, 302, 376, 498A, 506, 379, 406, 304B, 354 and 509.
+      Do not infer mappings from memory.
+
+## Step 1: scaffold
+
+- [x] src/nyaya package, settings loading `.env`, import/settings smoke test.
+- [x] Title-only README, initial notes, Makefile install/lint/test/run/eval/docker-up.
+- [x] CI on push/PR: checkout v4, setup-uv v5, sync, Ruff, pytest.
+- [x] Pre-commit configuration with Ruff, formatter and both publication guards.
+- [x] Exact-pinned base dependencies: ruff, pytest, pytest-asyncio, pydantic,
+      pydantic-settings, python-dotenv, httpx, tenacity.
+- [x] All Project 1 additions installed: pymupdf, pyyaml, qdrant-client, fastembed,
+      fastapi, uvicorn, langgraph, langchain-core, openai, ragas, redis, langfuse,
+      streamlit. Lockfile saved; hooks installed.
+- [x] `uv sync` and `uv run pytest -q` pass; output recorded below.
+- [ ] Developer checks locally, commits, pushes and confirms green remote CI.
+
+## Step 2: settings, models, LLM and costs
+
+- [ ] Settings and example variables: OPENAI_API_KEY, GROQ_API_KEY, LLM_MODEL,
+      JUDGE_MODEL, EMBED_MODEL, QDRANT_URL, QDRANT_API_KEY,
+      QDRANT_COLLECTION=laws, REDIS_URL, LANGFUSE_PUBLIC_KEY,
+      LANGFUSE_SECRET_KEY, LANGFUSE_HOST, TOP_K_RETRIEVE=20, TOP_K_RERANK=5,
+      MAX_REWRITES=2; inexpensive configured default model.
+- [ ] Chunk: id, act, year, chapter, section_no, section_title, text, source_url,
+      page_start; Citation: act, section_no; AskRequest: question, optional top_k;
+      AskResponse: answer, citations, sources, route, latency_ms, cost_inr, cached.
+- [ ] Central chat wrapper returns text and usage; model/temperature/response_format
+      options; structured chat_json validates Pydantic outputs; tenacity retries.
+- [ ] groq/ prefix routes through the Groq OpenAI-compatible endpoint.
+- [ ] Configurable per-model INR prices per million input/output tokens; cost helper.
+- [ ] Mocked-client tests pass; developer runs live 'Say hi' wrapper check.
+
+## Step 3: parsing and section-aware chunking
+
+- [ ] PyMuPDF parser returns page-numbered text; removes repeated edge lines on
+      over 50% of pages and page numbers; NFKC and whitespace normalization.
+- [ ] Detect chapter and numbered titled sections; keep subsections, explanations
+      and illustrations with their section; one chunk per section.
+- [ ] Above 800 cl100k tokens split at subsection boundaries with one-subsection
+      overlap, retaining section number; prepend Act/Chapter/Section/title header.
+- [ ] RBI fallback recognizes numbered paragraphs, including 2.1.
+- [ ] Dry-run reads manifest, saves chunks.jsonl, reports counts and three samples
+      per file. Tests check a three-section fixture and explanation boundaries.
+- [ ] Developer spot-checks 20 chunks, including BNS 318 titled Cheating, and
+      resolves parser issues until approximately 95% of samples look correct.
+
+## Step 4: hybrid index
+
+- [ ] Compose Qdrant :6333 and Redis :6379 with persistent volumes.
+- [ ] laws collection has named cosine dense and BM25 sparse vectors; dense size
+      matches configured model; payload indexes on act and section_no.
+- [ ] Support OpenAI text-embedding-3-small and a supported local bge-m3-compatible
+      model; sparse model Qdrant/bm25; batch embeddings and deterministic uuid5
+      IDs from act/section/part for idempotent upserts.
+- [ ] Every payload contains all eight required fields, including text.
+- [ ] Full ingest prints totals and elapsed time; mocked-Qdrant tests.
+- [ ] Developer verifies count and payload in Qdrant dashboard after make ingest;
+      repeat ingest verifies idempotency.
+
+## Step 5: preserved baseline and API
+
+- [ ] Dense-only retrieval, top five, retained separately for comparison.
+- [ ] All prompts in graph/prompts.py; context-only generation and required citation
+      format; exact NOT_FOUND message from the source instructions.
+- [ ] baseline_answer returns measured latency and token-derived cost.
+- [ ] GET /health, POST /ask, baseline/agentic mode query parameter, initial baseline
+      default, CORS for the UI.
+- [ ] Live cheating query returns an answer supported by BNS Section 318.
+
+## Step 6: verified gold set and baseline evaluation
+
+- [ ] 100 developer-verified questions: 60 direct, 15 IPC/BNS, 10 multi-section,
+      15 out-of-scope; at most 30 initially drafted from chunks, all verified.
+- [ ] Rows include id, question, reference_answer, expected_act, expected_sections,
+      type=in_scope|out_of_scope. References checked against the actual PDFs.
+- [ ] Retrieval Hit@1, Hit@5, MRR@10 require matching act AND expected section.
+- [ ] RAGAS faithfulness, answer_relevancy, context_precision, context_recall;
+      citation_accuracy; per-item rows and aggregates using configured judge.
+- [ ] Refusal correctness on out-of-scope and false-refusal rate on in-scope.
+- [ ] Results contain run/config/models/top_k, timestamp, p50/p95 latency and average
+      cost; fixed random seed and disk-cached judge calls.
+- [ ] Each harness preserves the other harness results rather than overwriting them.
+- [ ] make eval RUN=baseline MODE=baseline completes; generated TABLE.md has the
+      baseline row; developer commits actual results.
+
+## Step 7: hybrid retrieval and reranking
+
+- [ ] Qdrant prefetch dense+sparse with RRF, top 20; optional named-act filter.
+- [ ] Cross-encoder reranker to top five, lazy singleton, supported fastembed or
+      BAAI/bge-reranker-base backend; same generation as baseline.
+- [ ] Hybrid mode exposed through API and evaluation.
+- [ ] Hybrid run saved; compare Hit@5, inspect ten worst misses if it does not
+      improve; record actual deltas rather than assuming improvement.
+
+## Step 8: LangGraph
+
+- [ ] GraphState includes question, route, rewritten_query, rewrites, documents,
+      answer, citations, grounded, regen and trace; nodes append trace entries.
+- [ ] Structured cheap-model router: legal_question, section_lookup, out_of_scope.
+- [ ] Rewrite expands abbreviations, maps both IPC N and section N IPC using CSV,
+      appends BNS number/title and increments rewrites.
+- [ ] Retrieve and rerank, batch relevance grading and filter relevant documents.
+- [ ] No documents: rewrite while rewrites < MAX_REWRITES, otherwise refuse.
+- [ ] Generate from labeled [Act, Section N] context blocks.
+- [ ] Grounding judge returns grounded/unsupported_claims; deterministic citation
+      check must also pass. Retry generation once with feedback, then refuse.
+- [ ] Router out-of-scope goes straight to refusal; success terminates; bounded
+      paths tested with fake states without LLM calls.
+- [ ] run_agentic returns AskResponse; agentic becomes API default.
+- [ ] IPC and out-of-scope live traces checked; agentic evaluation saved; report
+      faithfulness/refusal/citation changes and latency/cost increases honestly.
+
+## Step 9: validated citations
+
+- [ ] Parse [Act, Section N], match both act and section against retrieved chunks,
+      attach matching snippets, official links and page_start to response.
+- [ ] Strip nonexistent citations, expose citation_fixed flag; parser tests.
+- [ ] Developer opens returned source URLs and verifies the cited pages.
+
+## Step 10: SSE and Streamlit
+
+- [ ] POST /ask/stream sends graph update progress, then answer tokens, then final
+      JSON with citations, sources, latency and cost.
+- [ ] Streamlit chat history, live statuses, expandable source cards, latency/cost,
+      five sidebar examples including IPC and out-of-scope, Not legal advice text.
+- [ ] API_URL comes from environment; UI calls API rather than retrieval internals.
+- [ ] End-to-end UI check with uv run streamlit run ui/app.py.
+
+## Step 11: cache, tracing and request logs
+
+- [ ] Redis exact-hash fast path and semantic cosine threshold >=0.95, TTL seven
+      days; cached=true response; skip out_of_scope.
+- [ ] Langfuse request trace with per-node spans, token usage and costs; missing
+      keys produce a no-op integration.
+- [ ] JSON log per request: route, rewrites, n_docs, grounded, latency_ms, cost_inr,
+      cached. No credentials in logs.
+- [ ] Repeat live question returns cached=true; measure the under-100ms objective;
+      developer confirms trace in Langfuse.
+
+## Step 12: containers and CI evaluation gate
+
+- [ ] Multi-stage python:3.11-slim API Dockerfile with uv, non-root user,
+      predownloaded reranker and /health HEALTHCHECK; separate UI Dockerfile.
+- [ ] Compose API/UI/Qdrant/Redis with .env; UI at localhost:8501.
+- [ ] Fifteen smoke items drawn from the verified gold set.
+- [ ] PR eval workflow starts services and ingests fixture corpus or uses secret
+      Cloud credentials; fails for faithfulness <0.80 OR Hit@5 <0.80; posts table.
+- [ ] Full compose clean-clone check and developer-owned test PR comment verified.
+- [ ] Future Project 4 reusable regression action integration retained in backlog.
+
+## Step 13: deployment
+
+- [ ] Ingest verified corpus into Qdrant Cloud, with credentials kept in secrets.
+- [ ] Configure Upstash REDIS_URL; deploy Docker API to Render or Railway with all
+      example environment variables and /health check.
+- [ ] Document idle cold starts if observed; configure Streamlit Cloud entrypoint
+      ui/app.py and API_URL secret; export UI requirements via uv export --no-hashes.
+- [ ] slowapi per-IP limit 20 requests/hour on /ask; also protect stream endpoint
+      so it cannot bypass the paid-query limit.
+- [ ] Developer verifies public UI over mobile data.
+
+## Step 14: final evidence and presentation
+
+- [ ] Full final agentic evaluation; generated comparison table with baseline,
+      hybrid, agentic and final rows; include dataset size, judge, date and costs.
+- [ ] README: problem, live demo/video/CI links, screenshots/GIF, architecture PNG
+      and flow paragraph, generated results, decisions with alternatives and
+      evidence, quickstart, tree, reproducible eval, limitations, stack and license.
+- [ ] 90-second Loom shows cited answer, IPC/BNS query, refusal, trace and results.
+- [ ] Final done checks: mobile demo; video at top; Excalidraw diagram; real eval;
+      clean-clone compose; green CI+eval gate; full .env.example; no leaked secrets;
+      rate limits and spend limits; publication audit; honest limitations.
+- [ ] Developer can explain every file and choice; real measured resume bullets
+      and LinkedIn post; GitHub profile pins and project table with demo/video/repo.
+
+## Developer commit plan (24 milestones)
+
+| # | Step | Commit message |
+|---|---|---|
+| 1 | 1 | chore(nyaya): scaffold project with uv, ruff, pytest and CI |
+| 2 | 1 | docs(nyaya): add data manifest and IPC-BNS mapping table |
+| 3 | 2 | feat(nyaya): settings, domain models and LLM client wrapper |
+| 4 | 2 | feat(nyaya): per-model INR cost tracking |
+| 5 | 3 | feat(nyaya): parse statute PDFs and strip headers/footers |
+| 6 | 3 | feat(nyaya): section-aware chunker with sub-section splitting |
+| 7 | 3 | test(nyaya): chunker fixtures for sections and explanations |
+| 8 | 4 | feat(nyaya): Qdrant collection with dense and BM25 sparse vectors |
+| 9 | 4 | feat(nyaya): idempotent ingest pipeline with compose services |
+| 10 | 5 | feat(nyaya): baseline dense RAG and /ask endpoint |
+| 11 | 6 | data(nyaya): add 40-question gold evaluation set |
+| 12 | 6 | feat(nyaya): retrieval eval (Hit@k, MRR) and RAGAS harness |
+| 13 | 6 | eval(nyaya): record baseline results |
+| 14 | 7 | feat(nyaya): hybrid RRF search and cross-encoder reranking |
+| 15 | 7 | eval(nyaya): record hybrid retrieval results |
+| 16 | 8 | feat(nyaya): LangGraph router, query rewriter and IPC-BNS tool |
+| 17 | 8 | feat(nyaya): relevance grading loop and grounding check |
+| 18 | 8 | eval(nyaya): record agentic pipeline results |
+| 19 | 9 | feat(nyaya): citation parsing and validation in responses |
+| 20 | 10 | feat(nyaya): Streamlit chat UI with source cards |
+| 21 | 10 | feat(nyaya): Langfuse tracing on graph nodes |
+| 22 | 12 | build(nyaya): Dockerfiles and full compose stack |
+| 23 | 13 | chore(nyaya): rate limiting and deployment config |
+| 24 | 14 | docs(nyaya): README with architecture, results and demo |
+
+Source discrepancy: milestone 11 names 40 questions, while the full Step 6 requires
+100. Build 100 for this scope and use an accurate commit description when completed.
+The source has no separate cache/SSE milestone; include them in their actual
+feature milestones. Additional real bug-fix commits are explicitly permitted.
+
+## Troubleshooting and schedule
+
+Use installed-version APIs and source/docs for import problems. Keep unrelated
+changes out of each step; use a focused diff. If mocks hide a problem, run an explicit
+live test. For repeated failures, explain the root cause before changing code.
+Prototype confusing graph behavior in ignored scratch code. Check dataset leakage,
+independent judge/generator choices and ten samples when scores seem implausible.
+Use multi-stage containers, CPU-only model dependencies and build caches to reduce
+image size. Check hosting logs, required secrets, 0.0.0.0/PORT and memory on deploy
+failures. Use inexpensive models, cached judge calls, --limit 10 while iterating and
+full evaluation at milestones; record API spending.
+
+The full guide budgets approximately three weeks for Project 1. The optional sprint
+budgets 10–12 hours/day, preparation the previous evening, and timeboxes with
+deferred extras. No full-scope feature is marked deferred here. Evaluation and
+deployment remain required. The broader timeline places profile/resume setup in
+week 3 and later-project applications/interviews afterward.
+
+## Verification log
+
+- 2026-12-01: Initialized the independent repository and local-only source/rules.
+  Existing Windows Git identity inspected. Ubuntu installation completed. Windows
+  dependency installation hit a cache permission error before creating a runtime;
+  setup moved to the required Ubuntu environment. No application metrics exist yet.
+- 2026-12-01: Ubuntu Python 3.11.18, uv 0.13.10, Git 2.53.0 and GNU Make 4.4.1
+  verified. All required direct dependencies exactly pinned; uv.lock saved.
+  Installed versions inspected: Pydantic 2.14.4, pydantic-settings 2.16.3,
+  Streamlit 1.67.0, Ruff 0.17.6, pytest 9.2.0. Version-matched UI documentation
+  discovered locally. Docker Engine 29.1.3 and Ubuntu integration verified;
+  hello-world completed. Global rules and Git hooks installed.
+- 2026-12-01: Initial checks: Ruff passed, formatting applied, pytest reported
+  `1 passed in 1.19s`; pre-commit file checks passed. Explicit function scope added
+  for asynchronous fixtures after pytest reported its future-default warning.
+
+## First checkpoint: how to verify and continue
+
+From PowerShell, enter Ubuntu:
+
+```powershell
+wsl -d Ubuntu
+```
+
+Then use the Linux terminal for all project commands, including Git commits,
+because the virtual environment and hooks were installed in Ubuntu:
+
+```bash
+cd /mnt/c/Users/sriva/Gen-AI/Gen-AI-Project/01-nyaya-sahayak
+uv sync
+make lint
+make test
+git status --short
+```
+
+Open this project folder as the editor workspace, using the WSL extension when
+available. The Windows editor cannot directly execute the Linux virtual
+environment; select the Ubuntu environment in a WSL window. The parent remains
+a plain folder. Only install/lint/test work at this checkpoint; run/eval/ingest/
+docker-up are command targets for later implementation, not completed features.
+
+After independently checking the files and tests, the developer stages, reviews
+and commits the first milestone:
+
+```bash
+git add -A
+git diff --cached
+git commit -m "chore(nyaya): scaffold project with uv, ruff, pytest and CI"
+```
+
+Create the empty public repository on GitHub. Add its actual URL as origin, run
+the source page-8 audit, and push with `git push -u origin main`. Confirm a green
+CI run on GitHub. Do not substitute a placeholder username or claim remote CI
+passed before the actual run. If any check fails, preserve the full error and
+resolve it before advancing.
+
+Next implementation checkpoint: Step 2 (configuration, models, provider wrapper,
+costs). Select the provider and store keys only in the ignored local `.env` file
+when needed. Source PDF downloads, official mapping verification, gold labels,
+live evaluations, remote CI and deployment remain visibly pending above.
+
+### Shell path correction
+
+2026-12-01: Developer verification exposed `make: uv: Permission denied` in the
+default Ubuntu shell. The Linux executable worked at its absolute location, but
+that directory was absent from the default PATH. Earlier setup scripts explicitly
+extended PATH, masking this problem. Installed the existing executable at
+`/usr/local/bin/uv`, which is already on the standard PATH. Reproduced the default
+shell environment without a PATH override: `make lint` passed and `make test`
+reported `1 passed in 0.51s`. No application code changed.
+
+2026-12-01: The developer's first staging attempt was blocked by Git's ownership
+check: the Windows-mounted repository reported owner UID 1000 while the active
+Ubuntu shell ran as root. Added this repository's exact Linux path to that user's
+global safe.directory configuration and verified Git status and whitespace checks.
+Connected origin to https://github.com/HarshSrivastava77/nyaya-sahayak.git.
+Staging, committing and pushing remain developer actions.

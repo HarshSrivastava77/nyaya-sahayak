@@ -1,0 +1,19 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+  - repo: local
+    hooks:
+      - id: no-ai-markers
+        name: block AI-tool markers in files
+        language: pygrep
+        entry: '(?i)(generated (by|with|using) (an? )?(ai|codex|chatgpt|gpt|claude|copilot|gemini)|co-authored-by|as an ai\b|ai assistant)'
+        exclude: '^\.pre-commit-config\.yaml$'
+      - id: no-coauthor-trailer
+        name: block co-author trailers in commit messages
+        language: pygrep
+        entry: '(?i)co-authored-by'
+        stages: [commit-msg]
