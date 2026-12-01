@@ -89,6 +89,17 @@ def _wait_seconds(error: BaseException, attempt: int) -> float:
     return requested if requested is not None else min(2 ** (attempt - 1), 4)
 
 
+def estimate_prompt_tokens(
+    messages: Sequence[ChatCompletionMessageParam],
+    response_format: dict[str, Any] | None = None,
+) -> int:
+    serialized = json.dumps(
+        {"messages": list(messages), "response_format": response_format}, ensure_ascii=False
+    )
+    encoding = tiktoken.get_encoding("cl100k_base")
+    return len(encoding.encode(serialized, disallowed_special=())) + 32 * len(messages)
+
+
 def chat(
     messages: Sequence[ChatCompletionMessageParam],
     model: str | None = None,
@@ -109,11 +120,7 @@ def chat(
         raise LLMConfigurationError("Provide messages and a nonempty model name")
 
     # This tokenizer estimate is a local guard, not the provider's quota counter.
-    serialized = json.dumps(
-        {"messages": list(messages), "response_format": response_format}, ensure_ascii=False
-    )
-    encoding = tiktoken.get_encoding("cl100k_base")
-    estimated_tokens = len(encoding.encode(serialized, disallowed_special=())) + 32 * len(messages)
+    estimated_tokens = estimate_prompt_tokens(messages, response_format)
     if estimated_tokens > config.llm_prompt_token_budget:
         raise PromptBudgetExceeded(
             "Prompt exceeds LLM_PROMPT_TOKEN_BUDGET; reduce context or history"

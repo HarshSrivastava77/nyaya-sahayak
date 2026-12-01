@@ -300,13 +300,60 @@ References: [Qdrant release](https://github.com/qdrant/qdrant/releases/tag/v1.20
 
 ## Step 5: preserved baseline and API
 
-- [ ] Dense-only retrieval, top five, retained separately for comparison.
-- [ ] All prompts in graph/prompts.py; context-only generation and required citation
+- [x] Dense-only retrieval, top five, retained separately for comparison.
+- [x] All prompts in graph/prompts.py; context-only generation and required citation
       format; exact NOT_FOUND message from the source instructions.
-- [ ] baseline_answer returns measured latency and token-derived cost.
-- [ ] GET /health, POST /ask, baseline/agentic mode query parameter, initial baseline
+- [x] baseline_answer returns measured latency and token-derived cost.
+- [x] GET /health, POST /ask, baseline/agentic mode query parameter, initial baseline
       default, CORS for the UI.
-- [ ] Live cheating query returns an answer supported by BNS Section 318.
+- [x] Live cheating query returns an answer supported by BNS Section 318.
+
+2026-12-01 implementation: checked installed FastAPI 0.165.0, Starlette 1.10.0,
+httpx 0.29.0 and qdrant-client 1.20.0 APIs. retrieval/hybrid.py contains the
+preserved dense_search baseline using only the named dense vector with limit 5.
+It verifies the indexed model and dimensions and validates returned source
+payloads. No sparse fusion or reranker is used by baseline_answer.
+
+The baseline retrieves five candidates, then packs complete chunks into the
+configured LLM prompt budget. Packing and llm.chat share the same tokenizer
+estimate. Sources that cannot fit are omitted whole; if no complete source fits,
+the API returns HTTP 413 before generation. Empty retrieval returns the exact
+NOT_FOUND message without a provider call. Generation uses the central wrapper
+once, with its existing bounded retries. Per-model prices are checked before
+generation, and cost is computed from the returned input/output token counts.
+
+Citation labels must match the Act name and section of supplied context. Names
+are canonicalized and repeated citations deduplicated. Missing, nonexistent or
+malformed labels cause a refusal rather than an answer with invented citations.
+AskResponse.sources contains all context actually sent to generation, including
+uncited context, so later context-precision evaluation is not biased by hiding
+unused sources. Citation membership checks do not prove semantic grounding;
+the later verifier and gold-set evaluations remain required.
+
+The API provides async GET /health and POST /ask with mode=baseline by default.
+Blocking retrieval and generation run in a worker thread, leaving health checks
+responsive. A service lock serializes inference per process; models and clients
+are lazily cached and closed during shutdown. Health is a liveness check, not
+a dependency-readiness check. Baseline uses fixed top_k=5; other requested values
+return 422. Agentic mode returns 501 until its graph is implemented. Configurable
+CORS_ORIGINS permits the local Streamlit origins. Rate limits return 429 with
+Retry-After when supplied; budget errors return 413, provider errors 502, and
+configuration/index failures 503 without exposing credentials or provider bodies.
+
+The final local suite has 104 passing tests with provider/network calls mocked,
+including API health responsiveness during a blocked generation. Live GET
+/health and POST /ask returned HTTP 200. The query 'What is the punishment for
+cheating under BNS?' returned a canonical Bharatiya Nyaya Sanhita Section 318
+citation. The final smoke answer covered the three-, five- and seven-year
+alternatives supplied in context with their subsection numbers. Two live
+generation checks were used while refining the summary instruction. The final
+configured cost was INR 0 under the project's free-plan rates; this is not a
+provider billing measurement or a quality benchmark.
+
+Run make run from Ubuntu, then open http://localhost:8000/docs. Check liveness
+with curl http://localhost:8000/health. The service is currently running from
+the verification session; avoid starting a second process on the same port.
+Independent developer checks and commit review remain the next checkpoint.
 
 ## Step 6: verified gold set and baseline evaluation
 

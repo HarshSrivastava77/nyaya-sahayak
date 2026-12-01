@@ -1,0 +1,135 @@
+from decimal import Decimal
+from unittest.mock import MagicMock
+
+import pytest
+
+from nyaya import llm
+from nyaya.baseline import BaselineService, baseline_answer, pack_context, validate_answer
+from nyaya.config import Settings
+from nyaya.cost import UnpricedModelError
+from nyaya.graph.prompts import NOT_FOUND, generation_messages
+from nyaya.models import Chunk, ModelPrice, TokenUsage
+
+
+def test_baseline_retrieves_five_and_records_actual_usage_cost(
+    baseline_settings: Settings,
+    sample_sources: list[Chunk],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    baseline_settings.model_prices_inr = {
+        baseline_settings.llm_model: ModelPrice(input_inr_per_million=3, output_inr_per_million=5),
+    }
+    retrieve = MagicMock(return_value=sample_sources)
+    chat = MagicMock(
+        return_value=(
+            "An answer [Bharatiya Nyaya Sanhita, Section 318]",
+            TokenUsage(prompt_tokens=1000, completion_tokens=100),
+        )
+    )
+    monkeypatch.setattr(llm, "chat", chat)
+    response = baseline_answer(
+        "  A question? ", service=BaselineService(baseline_settings, retrieve)
+    )
+    retrieve.assert_called_once_with("A question?", 5)
+    chat.assert_called_once()
+    assert response.route == "baseline"
+    assert response.cost_inr == Decimal("0.0035")
+    assert response.latency_ms >= 0
+    assert response.citations[0].section_no == "318"
+    assert response.sources == sample_sources
+
+
+def test_context_packing_uses_the_same_budget_as_the_llm_wrapper(
+    baseline_settings: Settings,
+    sample_sources: list[Chunk],
+) -> None:
+    question = "A question?"
+    limit = llm.estimate_prompt_tokens(generation_messages(question, sample_sources[:1]))
+    baseline_settings.llm_prompt_token_budget = limit
+    selected = pack_context(question, sample_sources, baseline_settings)
+    assert selected == sample_sources[:1]
+    assert llm.estimate_prompt_tokens(generation_messages(question, selected)) <= limit
+
+
+def test_unfittable_sources_fail_before_calling_the_provider(
+    baseline_settings: Settings,
+    sample_sources: list[Chunk],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    baseline_settings.llm_prompt_token_budget = 128
+    chat = MagicMock()
+    monkeypatch.setattr(llm, "chat", chat)
+    with pytest.raises(llm.PromptBudgetExceeded):
+        BaselineService(baseline_settings, lambda q, k: sample_sources).answer("A question?")
+    chat.assert_not_called()
+
+
+def test_empty_retrieval_returns_exact_refusal_without_a_provider_call(
+    baseline_settings: Settings,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    chat = MagicMock()
+    monkeypatch.setattr(llm, "chat", chat)
+    response = BaselineService(baseline_settings, lambda q, k: []).answer("A question?")
+    assert response.answer == NOT_FOUND
+    assert response.cost_inr == 0
+    assert response.sources == []
+    chat.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        "An answer without citations",
+        "An answer [Bharatiya Nyaya Sanhita, Section 999]",
+        "An answer [Consumer Protection Act, Section 318]",
+        "An answer [BNS, Section 318]",
+        "An answer [Bharatiya Nyaya Sanhita, Section 318] [Fake Act, Section abc]",
+    ],
+)
+def test_missing_invented_or_malformed_citations_fail_closed(
+    sample_sources: list[Chunk],
+    answer: str,
+) -> None:
+    text, citations, fixed = validate_answer(answer, sample_sources)
+    assert text == NOT_FOUND
+    assert citations == []
+    assert fixed is True
+
+
+def test_citation_normalization_deduplicates_and_preserves_source_names(
+    sample_sources: list[Chunk],
+) -> None:
+    answer = "First [bharatiya nyaya sanhita, section 318]. Second "
+    answer += "[Bharatiya Nyaya Sanhita, Section 318]."
+    text, citations, fixed = validate_answer(answer, sample_sources)
+    assert text.count("[Bharatiya Nyaya Sanhita, Section 318]") == 2
+    assert len(citations) == 1
+    assert fixed is True
+
+
+def test_model_refusal_is_exact_and_still_accounts_for_usage(
+    baseline_settings: Settings,
+    sample_sources: list[Chunk],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    chat = MagicMock(return_value=(NOT_FOUND, TokenUsage(prompt_tokens=100, completion_tokens=20)))
+    monkeypatch.setattr(llm, "chat", chat)
+    response = BaselineService(baseline_settings, lambda q, k: sample_sources).answer("A question?")
+    assert response.answer == NOT_FOUND
+    assert response.citations == []
+    assert response.citation_fixed is False
+    assert response.sources == sample_sources
+
+
+def test_unpriced_model_is_detected_before_a_provider_call(
+    baseline_settings: Settings,
+    sample_sources: list[Chunk],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    baseline_settings.llm_model = "unpriced-model"
+    chat = MagicMock()
+    monkeypatch.setattr(llm, "chat", chat)
+    with pytest.raises(UnpricedModelError):
+        BaselineService(baseline_settings, lambda q, k: sample_sources).answer("A question?")
+    chat.assert_not_called()

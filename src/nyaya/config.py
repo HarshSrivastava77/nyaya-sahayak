@@ -11,6 +11,9 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     app_name: str = "NyayaSahayak"
+    cors_origins: list[str] = Field(
+        default_factory=lambda: ["http://localhost:8501", "http://127.0.0.1:8501"]
+    )
     groq_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
     openai_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
     llm_model: str = "groq/openai/gpt-oss-20b"
