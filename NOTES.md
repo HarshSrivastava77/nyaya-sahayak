@@ -183,8 +183,17 @@ References: [provider compatibility](https://console.groq.com/docs/openai),
 
 ## Step 3: parsing and section-aware chunking
 
-- [ ] PyMuPDF parser returns page-numbered text; removes repeated edge lines on
+- [x] PyMuPDF parser returns page-numbered text; removes repeated edge lines on
       over 50% of pages and page numbers; NFKC and whitespace normalization.
+
+Parser implementation: uses installed PyMuPDF 2.2 and preserves line breaks and
+one-based PDF page numbers, including blank pages. Only the top/bottom 10% of a
+page (capped at 90 points) is eligible for margin removal. Repeated lines require
+at least two pages, with changing numeric header fields normalized for matching.
+Body text is retained even when it matches a repeated header. Textless PDFs fail
+with an OCR requirement; OCR is not implemented in this step. Local checks cover
+both manifest PDFs; Gazette side headings still need section-aware handling in
+the next step. Extraction uses no provider calls.
 - [ ] Detect chapter and numbered titled sections; keep subsections, explanations
       and illustrations with their section; one chunk per section.
 - [ ] Above 800 cl100k tokens split at subsection boundaries with one-subsection
