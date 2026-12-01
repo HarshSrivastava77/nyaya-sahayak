@@ -1,0 +1,55 @@
+old_code,old_section,new_code,new_section,title
+IPC,34,BNS,3(5),Common intention
+IPC,82,BNS,20,Child under seven
+IPC,83,BNS,21,Immature understanding of child above seven and under twelve
+IPC,84,BNS,22,Unsoundness of mind
+IPC,96,BNS,34,Private defence
+IPC,97,BNS,35,Defence of body and property
+IPC,99,BNS,37,Restrictions on private defence
+IPC,120A,BNS,61(1),Criminal conspiracy definition
+IPC,120B,BNS,61(2),Criminal conspiracy punishment
+IPC,299,BNS,100,Culpable homicide
+IPC,300,BNS,101,Murder definition
+IPC,302,BNS,103,Punishment for murder
+IPC,304,BNS,105,Culpable homicide not amounting to murder
+IPC,304A,BNS,106,Causing death by negligence
+IPC,304B,BNS,80,Dowry death
+IPC,306,BNS,108,Abetment of suicide
+IPC,307,BNS,109,Attempt to murder
+IPC,319,BNS,114,Hurt definition
+IPC,320,BNS,116,Grievous hurt definition
+IPC,323,BNS,115(2),Punishment for voluntarily causing hurt
+IPC,324,BNS,118(1),Hurt by dangerous weapons or means
+IPC,325,BNS,117(2),Punishment for voluntarily causing grievous hurt
+IPC,326,BNS,118(2),Grievous hurt by dangerous weapons or means
+IPC,339,BNS,126(1),Wrongful restraint definition
+IPC,340,BNS,127(1),Wrongful confinement definition
+IPC,341,BNS,126(2),Punishment for wrongful restraint
+IPC,342,BNS,127(2),Punishment for wrongful confinement
+IPC,354,BNS,74,Assault or criminal force to outrage modesty
+IPC,354A,BNS,75,Sexual harassment
+IPC,354B,BNS,76,Assault or criminal force with intent to disrobe
+IPC,354C,BNS,77,Voyeurism
+IPC,354D,BNS,78,Stalking
+IPC,363,BNS,137(2),Punishment for kidnapping
+IPC,374,BNS,146,Unlawful compulsory labour
+IPC,375,BNS,63,Rape definition
+IPC,376,BNS,64,Punishment for rape
+IPC,378,BNS,303(1),Theft definition
+IPC,379,BNS,303(2),Punishment for theft
+IPC,390,BNS,309(1),Robbery definition
+IPC,390,BNS,309(2),Theft becoming robbery
+IPC,390,BNS,309(3),Extortion becoming robbery
+IPC,392,BNS,309(4),Punishment for robbery
+IPC,403,BNS,314,Dishonest misappropriation of property
+IPC,405,BNS,316(1),Criminal breach of trust definition
+IPC,406,BNS,316(2),Punishment for criminal breach of trust
+IPC,415,BNS,318(1),Cheating definition
+IPC,420,BNS,318(4),Cheating inducing delivery of property or dealing with valuable security
+IPC,498A,BNS,85,Cruelty by husband or relative
+IPC,498A,BNS,86,Definition of cruelty
+IPC,499,BNS,356(1),Defamation definition
+IPC,500,BNS,356(2),Punishment for defamation
+IPC,506,BNS,351(2),Punishment for criminal intimidation
+IPC,506,BNS,351(3),Punishment for specified aggravated threats
+IPC,509,BNS,79,Word gesture or act intended to insult modesty

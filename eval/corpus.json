@@ -1,0 +1,16 @@
+[
+  {
+    "act": "Bharatiya Nyaya Sanhita",
+    "file": "bns_2023.pdf",
+    "sha256": "c9da896e7a16c481a46235789f74f545b7a9ed7f3a5c8049d0b1b9252c6731f4",
+    "pages": 102,
+    "version": "original_enactment"
+  },
+  {
+    "act": "Consumer Protection Act",
+    "file": "consumer_protection_2019.pdf",
+    "sha256": "0ae7f82ab5b77d50087cd4cd2dd2dbc12755c0bdb31371fdefd042b020d50756",
+    "pages": 40,
+    "version": "original_enactment"
+  }
+]

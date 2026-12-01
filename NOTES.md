@@ -91,8 +91,8 @@ Active two-PDF corpus:
 - [x] Consumer Protection Act 2019 downloaded by developer; file present; official URL recorded.
 - [x] Manifest selects exactly these two files; other downloads remain excluded from ingestion.
 - [x] Source PDF and parsed-chunk spot-checks completed at the developer's request.
-- [ ] Official IPC/BNS correspondence source verified for the mapping table; this
-      can use an official web table and does not require another corpus PDF.
+- [x] Official NCRB IPC/BNS correspondence source checked; 50 selected IPC sections
+      recorded as 54 pairs without adding another corpus PDF.
 
 Original full-corpus backlog (deferred by user request):
 
@@ -110,7 +110,7 @@ Original full-corpus backlog (deferred by user request):
 - [ ] Optional corpus additions decided: Code on Wages 2019 and Code on Social
       Security 2020. Optional means they are not silently assumed to exist.
 - [ ] Manifest entry per PDF: file, act, year, exact official source_url.
-- [ ] About 50 IPC/BNS mappings copied from the official correspondence table;
+- [x] About 50 IPC/BNS mappings copied from the official correspondence table;
       columns old_code, old_section, new_code, new_section, title. Include commonly
       requested sections 420, 302, 376, 498A, 506, 379, 406, 304B, 354 and 509.
       Do not infer mappings from memory.
@@ -357,6 +357,7 @@ Independent developer checks and commit review remain the next checkpoint.
 
 ## Step 6: verified gold set and baseline evaluation
 
+- [x] Source-checked 100-question development set and local validation command.
 - [ ] 100 developer-verified questions: 60 direct, 15 IPC/BNS, 10 multi-section,
       15 out-of-scope; at most 30 initially drafted from chunks, all verified.
 - [ ] Rows include id, question, reference_answer, expected_act, expected_sections,
@@ -370,6 +371,49 @@ Independent developer checks and commit review remain the next checkpoint.
 - [ ] Each harness preserves the other harness results rather than overwriting them.
 - [ ] make eval RUN=baseline MODE=baseline completes; generated TABLE.md has the
       baseline row; developer commits actual results.
+
+2026-12-02 dataset checkpoint: eval/gold.jsonl has 60 direct questions (30 per
+Act), 15 IPC/BNS correspondence questions, 10 multi-section questions and 15
+out-of-scope questions. The first 30 were drafted from BNS chunks; the Consumer
+Protection questions used the original PDF pages. Correspondence uses the
+official NCRB table, and multi-section references combine the relevant original
+provisions. References carry canonical Act/section citations. Every in-scope
+expected section has a short source anchor and original PDF page; refusals carry
+the exact NOT_FOUND answer and an explicit reason the requested source is absent.
+Corpus SHA-256 fingerprints and page counts fix the two enacted-text snapshots.
+These checks do not establish consolidated current law or expert certification.
+
+Checked the auxiliary table against the
+[official NCRB Sankalan correspondence table](https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html).
+It contains 50 distinct IPC sections and 54 pairs. Separate rows retain the
+offence/definition split for IPC 498A, both IPC 506 punishment subsections and
+three IPC 390 robbery subsections. Correspondence does not imply identical
+penalties or commencement dates. This data will support the later graph lookup;
+the baseline still performs dense retrieval without query rewriting.
+
+The validation command rejects inconsistent scope labels, duplicate questions
+or IDs, missing evidence/citations, incorrect category counts and IPC labels that
+disagree with the correspondence data. Run from the project root:
+
+```bash
+uv run python eval/validate_gold.py --check-pdfs
+make lint
+make test
+```
+
+Both original PDF fingerprints and every recorded source anchor passed. An
+additional local source-order check compared all 73 chunks spanning the 56
+gold-labelled sections with the original PDF text, ignoring whitespace and
+marginal Act references. These are source-correspondence checks, not benchmark
+scores. The required lint/format checks passed and the suite reported 117 passed.
+No generation, embedding or judge provider calls were made in this checkpoint.
+
+This is a development set with repeated provisions across question categories,
+not an unseen holdout. Independent developer review remains pending. See
+[evaluation instructions](eval/README.md) for source provenance and scope details.
+The retrieval/RAGAS/refusal scripts, resumable provider calls, saved baseline
+results and generated comparison table are the next checkpoint; make eval is not
+ready yet. No evaluation score has been claimed.
 
 ## Step 7: hybrid retrieval and reranking
 
