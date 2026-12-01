@@ -63,19 +63,25 @@ the scripts call the same baseline service directly. Evaluation currently suppor
 
 ```bash
 # Plan without contacting Qdrant, loading models or calling a provider.
-uv run python eval/run_ragas.py --mode baseline --name baseline --limit 10 --dry-run
+uv run python eval/run_ragas.py --mode baseline --name baseline_citations_v2 --limit 10 --dry-run
 
 # All 85 in-scope questions; local embeddings and Qdrant only.
-uv run python eval/run_retrieval_eval.py --mode baseline --name baseline
+uv run python eval/run_retrieval_eval.py --mode baseline --name baseline_citations_v2
 
 # Real generator/judge calls; bounded and resumable.
-uv run python eval/run_ragas.py --mode baseline --name baseline --limit 10 --max-calls 10
-uv run python eval/run_refusal_eval.py --mode baseline --name baseline --limit 10 --max-calls 10
+uv run python eval/run_ragas.py --mode baseline --name baseline_citations_v2 --limit 10 --max-calls 5
+uv run python eval/run_refusal_eval.py --mode baseline --name baseline_citations_v2 --limit 10 --max-calls 5
 uv run python eval/make_table.py
 
 # Full target. Several bounded invocations may be needed to finish.
-make eval RUN=baseline MODE=baseline
+make eval RUN=baseline_citations_v2 MODE=baseline
 ```
+
+The saved `baseline` run predates the Unicode citation-bracket correction and is
+retained unchanged as historical evidence. Use `baseline_citations_v2` for the
+corrected validator. Code fingerprints prevent resuming the older run with this
+code; answers and scores from the two versions must not be mixed. Judge subcall
+caches may still be reused when their complete inputs and settings are identical.
 
 `--limit` selects a fixed, shuffled prefix with EVAL_SEED (default 42), not the
 next unprocessed batch. Repeating the same command resumes that prefix; increase

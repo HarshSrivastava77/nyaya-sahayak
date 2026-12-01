@@ -475,6 +475,33 @@ round trips, locks, changed-config rejection, merged stages, provider failures,
 strict refusal detection, undefined scores and generated tables. Provider planning
 and zero-call resume checks completed; the full live quality run remains pending.
 
+2026-12-02 citation-format correction: the developer's next batches exposed a
+direct Consumer Protection repeal question (d59) being refused despite Section
+107 ranking first and being included in generation context. The saved response
+had citation_fixed=true. One diagnostic wrapper call with that saved context
+returned a correct factual answer with the label enclosed in Unicode brackets:
+`【Consumer Protection Act, Section 107】`. The existing ASCII-only parser rejected
+the label and replaced the answer with NOT_FOUND. This is a formatting failure,
+not evidence that the source passage was absent. The additional diagnostic call
+used 1,059 prompt tokens and 68 completion tokens.
+
+The validator now normalizes those brackets to square brackets before applying
+the same canonical Act/section membership checks and citation deduplication.
+Normalization is reported through citation_fixed. Abbreviations, unavailable
+Acts/sections and malformed citations still fail closed. Prompts, retrieval,
+source selection and gold references were not changed to improve this item.
+The saved raw diagnostic response passed a local replay without another provider
+call. The suite reported 138 passed; the existing upstream deprecation warning
+remains. Regression cases cover the observed Consumer Protection answer, mixed
+bracket styles, duplicate citations and invalid Unicode-labelled citations.
+
+Keep eval/results/baseline.json as the pre-correction record, including the
+developer's completed and partial judge work. The corrected version uses the new
+run name baseline_citations_v2: changed-code fingerprints intentionally prevent
+resuming the original name. A fresh local retrieval run and generated table start
+that version without provider usage. No old answer or metric is manually patched
+into the new run. Full corrected answer/refusal/RAGAS coverage remains pending.
+
 ## Step 7: hybrid retrieval and reranking
 
 - [ ] Qdrant prefetch dense+sparse with RRF, top 20; optional named-act filter.

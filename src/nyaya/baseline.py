@@ -37,6 +37,8 @@ def pack_context(question: str, chunks: list[Chunk], settings: Settings) -> list
 
 def validate_answer(answer: str, sources: list[Chunk]) -> tuple[str, list[Citation], bool]:
     answer = answer.strip()
+    original_answer = answer
+    answer = answer.translate(str.maketrans({"【": "[", "】": "]"}))
     if answer == NOT_FOUND:
         return NOT_FOUND, [], False
     available = {(source.act.casefold(), source.section_no): source.act for source in sources}
@@ -57,7 +59,7 @@ def validate_answer(answer: str, sources: list[Chunk]) -> tuple[str, list[Citati
         return f"[{act}, Section {match[2]}]"
 
     normalized = _CITATION.sub(canonical, answer)
-    return normalized, citations, normalized != answer
+    return normalized, citations, normalized != original_answer
 
 
 class BaselineService:

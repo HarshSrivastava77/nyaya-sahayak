@@ -85,6 +85,11 @@ def test_empty_retrieval_returns_exact_refusal_without_a_provider_call(
         "An answer [Consumer Protection Act, Section 318]",
         "An answer [BNS, Section 318]",
         "An answer [Bharatiya Nyaya Sanhita, Section 318] [Fake Act, Section abc]",
+        "An answer 【Bharatiya Nyaya Sanhita, Section 999】",
+        "An answer 【Consumer Protection Act, Section 318】",
+        "An answer 【BNS, Section 318】",
+        "An answer [Bharatiya Nyaya Sanhita, Section 318] 【Fake Act, Section abc】",
+        "An answer 【Bharatiya Nyaya Sanhita, Section 318",
     ],
 )
 def test_missing_invented_or_malformed_citations_fail_closed(
@@ -106,6 +111,51 @@ def test_citation_normalization_deduplicates_and_preserves_source_names(
     assert text.count("[Bharatiya Nyaya Sanhita, Section 318]") == 2
     assert len(citations) == 1
     assert fixed is True
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "An answer 【Bharatiya Nyaya Sanhita, Section 318】.",
+        "An answer [Bharatiya Nyaya Sanhita, Section 318] "
+        "and 【Bharatiya Nyaya Sanhita, Section 318】.",
+    ],
+)
+def test_unicode_citation_brackets_are_canonicalized(
+    sample_sources: list[Chunk],
+    text: str,
+) -> None:
+    normalized, citations, fixed = validate_answer(text, sample_sources)
+    assert normalized != NOT_FOUND
+    assert "【" not in normalized and "】" not in normalized
+    assert "[Bharatiya Nyaya Sanhita, Section 318]" in normalized
+    assert len(citations) == 1
+    assert fixed is True
+
+
+def test_consumer_repeal_answer_with_unicode_citation_is_not_refused(
+    baseline_settings: Settings,
+    sample_sources: list[Chunk],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    source = sample_sources[0].model_copy(
+        update={"act": "Consumer Protection Act", "section_no": "107"}
+    )
+    raw = (
+        "The 2019 Act repeals the earlier Consumer Protection Act, 1986"
+        "【Consumer Protection Act, Section 107】."
+    )
+    monkeypatch.setattr(
+        llm,
+        "chat",
+        MagicMock(return_value=(raw, TokenUsage(prompt_tokens=100, completion_tokens=20))),
+    )
+    response = BaselineService(baseline_settings, lambda q, k: [source]).answer(
+        "Which earlier Consumer Protection Act does the 2019 Act repeal?"
+    )
+    assert response.answer.endswith("[Consumer Protection Act, Section 107].")
+    assert response.citations[0].section_no == "107"
+    assert response.citation_fixed is True
 
 
 def test_model_refusal_is_exact_and_still_accounts_for_usage(

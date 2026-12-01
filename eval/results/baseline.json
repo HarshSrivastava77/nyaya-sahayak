@@ -36,7 +36,7 @@
     "judge_profile": "ragas-no-examples-relevancy-strictness-1"
   },
   "created_at": "2026-12-01T18:59:49.881132+00:00",
-  "updated_at": "2026-12-01T19:03:50.703009+00:00",
+  "updated_at": "2026-12-01T19:20:05.793409+00:00",
   "in_scope_count": 85,
   "out_of_scope_count": 15,
   "retrieval": {
@@ -4165,11 +4165,84 @@
       "cost_inr": "0",
       "cached": false,
       "citation_fixed": false
+    },
+    "d59": {
+      "answer": "I couldn't find this in the laws and circulars I have. Please consult a lawyer or the official text.",
+      "citations": [],
+      "sources": [
+        {
+          "id": "d6cc38f2-5e47-5cf5-a1fa-9f29c9f087b7",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "VIII",
+          "section_no": "107",
+          "section_title": "Repeal and savings",
+          "text": "Consumer Protection Act, Chapter VIII, Section 107: Repeal and savings\n(1) The Consumer Protection Act, 1986 is hereby repealed.\n68 of 1986.\n(2) Notwithstanding such repeal, anything done or any action taken or purported to\nhave been done or taken under the Act hereby repealed shall, in so far as it is not inconsistent\nwith the provisions of this Act, be deemed to have been done or taken under the corresponding\nprovisions of this Act.\n10 of 1897.\n(3) The mention of particular matters in sub-section (2) shall not be held to prejudice\nor affect the general application of section 6 of the General Clauses Act, 1897 with regard to\nthe effect of repeal.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 39
+        },
+        {
+          "id": "1c2e8bda-7810-5e71-b4c4-a4e03fcf28cf",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "I",
+          "section_no": "1",
+          "section_title": "Short title, extent, commencement and application",
+          "text": "Consumer Protection Act, Chapter I, Section 1: Short title, extent, commencement and application\n(1) This Act may be called the Consumer Protection Act, 2019.\n(2) It extends to the whole of India except the State of Jammu and Kashmir.\n(3) It shall come into force on such date as the Central Government may, by notification,\nappoint and different dates may be appointed for different States and for different provisions\nof this Act and any reference in any such provision to the commencement of this Act shall be\nconstrued as a reference to the coming into force of that provision.\n(4) Save as otherwise expressly provided by the Central Government, by notification,\nthis Act shall apply to all goods and services.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 1
+        },
+        {
+          "id": "ad6cb0e7-1fae-5ca4-ae6c-a58e3f536553",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "IV",
+          "section_no": "56",
+          "section_title": "Transitional provision",
+          "text": "Consumer Protection Act, Chapter IV, Section 56: Transitional provision\nThe President and every other member appointed immediately before the\ncommencement of section 177 of the Finance Act, 2017 shall continue to be governed by the\nprovisions of the Consumer Protection Act, 1986 and the rules made thereunder as if this Act\nhad not come into force.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 26
+        },
+        {
+          "id": "548f3ec1-983e-5018-be19-b3f18dbdefd2",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "VIII",
+          "section_no": "105",
+          "section_title": "Rules and regulations to be laid before each House of Parliament",
+          "text": "Consumer Protection Act, Chapter VIII, Section 105: Rules and regulations to be laid before each House of Parliament\n(1) Every rule and every regulation made under this Act shall be laid, as soon as\nmay be after it is made, before each House of Parliament, while it is in session, for a total\nperiod of thirty days which may be comprised in one session or in two or more successive\nsessions, and if, before the expiry of the session immediately following the session or the\nsuccessive sessions aforesaid, both Houses agree in making any modification in the rule or\nregulation or both Houses agree that the rule or regulation shall thereafter have effect only\nin such modified form or be of no effect, as the case may be; so, however, that any such\nmodification or annulment shall be without prejudice to the validity of anything previously\ndone under that rule or regulation.\n(2) Every rule made by a State Government under this Act shall be laid as soon as may\nbe after it is made, before the State Legislature.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 39
+        },
+        {
+          "id": "55a2818d-c2ad-5b1f-8a4e-b3dd14cf4ccf",
+          "act": "Consumer Protection Act",
+          "year": 2019,
+          "chapter": "VIII",
+          "section_no": "106",
+          "section_title": "Power to remove difficulties",
+          "text": "Consumer Protection Act, Chapter VIII, Section 106: Power to remove difficulties\nIf any difficulty arises in giving effect to the provisions of this Act, the Central\nGovernment may, by order in the Official Gazette, make such provisions not inconsistent\nwith the provisions of this Act as appear to it to be necessary or expedient for removing the\ndifficulty:\nProvided that no such order shall be made after the expiry of a period of two years\nfrom the commencement of this Act.",
+          "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+          "page_start": 39
+        }
+      ],
+      "route": "baseline",
+      "latency_ms": 1670.8557829988422,
+      "cost_inr": "0",
+      "cached": false,
+      "citation_fixed": true
     }
   },
   "ragas": {
     "m03": {
-      "faithfulness": 0.0
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.0,
+      "context_recall": 0.0
+    },
+    "d59": {
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0
     }
   },
   "attempts": [
@@ -4231,9 +4304,150 @@
       "usage": [],
       "cost_inr": "0",
       "error": "CallLimitReached"
+    },
+    {
+      "item_id": "m03",
+      "stage": "ragas",
+      "metric": "answer_relevancy",
+      "latency_ms": 1843.2552599988412,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 497,
+            "completion_tokens": 159
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "m03",
+      "stage": "ragas",
+      "metric": "context_precision",
+      "latency_ms": 43769.77125099984,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 708,
+            "completion_tokens": 136
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 743,
+            "completion_tokens": 131
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 923,
+            "completion_tokens": 103
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "m03",
+      "stage": "ragas",
+      "metric": "context_recall",
+      "latency_ms": 15131.233605998204,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1716,
+            "completion_tokens": 199
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d59",
+      "stage": "answer",
+      "metric": null,
+      "latency_ms": 1670.947671000249,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1059,
+            "completion_tokens": 68
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d59",
+      "stage": "ragas",
+      "metric": "faithfulness",
+      "latency_ms": 29008.3063760012,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 401,
+            "completion_tokens": 183
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 1405,
+            "completion_tokens": 184
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d59",
+      "stage": "ragas",
+      "metric": "answer_relevancy",
+      "latency_ms": 20.59951899900625,
+      "usage": [],
+      "cost_inr": "0",
+      "error": null
+    },
+    {
+      "item_id": "d59",
+      "stage": "ragas",
+      "metric": "context_precision",
+      "latency_ms": 29872.781043999566,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 610,
+            "completion_tokens": 93
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 601,
+            "completion_tokens": 107
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": "CallLimitReached"
     }
   ],
   "stops": [
+    "ragas: call allowance reached; resume with the same run name",
+    "ragas: call allowance reached; resume with the same run name",
     "ragas: call allowance reached; resume with the same run name",
     "ragas: call allowance reached; resume with the same run name"
   ],
@@ -4241,33 +4455,33 @@
     "retrieval_completed": 85,
     "in_scope_total": 85,
     "out_of_scope_total": 15,
-    "answers_completed": 1,
-    "ragas_completed": 0,
+    "answers_completed": 2,
+    "ragas_completed": 1,
     "complete": false,
     "hit_at_1": 0.7176470588235294,
     "hit_at_5": 0.8941176470588236,
     "mrr_at_10": 0.781484593837535,
     "refusal_completed": 0,
     "refusal_correct": null,
-    "false_refusal_completed": 1,
+    "false_refusal_completed": 2,
     "false_refusal": 1.0,
     "citation_accuracy": 0.0,
-    "p50_latency_ms": 1713.9328600005683,
-    "p95_latency_ms": 1713.9328600005683,
+    "p50_latency_ms": 1692.3943214997053,
+    "p95_latency_ms": 1711.779006150482,
     "retrieval_p50_ms": 15.818455998669378,
     "retrieval_p95_ms": 25.915107599576,
     "avg_cost_inr": "0",
     "total_attempt_cost_inr": "0",
-    "prompt_tokens": 3430,
-    "completion_tokens": 464,
-    "observed_completions": 3,
+    "prompt_tokens": 12093,
+    "completion_tokens": 1827,
+    "observed_completions": 13,
     "faithfulness": 0.0,
-    "faithfulness_count": 1,
-    "answer_relevancy": null,
-    "answer_relevancy_count": 0,
-    "context_precision": null,
-    "context_precision_count": 0,
-    "context_recall": null,
-    "context_recall_count": 0
+    "faithfulness_count": 2,
+    "answer_relevancy": 0.0,
+    "answer_relevancy_count": 2,
+    "context_precision": 0.0,
+    "context_precision_count": 1,
+    "context_recall": 0.0,
+    "context_recall_count": 1
   }
 }
