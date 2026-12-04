@@ -33,6 +33,18 @@ No metric may be written without the corresponding saved evaluation output.
 
 ## Day 0: shared setup
 
+2026-12-04 quota handling: added optional GROQ_FALLBACK_API_KEY for a second Groq
+credential serving the same configured model. A primary HTTP 429 can switch once
+to that credential within the existing LLM_MAX_ATTEMPTS total request budget;
+authentication failures, invalid output and other providers do not trigger it.
+No fallback client is opened for a successful primary call or a duplicate key.
+Keys stay in local configuration and never enter logs or evaluation snapshots.
+Evaluation identity records whether fallback is enabled, not the credential.
+Because the wrapper code changed, retain baseline_judge_v3 and start a new run
+name after independent checks. Compatible judge-cache entries remain reusable.
+The later main-checkout features are unchanged. Live fallback validation still
+requires the second credential to be configured locally.
+
 - [x] Parent is a plain folder; Project 1 has its own repository on branch main.
 - [x] Existing Git identity inspected; no placeholder identity or remote installed.
 - [x] MIT license; Python ignores; local instruction and scratch exclusions.

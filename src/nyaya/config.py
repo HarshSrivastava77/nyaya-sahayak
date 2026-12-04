@@ -15,6 +15,7 @@ class Settings(BaseSettings):
         default_factory=lambda: ["http://localhost:8501", "http://127.0.0.1:8501"]
     )
     groq_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
+    groq_fallback_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
     openai_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
     llm_model: str = "groq/openai/gpt-oss-20b"
     judge_model: str = "groq/openai/gpt-oss-20b"

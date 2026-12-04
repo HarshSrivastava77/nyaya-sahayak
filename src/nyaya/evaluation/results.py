@@ -48,6 +48,7 @@ def atomic_write(path: Path, text: str) -> None:
 
 class EvalConfig(DomainModel):
     mode: Literal["baseline"] = "baseline"
+    groq_fallback_enabled: bool = False
     seed: int
     llm_model: str
     judge_model: str

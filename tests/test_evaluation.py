@@ -3,7 +3,7 @@ from pathlib import Path
 from unittest.mock import MagicMock
 
 import pytest
-from pydantic import BaseModel
+from pydantic import BaseModel, SecretStr
 
 from nyaya import llm
 from nyaya.config import Settings
@@ -169,6 +169,26 @@ def test_historical_config_retains_original_judge_limit(eval_settings: Settings)
     payload.pop("judge_max_output_tokens")
     historical = type(fresh(eval_settings).config).model_validate(payload)
     assert historical.judge_max_output_tokens == 1024
+
+
+def test_fallback_policy_changes_run_identity_without_recording_secrets(
+    eval_settings: Settings, tmp_path: Path
+) -> None:
+    original = fresh(eval_settings)
+    assert not original.config.groq_fallback_enabled
+    enabled_settings = eval_settings.model_copy(
+        update={"groq_fallback_api_key": SecretStr("fallback-test-value")}
+    )
+    changed = fresh(enabled_settings)
+    assert changed.config.groq_fallback_enabled
+    assert "fallback-test-value" not in changed.model_dump_json()
+    store = ResultStore(tmp_path / "result.json")
+    store.save(original)
+    with pytest.raises(ValueError, match="changed"):
+        store.load(changed)
+    payload = original.config.model_dump()
+    payload.pop("groq_fallback_enabled")
+    assert not type(original.config).model_validate(payload).groq_fallback_enabled
 
 
 def test_zero_allowance_never_calls_judge(

@@ -98,6 +98,12 @@ def make_config(settings: Settings, index_sha256: str) -> EvalConfig:
         code.update(str(path.relative_to(ROOT)).replace("\\", "/").encode())
         code.update(path.read_bytes())
     return EvalConfig(
+        groq_fallback_enabled=(
+            any(model.startswith("groq/") for model in (settings.llm_model, settings.judge_model))
+            and bool(settings.groq_fallback_api_key.get_secret_value().strip())
+            and settings.groq_fallback_api_key.get_secret_value().strip()
+            != settings.groq_api_key.get_secret_value().strip()
+        ),
         seed=settings.eval_seed,
         llm_model=settings.llm_model,
         judge_model=settings.judge_model,
