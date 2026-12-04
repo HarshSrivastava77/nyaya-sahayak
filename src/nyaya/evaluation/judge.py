@@ -25,7 +25,10 @@ ResponseT = TypeVar("ResponseT", bound=BaseModel)
 class CachedJudge(InstructorBaseRagasLLM):
     def __init__(self, settings: Settings, budget: CallBudget, cache_dir: Path) -> None:
         self.settings = settings.model_copy(
-            update={"llm_prompt_token_budget": settings.eval_judge_prompt_token_budget}
+            update={
+                "llm_prompt_token_budget": settings.eval_judge_prompt_token_budget,
+                "llm_max_output_tokens": settings.eval_judge_max_output_tokens,
+            }
         )
         self.budget = budget
         self.cache_dir = cache_dir

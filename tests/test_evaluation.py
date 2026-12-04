@@ -137,13 +137,38 @@ def test_judge_cache_avoids_second_call_and_invalidates_model_change(
     assert call.call_count == 1
     assert judge.hits == 1 and budget.used == 1
     changed = CachedJudge(
-        eval_settings.model_copy(update={"llm_max_output_tokens": 99}), budget, tmp_path
+        eval_settings.model_copy(update={"eval_judge_max_output_tokens": 99}), budget, tmp_path
     )
     changed.generate("rubric", Verdict)
     assert call.call_count == 2
     args = call.call_args.kwargs
     assert args["model"] == eval_settings.judge_model
     assert args["settings"].llm_prompt_token_budget == eval_settings.eval_judge_prompt_token_budget
+    assert args["settings"].llm_max_output_tokens == 99
+    assert eval_settings.llm_max_output_tokens == 1024
+
+
+def test_judge_budget_is_separate_and_changes_run_identity(
+    eval_settings: Settings,
+    tmp_path: Path,
+) -> None:
+    judge = CachedJudge(eval_settings, CallBudget(0, 0), tmp_path / "cache")
+    assert judge.settings.llm_max_output_tokens == 3072
+    assert eval_settings.llm_max_output_tokens == 1024
+    original = fresh(eval_settings)
+    assert original.config.judge_max_output_tokens == 3072
+    store = ResultStore(tmp_path / "result.json")
+    store.save(original)
+    changed = fresh(eval_settings.model_copy(update={"eval_judge_max_output_tokens": 2048}))
+    with pytest.raises(ValueError, match="changed"):
+        store.load(changed)
+
+
+def test_historical_config_retains_original_judge_limit(eval_settings: Settings) -> None:
+    payload = fresh(eval_settings).config.model_dump()
+    payload.pop("judge_max_output_tokens")
+    historical = type(fresh(eval_settings).config).model_validate(payload)
+    assert historical.judge_max_output_tokens == 1024
 
 
 def test_zero_allowance_never_calls_judge(

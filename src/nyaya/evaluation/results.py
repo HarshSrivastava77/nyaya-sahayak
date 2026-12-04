@@ -57,6 +57,7 @@ class EvalConfig(DomainModel):
     prompt_budget: int
     judge_prompt_budget: int
     max_output_tokens: int
+    judge_max_output_tokens: int = 1024
     prices: dict[str, JsonValue]
     wrapper_max_attempts: int
     wrapper_timeout: float

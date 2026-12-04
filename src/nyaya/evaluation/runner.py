@@ -105,6 +105,7 @@ def make_config(settings: Settings, index_sha256: str) -> EvalConfig:
         prompt_budget=settings.llm_prompt_token_budget,
         judge_prompt_budget=settings.eval_judge_prompt_token_budget,
         max_output_tokens=settings.llm_max_output_tokens,
+        judge_max_output_tokens=settings.eval_judge_max_output_tokens,
         prices={k: v.model_dump(mode="json") for k, v in settings.model_prices_inr.items()},
         wrapper_max_attempts=settings.llm_max_attempts,
         wrapper_timeout=settings.llm_timeout_seconds,
