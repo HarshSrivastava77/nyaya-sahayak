@@ -4,7 +4,7 @@ from unittest.mock import MagicMock
 
 import pytest
 from openai import APIConnectionError, APIStatusError, AuthenticationError, RateLimitError
-from pydantic import BaseModel
+from pydantic import BaseModel, SecretStr
 
 from nyaya import llm
 from nyaya.config import Settings
@@ -167,3 +167,134 @@ def test_truncated_response_is_rejected_and_still_accounted(
     with llm.capture_usage() as records, pytest.raises(llm.LLMResponseError):
         llm.chat([{"role": "user", "content": "Hi"}], settings=config)
     assert len(records) == 1
+
+
+@pytest.fixture
+def fallback_sdk(sdk: MagicMock, config: Settings) -> tuple[MagicMock, MagicMock]:
+    config.groq_fallback_api_key = SecretStr("fallback-test-value")
+    primary_context = sdk.return_value
+    primary = primary_context.__enter__.return_value
+    fallback = MagicMock()
+    fallback.__enter__.return_value = fallback
+    fallback.chat.completions.create.return_value = primary.chat.completions.create.return_value
+    sdk.side_effect = [primary_context, fallback]
+    return primary, fallback
+
+
+@pytest.mark.parametrize("delay,code", [("120", None), ("0", "daily_limit_exceeded")])
+def test_groq_quota_uses_fallback_with_same_model_and_usage(
+    sdk: MagicMock,
+    fallback_sdk: tuple[MagicMock, MagicMock],
+    config: Settings,
+    caplog: pytest.LogCaptureFixture,
+    delay: str,
+    code: str | None,
+) -> None:
+    primary, fallback = fallback_sdk
+    primary.chat.completions.create.side_effect = provider_error(RateLimitError, 429, delay, code)
+    with llm.capture_usage() as records:
+        text, usage = llm.chat([{"role": "user", "content": "Hi"}], settings=config)
+    assert text == "Hello" and usage.total_tokens == 25
+    assert len(records) == 1 and records[0].model == config.llm_model
+    assert primary.chat.completions.create.call_count == 1
+    assert fallback.chat.completions.create.call_count == 1
+    assert primary.chat.completions.create.call_args == fallback.chat.completions.create.call_args
+    assert [call.kwargs["api_key"] for call in sdk.call_args_list] == [
+        "local-test-value",
+        "fallback-test-value",
+    ]
+    assert all(call.kwargs["max_retries"] == 0 for call in sdk.call_args_list)
+    assert "using fallback credential" in caplog.text
+    assert "local-test-value" not in caplog.text
+    assert "fallback-test-value" not in caplog.text
+
+
+def test_fallback_preserves_structured_output(
+    fallback_sdk: tuple[MagicMock, MagicMock], config: Settings
+) -> None:
+    primary, fallback = fallback_sdk
+    primary.chat.completions.create.side_effect = provider_error(RateLimitError, 429, "120")
+    fallback.chat.completions.create.return_value.choices[0].message.content = '{"relevant":true}'
+    result = llm.chat_json([{"role": "user", "content": "Classify"}], Decision, settings=config)
+    assert result.relevant
+    assert primary.chat.completions.create.call_args == fallback.chat.completions.create.call_args
+
+
+@pytest.mark.parametrize("attempts", [1, 2, 3])
+def test_fallback_keeps_one_total_attempt_budget_and_closes_clients(
+    sdk: MagicMock,
+    fallback_sdk: tuple[MagicMock, MagicMock],
+    config: Settings,
+    attempts: int,
+) -> None:
+    primary, fallback = fallback_sdk
+    config.llm_max_attempts = attempts
+    primary.chat.completions.create.side_effect = provider_error(RateLimitError, 429, "0")
+    fallback.chat.completions.create.side_effect = provider_error(RateLimitError, 429, "0")
+    with pytest.raises(llm.LLMRateLimitError):
+        llm.chat([{"role": "user", "content": "Hi"}], settings=config)
+    assert primary.chat.completions.create.call_count == 1
+    assert fallback.chat.completions.create.call_count == attempts - 1
+    assert sdk.call_count == min(attempts, 2)
+    sdk.return_value.__exit__.assert_called_once()
+    if attempts > 1:
+        fallback.__exit__.assert_called_once()
+    else:
+        fallback.__enter__.assert_not_called()
+
+
+def test_exhausted_fallback_reports_its_retry_time(
+    fallback_sdk: tuple[MagicMock, MagicMock], config: Settings
+) -> None:
+    primary, fallback = fallback_sdk
+    primary.chat.completions.create.side_effect = provider_error(RateLimitError, 429, "120")
+    fallback.chat.completions.create.side_effect = provider_error(RateLimitError, 429, "600")
+    with pytest.raises(llm.LLMRateLimitError) as caught:
+        llm.chat([{"role": "user", "content": "Hi"}], settings=config)
+    assert caught.value.retry_after == 600
+
+
+@pytest.mark.parametrize("status", [400, 401, 503])
+def test_fallback_is_not_used_for_non_quota_errors(
+    sdk: MagicMock,
+    fallback_sdk: tuple[MagicMock, MagicMock],
+    config: Settings,
+    status: int,
+) -> None:
+    primary, fallback = fallback_sdk
+    primary.chat.completions.create.side_effect = provider_error(APIStatusError, status, "0")
+    with pytest.raises(llm.LLMError):
+        llm.chat([{"role": "user", "content": "Hi"}], settings=config)
+    assert sdk.call_count == 1
+    fallback.chat.completions.create.assert_not_called()
+
+
+def test_duplicate_fallback_does_not_retry_a_daily_limit(sdk: MagicMock, config: Settings) -> None:
+    config.groq_fallback_api_key = SecretStr(" local-test-value ")
+    create = sdk.return_value.__enter__.return_value.chat.completions.create
+    create.side_effect = provider_error(RateLimitError, 429, "0", "daily_limit_exceeded")
+    with pytest.raises(llm.LLMRateLimitError):
+        llm.chat([{"role": "user", "content": "Hi"}], settings=config)
+    assert sdk.call_count == create.call_count == 1
+
+
+def test_non_groq_quota_does_not_use_groq_fallback(
+    sdk: MagicMock, fallback_sdk: tuple[MagicMock, MagicMock], config: Settings
+) -> None:
+    primary, fallback = fallback_sdk
+    primary.chat.completions.create.side_effect = provider_error(
+        RateLimitError, 429, "0", "daily_limit_exceeded"
+    )
+    with pytest.raises(llm.LLMRateLimitError):
+        llm.chat([{"role": "user", "content": "Hi"}], model="fixture-model", settings=config)
+    assert sdk.call_count == 1
+    fallback.chat.completions.create.assert_not_called()
+
+
+def test_successful_primary_does_not_open_fallback(
+    sdk: MagicMock, fallback_sdk: tuple[MagicMock, MagicMock], config: Settings
+) -> None:
+    _, fallback = fallback_sdk
+    llm.chat([{"role": "user", "content": "Hi"}], settings=config)
+    assert sdk.call_count == 1
+    fallback.chat.completions.create.assert_not_called()

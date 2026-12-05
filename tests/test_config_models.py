@@ -9,10 +9,15 @@ from nyaya.models import AskRequest, Chunk
 
 def test_settings_load_dotenv_and_mask_key(tmp_path: Path) -> None:
     env = tmp_path / ".env"
-    env.write_text("GROQ_API_KEY=local-test-value\nTOP_K_RERANK=2\n", encoding="utf-8")
+    env.write_text(
+        "GROQ_API_KEY=local-test-value\nGROQ_FALLBACK_API_KEY=fallback-test-value\nTOP_K_RERANK=2\n",
+        encoding="utf-8",
+    )
     settings = Settings(_env_file=env)
     assert settings.groq_api_key == SecretStr("local-test-value")
     assert "local-test-value" not in repr(settings)
+    assert settings.groq_fallback_api_key == SecretStr("fallback-test-value")
+    assert "fallback-test-value" not in repr(settings)
     assert settings.top_k_rerank == 2
 
 

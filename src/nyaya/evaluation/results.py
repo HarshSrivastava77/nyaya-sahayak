@@ -48,6 +48,7 @@ def atomic_write(path: Path, text: str) -> None:
 
 class EvalConfig(DomainModel):
     mode: Literal["baseline"] = "baseline"
+    groq_fallback_enabled: bool = False
     seed: int
     llm_model: str
     judge_model: str
@@ -57,6 +58,7 @@ class EvalConfig(DomainModel):
     prompt_budget: int
     judge_prompt_budget: int
     max_output_tokens: int
+    judge_max_output_tokens: int = 1024
     prices: dict[str, JsonValue]
     wrapper_max_attempts: int
     wrapper_timeout: float

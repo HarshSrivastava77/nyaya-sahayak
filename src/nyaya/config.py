@@ -15,6 +15,7 @@ class Settings(BaseSettings):
         default_factory=lambda: ["http://localhost:8501", "http://127.0.0.1:8501"]
     )
     groq_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
+    groq_fallback_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
     openai_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
     llm_model: str = "groq/openai/gpt-oss-20b"
     judge_model: str = "groq/openai/gpt-oss-20b"
@@ -39,6 +40,7 @@ class Settings(BaseSettings):
     llm_max_output_tokens: int = Field(default=1024, ge=1, le=4096)
     llm_prompt_token_budget: int = Field(default=2000, ge=128, le=16384)
     eval_judge_prompt_token_budget: int = Field(default=4096, ge=128, le=16384)
+    eval_judge_max_output_tokens: int = Field(default=3072, ge=1, le=4096)
     eval_seed: int = 42
     eval_max_calls: int = Field(default=10, ge=0, le=1000)
     eval_call_interval_seconds: float = Field(default=15, ge=0, le=60)

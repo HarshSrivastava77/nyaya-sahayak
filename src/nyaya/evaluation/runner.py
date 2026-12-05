@@ -98,6 +98,12 @@ def make_config(settings: Settings, index_sha256: str) -> EvalConfig:
         code.update(str(path.relative_to(ROOT)).replace("\\", "/").encode())
         code.update(path.read_bytes())
     return EvalConfig(
+        groq_fallback_enabled=(
+            any(model.startswith("groq/") for model in (settings.llm_model, settings.judge_model))
+            and bool(settings.groq_fallback_api_key.get_secret_value().strip())
+            and settings.groq_fallback_api_key.get_secret_value().strip()
+            != settings.groq_api_key.get_secret_value().strip()
+        ),
         seed=settings.eval_seed,
         llm_model=settings.llm_model,
         judge_model=settings.judge_model,
@@ -105,6 +111,7 @@ def make_config(settings: Settings, index_sha256: str) -> EvalConfig:
         prompt_budget=settings.llm_prompt_token_budget,
         judge_prompt_budget=settings.eval_judge_prompt_token_budget,
         max_output_tokens=settings.llm_max_output_tokens,
+        judge_max_output_tokens=settings.eval_judge_max_output_tokens,
         prices={k: v.model_dump(mode="json") for k, v in settings.model_prices_inr.items()},
         wrapper_max_attempts=settings.llm_max_attempts,
         wrapper_timeout=settings.llm_timeout_seconds,
