@@ -25,7 +25,7 @@ eval:
 	uv run python eval/make_table.py
 
 docker-up:
-	docker compose up -d
+	docker compose --profile app up -d
 
 ingest:
 	uv run python scripts/ingest.py

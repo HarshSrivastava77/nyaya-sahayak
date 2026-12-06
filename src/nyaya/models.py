@@ -36,6 +36,12 @@ class AskRequest(DomainModel):
         return self
 
 
+class TraceEvent(DomainModel):
+    node: str
+    latency_ms: float = Field(default=0, ge=0)
+    calls: int = Field(default=0, ge=0)
+
+
 class AskResponse(DomainModel):
     answer: str
     citations: list[Citation] = Field(default_factory=list)
@@ -45,6 +51,10 @@ class AskResponse(DomainModel):
     cost_inr: Decimal = Field(ge=0)
     cached: bool = False
     citation_fixed: bool = False
+    grounded: bool = False
+    rewrites: int = 0
+    trace: list[TraceEvent] = Field(default_factory=list)
+    mapping_notes: list[str] = Field(default_factory=list)
 
 
 class TokenUsage(DomainModel):

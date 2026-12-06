@@ -4,12 +4,14 @@ import logging
 import math
 import random
 import re
+from contextlib import nullcontext
 from importlib.metadata import version
 from pathlib import Path
 from time import perf_counter
 from typing import Any, Literal
 
 from nyaya import llm
+from nyaya.api.schemas import Mode
 from nyaya.baseline import BaselineService
 from nyaya.config import Settings, get_settings
 from nyaya.cost import cost_inr, total_cost_inr
@@ -26,9 +28,12 @@ from nyaya.evaluation.results import (
     atomic_write,
     digest,
 )
+from nyaya.graph.agent import AgenticService
+from nyaya.graph.mapping import rewrite_query
 from nyaya.ingest.index import get_client
 from nyaya.models import Chunk, TokenUsage
 from nyaya.retrieval.hybrid import dense_search
+from nyaya.retrieval.rerank import HybridRetriever
 
 ROOT = Path(__file__).resolve().parents[3]
 logger = logging.getLogger(__name__)
@@ -36,15 +41,34 @@ Stage = Literal["retrieval", "ragas", "refusal"]
 
 
 class LocalPipeline:
-    def __init__(self, settings: Settings) -> None:
+    def __init__(self, settings: Settings, mode: Mode = "baseline") -> None:
         if settings.embed_model in {"text-embedding-3-small", "openai/text-embedding-3-small"}:
             raise ValueError("Evaluation currently requires a local embedding model")
         self.settings = settings
+        self.mode = mode
+        self.hybrid: HybridRetriever | None = None
         self.client = get_client(settings)
         self.embedder: DenseEmbedder | None = None
-        self.service = BaselineService(settings, retriever=self.retrieve)
+        self.service = (
+            AgenticService(settings)
+            if mode == "agentic"
+            else BaselineService(
+                settings,
+                retriever=lambda query, k: self.retrieve(
+                    query,
+                    5 if mode == "baseline" else settings.top_k_rerank,
+                ),
+            )
+        )
 
     def retrieve(self, question: str, k: int) -> list[Chunk]:
+        if self.mode == "agentic":
+            question, _ = rewrite_query(question, self.settings.ipc_mapping_path)
+            return self.service.retrieve(question, k)
+        if self.mode == "hybrid":
+            if self.hybrid is None:
+                self.hybrid = HybridRetriever(self.settings)
+            return self.hybrid.retrieve(question, k)
         if self.embedder is None:
             self.embedder = DenseEmbedder(self.settings)
         return dense_search(
@@ -89,15 +113,37 @@ class LocalPipeline:
         self.client.close()
         if self.embedder is not None:
             self.embedder.close()
+        if self.hybrid is not None:
+            self.hybrid.close()
 
 
-def make_config(settings: Settings, index_sha256: str) -> EvalConfig:
+def make_config(
+    settings: Settings,
+    index_sha256: str,
+    mode: Mode = "baseline",
+    gold_path: Path | None = None,
+) -> EvalConfig:
     paths = sorted((ROOT / "src/nyaya").rglob("*.py")) + sorted((ROOT / "eval").glob("*.py"))
     code = hashlib.sha256()
     for path in paths:
         code.update(str(path.relative_to(ROOT)).replace("\\", "/").encode())
         code.update(path.read_bytes())
     return EvalConfig(
+        mode=mode,
+        groq_fallback_enabled=bool(settings.groq_fallback_api_key.get_secret_value().strip()),
+        generation_top_k=5 if mode == "baseline" else settings.top_k_rerank,
+        judge_max_output_tokens=settings.eval_judge_max_output_tokens,
+        rerank_model="" if mode == "baseline" else settings.rerank_model,
+        graph_settings_sha256=digest(
+            {
+                "calls": settings.graph_max_calls,
+                "tokens": settings.graph_token_budget,
+                "rewrites": settings.max_rewrites,
+                "retrieve": settings.top_k_retrieve,
+                "judge_prompt": settings.graph_judge_prompt_token_budget,
+            }
+        ),
+        mapping_sha256=hashlib.sha256(settings.ipc_mapping_path.read_bytes()).hexdigest(),
         seed=settings.eval_seed,
         llm_model=settings.llm_model,
         judge_model=settings.judge_model,
@@ -109,7 +155,9 @@ def make_config(settings: Settings, index_sha256: str) -> EvalConfig:
         wrapper_max_attempts=settings.llm_max_attempts,
         wrapper_timeout=settings.llm_timeout_seconds,
         wrapper_retry_wait=settings.llm_max_retry_wait_seconds,
-        gold_sha256=hashlib.sha256((ROOT / "eval/gold.jsonl").read_bytes()).hexdigest(),
+        gold_sha256=hashlib.sha256(
+            (gold_path or ROOT / "eval/gold.jsonl").read_bytes()
+        ).hexdigest(),
         corpus_sha256=hashlib.sha256((ROOT / "eval/corpus.json").read_bytes()).hexdigest(),
         index_sha256=index_sha256,
         code_sha256=code.hexdigest(),
@@ -147,6 +195,7 @@ def run_stage(
     budget = CallBudget(max_calls, settings.eval_call_interval_seconds)
     selected = selection(rows, stage, settings.eval_seed, limit)
     metrics: dict[str, Any] | None = None
+    metric_failed = False
     try:
         for row in selected:
             if stage == "retrieval":
@@ -166,12 +215,18 @@ def run_stage(
                     settings.llm_model,
                     settings.model_prices_inr,
                 )
-                budget.reserve()
+                if result.config.mode != "agentic":
+                    budget.reserve()
                 started = perf_counter()
                 failure: str | None = None
                 with llm.capture_usage() as usage:
                     try:
-                        result.answers[row.id] = pipeline.service.answer(row.question)
+                        with (
+                            llm.limit_calls(budget.reserve)
+                            if result.config.mode == "agentic"
+                            else nullcontext()
+                        ):
+                            result.answers[row.id] = pipeline.service.answer(row.question)
                     except Exception as error:
                         failure = safe_error(error)
                         raise
@@ -225,6 +280,11 @@ def run_stage(
                             raise ValueError("Metric score is outside its allowed range")
                         else:
                             scores[name] = score
+                    except llm.LLMResponseError as error:
+                        failure = safe_error(error)
+                        metric_failed = True
+                        result.stops.append(f"ragas {row.id} {name}: {failure}")
+                        continue
                     except Exception as error:
                         failure = safe_error(error)
                         raise
@@ -252,7 +312,7 @@ def run_stage(
     finally:
         summarize(result, rows)
         store.save(result)
-    return True
+    return not metric_failed
 
 
 def main(stage: Stage) -> None:
@@ -264,9 +324,8 @@ def main(stage: Stage) -> None:
     parser.add_argument("--limit", type=int)
     parser.add_argument("--max-calls", type=int)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--dataset", type=Path, default=ROOT / "eval/gold.jsonl")
     args = parser.parse_args()
-    if args.mode != "baseline":
-        parser.error("Only baseline is implemented; later modes must not fall back to baseline")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", args.name):
         parser.error("Use a simple run name of at most 64 characters")
     if (args.limit is not None and args.limit < 1) or (
@@ -274,7 +333,10 @@ def main(stage: Stage) -> None:
     ):
         parser.error("--limit must be positive and --max-calls nonnegative")
     settings = get_settings()
-    rows = load_gold(ROOT / "eval/gold.jsonl")
+    rows = load_gold(
+        args.dataset,
+        require_full=args.dataset.resolve() == (ROOT / "eval/gold.jsonl").resolve(),
+    )
     if args.dry_run:
         chosen = selection(rows, stage, settings.eval_seed, args.limit)
         logger.info(
@@ -282,13 +344,13 @@ def main(stage: Stage) -> None:
         )
         logger.info("Selected IDs: %s", ", ".join(row.id for row in chosen))
         return
-    pipeline = LocalPipeline(settings)
+    pipeline = LocalPipeline(settings, args.mode)
     try:
         store = ResultStore(ROOT / f"eval/results/{args.name}.json")
         with store.locked():
             fresh = RunResult(
                 name=args.name,
-                config=make_config(settings, pipeline.index_fingerprint()),
+                config=make_config(settings, pipeline.index_fingerprint(), args.mode, args.dataset),
                 in_scope_count=sum(r.type == "in_scope" for r in rows),
                 out_of_scope_count=sum(r.type == "out_of_scope" for r in rows),
             )

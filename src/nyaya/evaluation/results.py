@@ -47,7 +47,12 @@ def atomic_write(path: Path, text: str) -> None:
 
 
 class EvalConfig(DomainModel):
-    mode: Literal["baseline"] = "baseline"
+    mode: Literal["baseline", "hybrid", "agentic"] = "baseline"
+    groq_fallback_enabled: bool = False
+    judge_max_output_tokens: int = 1024
+    rerank_model: str = ""
+    graph_settings_sha256: str = ""
+    mapping_sha256: str = ""
     seed: int
     llm_model: str
     judge_model: str

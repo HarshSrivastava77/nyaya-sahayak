@@ -1,0 +1,60 @@
+name: evaluation
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["src/**", "eval/**", "pyproject.toml", "uv.lock"]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  smoke:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GROQ_FALLBACK_API_KEY: ${{ secrets.GROQ_FALLBACK_API_KEY }}
+      EVAL_CALL_INTERVAL_SECONDS: '15'
+      RATE_LIMIT_ENABLED: 'false'
+      CACHE_ENABLED: 'false'
+    services:
+      qdrant:
+        image: qdrant/qdrant:v1.20.2
+        ports: ["6333:6333"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - name: Explain unavailable live gate
+        if: env.GROQ_API_KEY == ''
+        run: echo 'Live evaluation was not run because GROQ_API_KEY is unavailable. No quality gate has passed.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Index fixture and evaluate
+        if: env.GROQ_API_KEY != ''
+        run: |
+          uv run python scripts/index_fixture.py tests/fixtures/ci_chunks.jsonl
+          uv run python eval/run_retrieval_eval.py --mode agentic --name ci_smoke --dataset eval/smoke_gold.jsonl
+          uv run python eval/run_ragas.py --mode agentic --name ci_smoke --dataset eval/smoke_gold.jsonl --max-calls 300
+          uv run python eval/check_gate.py eval/results/ci_smoke.json
+      - name: Build comparison table
+        if: always() && env.GROQ_API_KEY != ''
+        run: uv run python eval/make_table.py
+      - uses: actions/upload-artifact@v4
+        if: always() && env.GROQ_API_KEY != ''
+        with:
+          name: evaluation-results
+          path: eval/results/
+      - name: Update pull request report
+        if: always() && github.event_name == 'pull_request' && env.GROQ_API_KEY != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- evaluation-report -->';
+            const file = 'eval/results/TABLE.md';
+            const report = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : 'Evaluation did not produce a table. Inspect the workflow logs.';
+            const body = marker + '\n' + report;
+            const args = {...context.repo, issue_number: context.issue.number};
+            const {data: comments} = await github.rest.issues.listComments(args);
+            const prior = comments.find(c => c.user.type === 'Bot' && c.body.startsWith(marker));
+            if (prior) await github.rest.issues.updateComment({...context.repo, comment_id: prior.id, body});
+            else await github.rest.issues.createComment({...args, body});

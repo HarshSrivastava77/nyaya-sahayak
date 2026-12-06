@@ -1,0 +1,3302 @@
+{
+  "schema_version": 1,
+  "name": "agentic_v1",
+  "config": {
+    "mode": "agentic",
+    "groq_fallback_enabled": false,
+    "judge_max_output_tokens": 3072,
+    "rerank_model": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "graph_settings_sha256": "0ebe5e3af2ce3aa47de0043eba7c39304de35dd3eec08170d532410ee042b4f8",
+    "mapping_sha256": "ef3cac68b0cf83ece90143df4fcd2b63232877dbd7bffd7202f28be55fc6e131",
+    "seed": 42,
+    "llm_model": "groq/openai/gpt-oss-20b",
+    "judge_model": "groq/openai/gpt-oss-20b",
+    "embed_model": "jinaai/jina-embeddings-v2-small-en",
+    "generation_top_k": 3,
+    "retrieval_eval_top_k": 10,
+    "prompt_budget": 2000,
+    "judge_prompt_budget": 4096,
+    "max_output_tokens": 1024,
+    "prices": {
+      "groq/openai/gpt-oss-20b": {
+        "input_inr_per_million": "0",
+        "output_inr_per_million": "0"
+      }
+    },
+    "wrapper_max_attempts": 2,
+    "wrapper_timeout": 30.0,
+    "wrapper_retry_wait": 30.0,
+    "gold_sha256": "75672e53876de8dbd497c2657687e06ceb82028e0a8d0ade20b5b1dfc3e508c9",
+    "corpus_sha256": "21768c675d64abce3cc82b6367a653c2e0aff784e99bcb748942ec680773b925",
+    "index_sha256": "ab9c8e621e90a85ba3b72bc58f0339f57e3f5b46597d41fb6f3815364103fc92",
+    "code_sha256": "65f8d21a2f0c3c7c0d40ef9b33328eab33c41ec02427bc83a5ebef18f1625dfc",
+    "packages": {
+      "ragas": "0.4.4",
+      "openai": "3.61.0",
+      "qdrant-client": "1.20.0",
+      "fastembed": "0.9.1",
+      "pydantic": "2.14.4",
+      "tiktoken": "0.14.0"
+    },
+    "judge_profile": "ragas-no-examples-relevancy-strictness-1"
+  },
+  "created_at": "2026-12-06T08:14:49.854983+00:00",
+  "updated_at": "2026-12-06T08:17:43.794235+00:00",
+  "in_scope_count": 85,
+  "out_of_scope_count": 15,
+  "retrieval": {
+    "m03": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "64"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "65"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "70"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "200"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "146"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "292"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "66"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "1"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "71"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "69"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 3068.723190000128
+    },
+    "d59": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "107"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "1"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "56"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "98"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "106"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "94"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "18"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "100"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "89"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "5"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2474.501935999797
+    },
+    "d40": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "21"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "89"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "17"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "18"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "88"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "10"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "19"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "16"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "39"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2224.7825250005917
+    },
+    "d31": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "94"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "20"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 1910.898449999877
+    },
+    "d50": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "69"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "24"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "36"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "52"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "41"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "92"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "37"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2072.007656000096
+    },
+    "m07": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "313"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "316"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "316"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "200"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "254"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "285"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "265"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "316"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "317"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "261"
+        }
+      ],
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "mrr_at_10": 0.5,
+      "latency_ms": 2075.8523579997927
+    },
+    "x06": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "77"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "295"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "303"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "13"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "71"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "78"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "11"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "294"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "262"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "230"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 1943.2481530002406
+    },
+    "d20": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "103"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "104"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "105"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "109"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "66"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "110"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "200"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "140"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "71"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "136"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2065.4853239993827
+    },
+    "m09": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "74"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "133"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "135"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "195"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "134"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "136"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "132"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "76"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "151"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "1"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 1918.7709650004763
+    },
+    "d27": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "146"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "136"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "4"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "195"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "265"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "191"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "218"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "125"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "32"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "222"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2444.2738349998763
+    },
+    "m14": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "115"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "122"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "119"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "118"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "121"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "120"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "114"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "117"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "124"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "125"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2394.686945000103
+    },
+    "d60": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "21"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "19"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "17"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "18"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "16"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "10"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "22"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "89"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "15"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "99"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2852.0115839992286
+    },
+    "d21": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "108"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "226"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "107"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "49"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "50"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "55"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "104"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "103"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "110"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "66"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 3195.477346000189
+    },
+    "d57": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "86"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "87"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "83"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "82"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "84"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "90"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "91"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "85"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "39"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2581.0824190002677
+    },
+    "d16": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "79"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "74"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "76"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "302"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "352"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "85"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "299"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "267"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "75"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "298"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2721.135119999417
+    },
+    "d34": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "85"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "65"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "39"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "20"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "101"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "103"
+        }
+      ],
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "mrr_at_10": 0.5,
+      "latency_ms": 2879.324708999775
+    },
+    "m12": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "75"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "114"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "67"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "69"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "292"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "144"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "146"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "68"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "86"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "81"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 3710.9207540006537
+    },
+    "x09": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "40"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "41"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "24"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "68"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "73"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "50"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "47"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "60"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "52"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "36"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 3598.245565999605
+    },
+    "d09": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "39"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "42"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "44"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "41"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "40"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "33"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "37"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "38"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "34"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "35"
+        }
+      ],
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "mrr_at_10": 0.14285714285714285,
+      "latency_ms": 3394.1352130004816
+    },
+    "d13": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "76"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "74"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "133"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "87"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "70"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "65"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "84"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "135"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "79"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "85"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2098.080974000368
+    },
+    "m08": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "80"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "85"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "1"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "212"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "102"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "39"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "105"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "42"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "92"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "295"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 4142.0292469993
+    },
+    "d37": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "10"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "13"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "104"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "18"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "1"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "20"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "15"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "23"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "25"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "19"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 3927.931522000108
+    },
+    "m06": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "313"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "303"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "134"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "304"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "4"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "305"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "292"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "62"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "1"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "285"
+        }
+      ],
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "mrr_at_10": 0.5,
+      "latency_ms": 2827.747518999786
+    },
+    "d51": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "69"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "36"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "37"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "41"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "52"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "47"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "59"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "49"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2894.1109759998653
+    },
+    "x10": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "86"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "87"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "83"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "85"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "82"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "84"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 3316.5210739998656
+    },
+    "d48": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "40"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "41"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "69"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "50"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "60"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "36"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "8"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 3835.884738000459
+    },
+    "d02": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "20"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "21"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "3"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "97"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "46"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "93"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "92"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "27"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "96"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "95"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2516.944703000263
+    },
+    "d41": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "35"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "36"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "69"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "48"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "47"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "62"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "34"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "39"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2211.181429000135
+    },
+    "d42": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "35"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "17"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "69"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "65"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "48"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "36"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "62"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "34"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2181.721801999629
+    },
+    "d44": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "36"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "69"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "48"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "62"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "37"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "65"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "39"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2151.325407000513
+    },
+    "d33": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "39"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "64"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "84"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "12"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        }
+      ],
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "mrr_at_10": 0.5,
+      "latency_ms": 2314.3494140003895
+    },
+    "d24": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "116"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "117"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "124"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "311"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "118"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "122"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "119"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "25"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "121"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "120"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2740.667676999692
+    },
+    "d19": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "86"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "85"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "285"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "291"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "80"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "289"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "286"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "223"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "87"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "125"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2665.6806350001716
+    },
+    "d46": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "65"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "37"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "69"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "34"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "47"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "39"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "36"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2384.4471250004062
+    },
+    "m15": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "356"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "355"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "200"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "292"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "356"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "356"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "1"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "103"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "4"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "2"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2199.836480000158
+    },
+    "d08": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "35"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "40"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "41"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "218"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "38"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "43"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "329"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "314"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "44"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "36"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2054.1400740003155
+    },
+    "d35": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "85"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "20"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "39"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "35"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2498.0223950005893
+    },
+    "x02": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "39"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "44"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "42"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "41"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "40"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "38"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "33"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "35"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "37"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "43"
+        }
+      ],
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "mrr_at_10": 0.1111111111111111,
+      "latency_ms": 2995.3174860002036
+    },
+    "d03": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "21"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "93"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "20"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "27"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "97"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "99"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "28"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "141"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "144"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "36"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2710.7020960002046
+    },
+    "d17": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "80"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "83"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "82"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "85"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "81"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "89"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "87"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "55"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "107"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "98"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2264.8908450000818
+    },
+    "d39": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "20"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "24"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "21"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "25"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "13"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "10"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "104"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "19"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "12"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "23"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2294.588241999918
+    },
+    "d43": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "36"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "69"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "41"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "37"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "39"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "40"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "47"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "65"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2624.0927329999977
+    },
+    "d23": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "114"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "123"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "116"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "115"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "118"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "311"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "119"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "121"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "117"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "25"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2235.3126620000694
+    },
+    "d47": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "39"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "64"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "40"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "78"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "41"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "71"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "47"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "34"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2180.715000999953
+    },
+    "d25": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "333"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "125"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "126"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "135"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "151"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "142"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "127"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "331"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "200"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "174"
+        }
+      ],
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "mrr_at_10": 0.3333333333333333,
+      "latency_ms": 2182.843488999424
+    },
+    "d06": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "33"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "115"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "123"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "125"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "281"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "289"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "116"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "44"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "286"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "200"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2621.181832999355
+    },
+    "d07": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "34"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "36"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "41"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "35"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "44"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "33"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "42"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "40"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "37"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "38"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2500.1816370004235
+    },
+    "d53": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "81"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "80"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "74"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "79"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "37"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "75"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "27"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "103"
+        }
+      ],
+      "hit_at_1": false,
+      "hit_at_5": true,
+      "mrr_at_10": 0.5,
+      "latency_ms": 2428.2655690003594
+    },
+    "m04": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "86"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "85"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "80"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "291"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "289"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "63"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "35"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "42"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "47"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "48"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2975.144793000254
+    },
+    "x03": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "85"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "80"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "66"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "67"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "103"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "200"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "82"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "125"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "291"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "254"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2983.119765000083
+    },
+    "d10": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "61"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "148"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "60"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "3"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "45"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "1"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "3"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "51"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "152"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "49"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2820.367613000599
+    },
+    "m02": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "103"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "104"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "313"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "292"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "105"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "302"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "200"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "110"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "1"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "4"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2480.2995350000856
+    },
+    "d22": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "109"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "110"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "311"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "123"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "118"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "103"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "125"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "3"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "66"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "55"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2904.4844320005723
+    },
+    "m11": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "212"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "1"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "307"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "339"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "310"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "285"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "48"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "3"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "337"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "265"
+        }
+      ],
+      "hit_at_1": false,
+      "hit_at_5": false,
+      "mrr_at_10": 0.0,
+      "latency_ms": 2332.3003319992495
+    },
+    "d45": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "37"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "79"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "80"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "81"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "41"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "36"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "47"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2194.6523930000694
+    },
+    "d11": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "74"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "76"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "79"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "133"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "135"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "134"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "75"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "299"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "195"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "333"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2062.547953999456
+    },
+    "m01": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "318"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "318"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "338"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "308"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "219"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "323"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "285"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "343"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "119"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "317"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2301.106928999616
+    },
+    "d49": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "41"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "24"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "67"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "51"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "73"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "52"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "68"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "40"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2371.326400999351
+    },
+    "d01": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "4"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "103"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "200"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "62"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "125"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "13"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "10"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "116"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "209"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "224"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2109.5340319998286
+    },
+    "d56": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "85"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "87"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "84"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "86"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "83"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "82"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "21"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "39"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2275.9510320001937
+    },
+    "d52": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "74"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "79"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "75"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "28"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "103"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "37"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "70"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "42"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "81"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "76"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2454.1524240003127
+    },
+    "x04": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "116"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "117"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "124"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "118"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "119"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "122"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "311"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "121"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "120"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "53"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2385.3252389999398
+    },
+    "d38": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "17"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "16"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "35"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "18"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "59"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "48"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "49"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "62"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2283.68533199955
+    },
+    "d58": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "100"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "56"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "106"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "68"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "18"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "107"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "71"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "38"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "104"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "1"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2131.100381999204
+    },
+    "x05": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "74"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "76"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "133"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "135"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "195"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "79"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "151"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "132"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "131"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "162"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2157.7333420000286
+    },
+    "d54": {
+      "ranked": [
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "82"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "83"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "87"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "85"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "86"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "84"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "39"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        },
+        {
+          "act": "Consumer Protection Act",
+          "section_no": "2"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2246.825111000362
+    },
+    "d26": {
+      "ranked": [
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "137"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "142"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "87"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "140"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "97"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "139"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "136"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "116"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "263"
+        },
+        {
+          "act": "Bharatiya Nyaya Sanhita",
+          "section_no": "265"
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_5": true,
+      "mrr_at_10": 1.0,
+      "latency_ms": 2569.554536999931
+    }
+  },
+  "answers": {},
+  "ragas": {},
+  "attempts": [],
+  "stops": [],
+  "summary": {
+    "retrieval_completed": 67,
+    "in_scope_total": 85,
+    "out_of_scope_total": 15,
+    "answers_completed": 0,
+    "ragas_completed": 0,
+    "complete": false,
+    "hit_at_1": 0.8656716417910447,
+    "hit_at_5": 0.9552238805970149,
+    "mrr_at_10": 0.9117507699597253,
+    "refusal_completed": 0,
+    "refusal_correct": null,
+    "false_refusal_completed": 0,
+    "false_refusal": null,
+    "citation_accuracy": null,
+    "p50_latency_ms": null,
+    "p95_latency_ms": null,
+    "retrieval_p50_ms": 2428.2655690003594,
+    "retrieval_p95_ms": 3677.1181976003386,
+    "avg_cost_inr": null,
+    "total_attempt_cost_inr": "0",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "observed_completions": 0,
+    "faithfulness": null,
+    "faithfulness_count": 0,
+    "answer_relevancy": null,
+    "answer_relevancy_count": 0,
+    "context_precision": null,
+    "context_precision_count": 0,
+    "context_recall": null,
+    "context_recall_count": 0
+  }
+}

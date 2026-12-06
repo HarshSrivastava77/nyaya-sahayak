@@ -1,0 +1,16 @@
+.git
+.venv
+.env
+.env.*
+!.env.example
+**/__pycache__
+.pytest_cache
+.ruff_cache
+scratch
+data/raw
+data/chunks.jsonl
+eval/.cache
+eval/results
+.streamlit/secrets.toml
+AGENTS.md
+**/AGENTS.md

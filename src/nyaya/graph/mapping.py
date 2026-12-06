@@ -1,0 +1,36 @@
+import csv
+import re
+from pathlib import Path
+
+from nyaya.models import DomainModel
+
+
+class Mapping(DomainModel):
+    old_code: str
+    old_section: str
+    new_code: str
+    new_section: str
+    title: str
+
+
+def rewrite_query(question: str, path: Path) -> tuple[str, list[str]]:
+    patterns = (
+        r"\bIPC\s*(?:section\s*)?(\d+[A-Za-z]?)\b",
+        r"\b(?:section\s*)?(\d+[A-Za-z]?)\s*(?:of\s+(?:the\s+)?)?IPC\b",
+    )
+    sections = {
+        match.upper() for pattern in patterns for match in re.findall(pattern, question, re.I)
+    }
+    notes: list[str] = []
+    if sections:
+        with path.open(encoding="utf-8", newline="") as stream:
+            mappings = [Mapping.model_validate(row) for row in csv.DictReader(stream)]
+        notes = [
+            f"IPC {item.old_section} maps to Bharatiya Nyaya Sanhita Section "
+            f"{item.new_section}: {item.title}"
+            for item in mappings
+            if item.old_code == "IPC" and item.old_section.upper() in sections
+        ]
+    expanded = re.sub(r"\bBNS\b", "Bharatiya Nyaya Sanhita", question, flags=re.I)
+    expanded = re.sub(r"\bCPA\b", "Consumer Protection Act", expanded, flags=re.I)
+    return " ".join([expanded, *notes]).strip(), notes

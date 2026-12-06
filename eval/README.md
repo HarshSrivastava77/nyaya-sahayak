@@ -53,13 +53,15 @@ The official table is marked for reference only. Correspondence does not imply
 identical elements, penalties or applicability dates. In particular, mapping IPC
 304A to parent Section 106 does not establish commencement of every subsection.
 The table is an auxiliary lookup; no third PDF is added to the retrieval corpus.
-The runtime rewriting tool will be integrated in the graph milestone.
+The agentic graph now performs the correspondence lookup and query rewrite at
+runtime; baseline and hybrid intentionally retain their fixed retrieval paths.
 
 ## Running evaluations
 
 Start Qdrant and ingest the same two-PDF corpus first. API startup is unnecessary:
-the scripts call the same baseline service directly. Evaluation currently supports
-`--mode baseline`; hybrid and agentic fail explicitly until implemented.
+the scripts call the same retrieval and graph services directly. Evaluation supports
+`--mode baseline`, `--mode hybrid`, and `--mode agentic`; each run records its mode
+and code/index fingerprints separately.
 
 ```bash
 # Plan without contacting Qdrant, loading models or calling a provider.

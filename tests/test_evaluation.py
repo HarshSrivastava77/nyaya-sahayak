@@ -137,7 +137,7 @@ def test_judge_cache_avoids_second_call_and_invalidates_model_change(
     assert call.call_count == 1
     assert judge.hits == 1 and budget.used == 1
     changed = CachedJudge(
-        eval_settings.model_copy(update={"llm_max_output_tokens": 99}), budget, tmp_path
+        eval_settings.model_copy(update={"eval_judge_max_output_tokens": 3073}), budget, tmp_path
     )
     changed.generate("rubric", Verdict)
     assert call.call_count == 2

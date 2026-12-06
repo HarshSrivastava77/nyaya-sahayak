@@ -1,0 +1,16 @@
+services:
+  api:
+    ports: !reset []
+  ui:
+    ports: !reset []
+  qdrant:
+    ports: !reset []
+  redis:
+    ports: !reset []
+  gateway:
+    environment:
+      SITE_ADDRESS: ${PUBLIC_DOMAIN:?Set PUBLIC_DOMAIN to your domain}
+    ports: !override
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"

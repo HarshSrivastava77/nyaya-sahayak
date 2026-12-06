@@ -1,6 +1,56 @@
 name: nyaya-sahayak
 
 services:
+  api:
+    profiles: [app]
+    build:
+      context: .
+      target: api
+    env_file: .env
+    environment:
+      APP_ENV: production
+      QDRANT_URL: http://qdrant:6333
+      REDIS_URL: redis://redis:6379/0
+      UI_PROXY_KEY: ${UI_PROXY_KEY:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      qdrant:
+        condition: service_started
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  ui:
+    profiles: [app]
+    build:
+      context: .
+      target: ui
+    environment:
+      API_URL: http://api:8000
+      UI_PROXY_KEY: ${UI_PROXY_KEY:-}
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  gateway:
+    profiles: [app]
+    image: caddy:2-alpine
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:8080}
+      API_UPSTREAM: ${API_UPSTREAM:-api:8000}
+      UI_UPSTREAM: ${UI_UPSTREAM:-ui:8501}
+      UI_PROXY_KEY: ${UI_PROXY_KEY:-}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [api, ui]
+
   qdrant:
     image: qdrant/qdrant:v1.20.2
     ports:
@@ -24,5 +74,6 @@ services:
     restart: unless-stopped
 
 volumes:
+  caddy_data:
   qdrant_data:
   redis_data:

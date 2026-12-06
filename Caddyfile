@@ -1,0 +1,15 @@
+{$SITE_ADDRESS::8080} {
+    handle_path /api/* {
+        reverse_proxy {$API_UPSTREAM:api:8000} {
+            header_up X-Nyaya-Client-IP {remote_host}
+            header_up X-Nyaya-Proxy-Key {$UI_PROXY_KEY}
+            flush_interval -1
+        }
+    }
+    handle {
+        reverse_proxy {$UI_UPSTREAM:ui:8501} {
+            header_up X-Nyaya-Client-IP {remote_host}
+            header_up X-Nyaya-Proxy-Key {$UI_PROXY_KEY}
+        }
+    }
+}

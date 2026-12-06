@@ -65,6 +65,28 @@ def test_non_groq_model_uses_other_provider_key(sdk: MagicMock, config: Settings
     assert sdk.call_args.kwargs["api_key"] == "other-test-value"
 
 
+def test_groq_fallback_is_bounded_and_keeps_credentials_separate(
+    sdk: MagicMock,
+    config: Settings,
+) -> None:
+    config.groq_fallback_api_key = type(config.groq_api_key)("fallback-fixture")
+    client = sdk.return_value.__enter__.return_value
+    completion = client.chat.completions.create.return_value
+    client.chat.completions.create.side_effect = [provider_error(RateLimitError, 429), completion]
+    assert llm.chat([{"role": "user", "content": "Hello"}], settings=config)[0] == "Hello"
+    assert client.chat.completions.create.call_count == 2
+    assert sdk.call_args_list[1].kwargs["api_key"] == "fallback-fixture"
+
+
+def test_auth_failure_does_not_switch_to_fallback(sdk: MagicMock, config: Settings) -> None:
+    config.groq_fallback_api_key = type(config.groq_api_key)("fallback-fixture")
+    client = sdk.return_value.__enter__.return_value
+    client.chat.completions.create.side_effect = provider_error(AuthenticationError, 401)
+    with pytest.raises(llm.LLMError):
+        llm.chat([{"role": "user", "content": "Hello"}], settings=config)
+    assert sdk.call_count == 1
+
+
 def test_missing_key_and_large_prompt_make_no_sdk_call(sdk: MagicMock, config: Settings) -> None:
     empty = Settings(_env_file=None, groq_api_key="")
     with pytest.raises(llm.LLMConfigurationError):
@@ -167,3 +189,12 @@ def test_truncated_response_is_rejected_and_still_accounted(
     with llm.capture_usage() as records, pytest.raises(llm.LLMResponseError):
         llm.chat([{"role": "user", "content": "Hi"}], settings=config)
     assert len(records) == 1
+
+
+def test_structured_provider_parse_failure_is_response_error(
+    sdk: MagicMock, config: Settings
+) -> None:
+    create = sdk.return_value.__enter__.return_value.chat.completions.create
+    create.side_effect = provider_error(APIStatusError, 400, code="output_parse_failed")
+    with pytest.raises(llm.LLMResponseError, match="structured output"):
+        llm.chat([{"role": "user", "content": "Classify"}], settings=config)

@@ -1,0 +1,163 @@
+from pathlib import Path
+from unittest.mock import MagicMock
+
+import pytest
+
+from nyaya.config import Settings
+from nyaya.graph.agent import (
+    AgenticService,
+    GroundingGrade,
+    RelevanceGrade,
+    RouteDecision,
+    fallback_route,
+)
+from nyaya.graph.mapping import rewrite_query
+from nyaya.graph.prompts import NOT_FOUND
+from nyaya.models import Chunk, TokenUsage
+
+
+def test_agent_packing_includes_mapping_and_regeneration_feedback(
+    baseline_settings: Settings,
+    sample_sources: list[Chunk],
+) -> None:
+    from nyaya import llm
+    from nyaya.graph.agent import GraphState, pack_agent_context
+    from nyaya.graph.prompts import agent_generation_messages
+
+    state = GraphState(
+        question="IPC 420",
+        mapping_notes=["IPC 420 corresponds to BNS 318(4)"],
+        feedback=["Retain the relevant subsection conditions."],
+    )
+    limit = llm.estimate_prompt_tokens(
+        agent_generation_messages(
+            state.question, sample_sources[:1], state.mapping_notes, state.feedback
+        )
+    )
+    settings = baseline_settings.model_copy(update={"llm_prompt_token_budget": limit})
+    chosen = pack_agent_context(state, sample_sources, settings)
+    assert chosen == sample_sources[:1]
+    assert (
+        llm.estimate_prompt_tokens(
+            agent_generation_messages(state.question, chosen, state.mapping_notes, state.feedback)
+        )
+        <= limit
+    )
+
+
+def test_mapping_supports_both_orders_and_one_to_many() -> None:
+    path = Path("data/ipc_bns_mapping.csv")
+    for question in ("IPC 420", "section 420 IPC", "section 420 of the IPC"):
+        query, notes = rewrite_query(question, path)
+        assert "318" in query
+        assert notes
+    assert rewrite_query("IPC 9999", path)[1] == []
+
+
+def test_fallback_route_handles_structured_output_failure() -> None:
+    consumer = fallback_route(
+        "What direction can the Central Authority issue about a false advertisement?"
+    )
+    assert consumer.route == "legal_question"
+    assert consumer.act == "Consumer Protection Act"
+    assert fallback_route("What is the weather?").route == "out_of_scope"
+    assert fallback_route("IPC 420").route == "section_lookup"
+
+
+def test_out_of_scope_ends_without_retrieval_or_generation(
+    monkeypatch: pytest.MonkeyPatch,
+    baseline_settings: Settings,
+) -> None:
+    monkeypatch.setattr(
+        "nyaya.llm.chat_json",
+        MagicMock(
+            return_value=RouteDecision(route="out_of_scope"),
+        ),
+    )
+    generate = MagicMock()
+    monkeypatch.setattr("nyaya.llm.chat", generate)
+    retrieve = MagicMock()
+    result = AgenticService(baseline_settings, retrieve).answer("Weather?")
+    assert result.answer == NOT_FOUND
+    assert [event.node for event in result.trace] == ["route", "refuse"]
+    retrieve.assert_not_called()
+    generate.assert_not_called()
+
+
+def test_success_returns_only_grounded_citations_and_progress(
+    monkeypatch: pytest.MonkeyPatch,
+    baseline_settings: Settings,
+    sample_sources: list[Chunk],
+) -> None:
+    monkeypatch.setattr(
+        "nyaya.llm.chat_json",
+        MagicMock(
+            side_effect=[
+                RouteDecision(route="section_lookup"),
+                RelevanceGrade(relevant_ids=[sample_sources[0].id]),
+                GroundingGrade(grounded=True),
+            ]
+        ),
+    )
+    monkeypatch.setattr(
+        "nyaya.llm.chat",
+        MagicMock(
+            return_value=(
+                "Fixture fact [Bharatiya Nyaya Sanhita, Section 318] [Invented Act, Section 9]",
+                TokenUsage(prompt_tokens=20, completion_tokens=10),
+            )
+        ),
+    )
+    progress = MagicMock()
+    settings = baseline_settings.model_copy(update={"graph_token_budget": 64000})
+    result = AgenticService(settings, lambda q, k: sample_sources).answer("IPC 420", progress)
+    assert result.grounded and result.citation_fixed
+    assert len(result.citations) == 1
+    assert "Invented Act" not in result.answer
+    assert result.mapping_notes
+    assert progress.call_count == len(result.trace)
+
+
+def test_rewrite_and_regeneration_are_bounded(
+    monkeypatch: pytest.MonkeyPatch,
+    baseline_settings: Settings,
+    sample_sources: list[Chunk],
+) -> None:
+    settings = baseline_settings.model_copy(update={"graph_token_budget": 64000})
+    structured = MagicMock(return_value=RouteDecision(route="legal_question"))
+    monkeypatch.setattr("nyaya.llm.chat_json", structured)
+    retrieve = MagicMock(return_value=[])
+    result = AgenticService(settings, retrieve).answer("A legal question")
+    assert retrieve.call_count == 2
+    assert result.answer == NOT_FOUND
+    structured.side_effect = [
+        RouteDecision(route="legal_question"),
+        RelevanceGrade(relevant_ids=[sample_sources[0].id]),
+        GroundingGrade(grounded=False, unsupported_claims=["Unsupported"]),
+        GroundingGrade(grounded=False, unsupported_claims=["Still unsupported"]),
+    ]
+    generation = MagicMock(
+        return_value=(
+            "Claim [Bharatiya Nyaya Sanhita, Section 318]",
+            TokenUsage(prompt_tokens=1, completion_tokens=1),
+        )
+    )
+    monkeypatch.setattr("nyaya.llm.chat", generation)
+    result = AgenticService(settings, lambda q, k: sample_sources).answer("A legal question")
+    assert generation.call_count == 2
+    assert result.answer == NOT_FOUND
+    assert not result.citations
+
+
+def test_request_budget_refuses_without_unbounded_calls(
+    monkeypatch: pytest.MonkeyPatch,
+    baseline_settings: Settings,
+    sample_sources: list[Chunk],
+) -> None:
+    structured = MagicMock(return_value=RouteDecision(route="legal_question"))
+    monkeypatch.setattr("nyaya.llm.chat_json", structured)
+    settings = baseline_settings.model_copy(update={"graph_max_calls": 1})
+    result = AgenticService(settings, lambda q, k: sample_sources).answer("A legal question")
+    assert result.answer == NOT_FOUND
+    assert structured.call_count == 1
+    assert result.trace[-1].node == "budget_exhausted"

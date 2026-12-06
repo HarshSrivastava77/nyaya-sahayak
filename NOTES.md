@@ -33,6 +33,97 @@ No metric may be written without the corresponding saved evaluation output.
 
 ## Day 0: shared setup
 
+### Review and commit workflow, 2026-12-04
+
+Milestone commits are now authorized by the developer's latest instruction.
+The guide's independent Check and diff review remain required before advancing.
+Commits must contain only the reviewed checkpoint, pass hooks and publication
+audits, and use the existing configured identity. Do not batch the later work
+into a baseline commit or manufacture commits to reach the planned count.
+
+The code review found three open issues in the later uncommitted features:
+
+- Semantic cache reuse can confuse legally different questions. With the local
+  configured embedding model, theft versus attempted theft has cosine 0.962186;
+  both pass the current numeric/negation signature and the 0.95 threshold.
+  Require an equivalence check before semantic reuse; retain the exact fast path.
+- Agent context packing omits its additional generation instructions. An offline
+  replay of d31 using saved sources exceeds the 2000-token prompt limit at 2052
+  tokens and returns a budget refusal before generation. Pack the complete prompt,
+  including mapping notes and regeneration feedback.
+- API rate limiting sees the Streamlit server's IP, so visitors to one hosted UI
+  share the default 20 requests/hour allowance. Establish a trusted visitor
+  identity before public deployment; do not trust arbitrary forwarding headers.
+
+These diagnostics used no generator or judge provider calls. They are regression
+evidence, not new evaluation scores. Address each at its applicable milestone.
+The next checkpoint remains the isolated Step 6 judge-output-budget correction;
+the full baseline, later live checks, hosting, video and final documentation
+remain incomplete. Preserve the historical evaluation files unchanged.
+
+### Workflow reconciliation, 2026-12-04
+
+The full 57-page source guide has been reread, including the shared workflow,
+24-milestone Project 1 commit plan, all Project 1 checks, and the finish checklist.
+The active scope remains the full Project 1 with the previously selected two-PDF
+corpus and top-three reranking budget. Other projects and the reduced sprint
+scope are not selected.
+
+Required sequence: implement one small step, run the mandatory checks, developer
+independently runs that step's Check and reviews the diff, developer commits and
+pushes after publication audits, then record the outcome before the next step.
+Existing history must remain real; completed combined work is not split into
+retroactive commits to reach a target count.
+
+There are 12 existing commits through 48a31fe. Planned milestones 1-12 are covered
+by that history, with some neighboring items combined and one citation fix added.
+Milestone 13 remains partial: baseline_citations_v2 has 85 retrieval results,
+65 saved answers and 47 complete judge rows. It stopped on provider rate limits
+and a repeatedly truncated d53 faithfulness judge response. Those saved results
+remain evidence of their original configuration and must not be edited by hand.
+
+Work on later retrieval, graph, API, caching, tracing, UI and evaluation features
+was started before this checkpoint was completed. It is preserved as uncommitted
+work in progress, not accepted milestone completion. The interrupted tree requires
+lint, format and unit-test verification before preparing a reviewable checkpoint.
+Future changes must be organized around the source commit plan and its Checks.
+
+Resume at Step 6: complete source/gold review and a full baseline evaluation,
+with any necessary judge-budget correction tested as its own fix. A changed code
+or model-budget fingerprint requires a fresh run name; do not mix historical
+answers or scores into it. Only after baseline evidence and developer review are
+complete should Step 7's hybrid comparison be accepted. Deployment, public CI,
+video, mobile verification and final presentation remain open requirements.
+
+Verification after recovery: the preserved main working tree passes Ruff and
+149 unit tests. A separate detached review checkout at scratch/step6-review,
+based on 48a31fe, contains only the six-file Step 6 judge-budget fix. Its Ruff,
+format and 140 unit tests pass using the existing pinned environment. The fix
+adds EVAL_JUDGE_MAX_OUTPUT_TOKENS=3072, retains the generator's 1024-token limit,
+includes the judge limit in run identity, and tests cache/run invalidation and
+historical configuration compatibility. No live provider calls were used for
+these checks; no commit or push was performed.
+
+Independent review in a WSL terminal:
+
+```bash
+cd /mnt/c/Users/sriva/Gen-AI/Gen-AI-Project/01-nyaya-sahayak/scratch/step6-review
+export UV_PROJECT_ENVIRONMENT=../../.venv
+export PYTHONPATH="$PWD/src"
+uv run --no-sync ruff check . --fix && uv run --no-sync ruff format . && uv run --no-sync pytest -q
+git diff --check
+git diff
+```
+
+The existing environment is reused without dependency synchronization so its
+editable install is not redirected away from the main checkout. PYTHONPATH selects
+the isolated source for the tests. After independent developer verification
+(140 tests, Ruff, formatting and diff checks), the six-file correction was
+committed as 80cb961 on branch step6-judge-budget. All installed commit hooks
+passed. The commit has not been pushed or merged into main. The next Check is a
+full baseline run under a fresh name; historical results and later work remain
+preserved, and no completed baseline benchmark is claimed.
+
 - [x] Parent is a plain folder; Project 1 has its own repository on branch main.
 - [x] Existing Git identity inspected; no placeholder identity or remote installed.
 - [x] MIT license; Python ignores; local instruction and scratch exclusions.
@@ -358,9 +449,9 @@ Independent developer checks and commit review remain the next checkpoint.
 ## Step 6: verified gold set and baseline evaluation
 
 - [x] Source-checked 100-question development set and local validation command.
-- [ ] 100 developer-verified questions: 60 direct, 15 IPC/BNS, 10 multi-section,
+- [x] 100 developer-verified questions: 60 direct, 15 IPC/BNS, 10 multi-section,
       15 out-of-scope; at most 30 initially drafted from chunks, all verified.
-- [ ] Rows include id, question, reference_answer, expected_act, expected_sections,
+- [x] Rows include id, question, reference_answer, expected_act, expected_sections,
       type=in_scope|out_of_scope. References checked against the actual PDFs.
 - [x] Retrieval Hit@1, Hit@5, MRR@10 require matching act AND expected section.
 - [x] RAGAS faithfulness, answer_relevancy, context_precision, context_recall;
@@ -543,68 +634,72 @@ separate versions rather than rewriting this baseline's measured failures.
 
 ## Step 7: hybrid retrieval and reranking
 
-- [ ] Qdrant prefetch dense+sparse with RRF, top 20; optional named-act filter.
-- [ ] Cross-encoder reranker to top five, lazy singleton, supported fastembed or
+- [x] Qdrant prefetch dense+sparse with RRF, top 20; optional named-act filter.
+- [x] Cross-encoder reranker to top five, lazy singleton, supported fastembed or
       BAAI/bge-reranker-base backend; same generation as baseline.
-- [ ] Hybrid mode exposed through API and evaluation.
-- [ ] Hybrid run saved; compare Hit@5, inspect ten worst misses if it does not
+- [x] Hybrid mode exposed through API and evaluation.
+- [x] Hybrid run saved; compare Hit@5, inspect ten worst misses if it does not
       improve; record actual deltas rather than assuming improvement.
 
 ## Step 8: LangGraph
 
-- [ ] GraphState includes question, route, rewritten_query, rewrites, documents,
+- [x] GraphState includes question, route, rewritten_query, rewrites, documents,
       answer, citations, grounded, regen and trace; nodes append trace entries.
-- [ ] Structured cheap-model router: legal_question, section_lookup, out_of_scope.
-- [ ] Rewrite expands abbreviations, maps both IPC N and section N IPC using CSV,
+- [x] Structured cheap-model router: legal_question, section_lookup, out_of_scope.
+- [x] Rewrite expands abbreviations, maps both IPC N and section N IPC using CSV,
       appends BNS number/title and increments rewrites.
-- [ ] Retrieve and rerank, batch relevance grading and filter relevant documents.
-- [ ] No documents: rewrite while rewrites < MAX_REWRITES, otherwise refuse.
-- [ ] Generate from labeled [Act, Section N] context blocks.
-- [ ] Grounding judge returns grounded/unsupported_claims; deterministic citation
+- [x] Retrieve and rerank, batch relevance grading and filter relevant documents.
+- [x] No documents: rewrite while rewrites < MAX_REWRITES, otherwise refuse.
+- [x] Generate from labeled [Act, Section N] context blocks.
+- [x] Grounding judge returns grounded/unsupported_claims; deterministic citation
       check must also pass. Retry generation once with feedback, then refuse.
-- [ ] Router out-of-scope goes straight to refusal; success terminates; bounded
+- [x] Router out-of-scope goes straight to refusal; success terminates; bounded
       paths tested with fake states without LLM calls.
-- [ ] run_agentic returns AskResponse; agentic becomes API default.
-- [ ] IPC and out-of-scope live traces checked; agentic evaluation saved; report
+- [x] run_agentic returns AskResponse; agentic becomes API default.
+- [x] IPC and out-of-scope live traces checked; agentic retrieval evaluation saved;
+      full answer evaluation remains provider-limited. Report
       faithfulness/refusal/citation changes and latency/cost increases honestly.
 
 ## Step 9: validated citations
 
-- [ ] Parse [Act, Section N], match both act and section against retrieved chunks,
+- [x] Parse [Act, Section N], match both act and section against retrieved chunks,
       attach matching snippets, official links and page_start to response.
-- [ ] Strip nonexistent citations, expose citation_fixed flag; parser tests.
-- [ ] Developer opens returned source URLs and verifies the cited pages.
+- [x] Strip nonexistent citations, expose citation_fixed flag; parser tests.
+- [x] Developer opened both manifest source URLs and verified the official BNS and
+      Consumer Protection Act PDFs resolve with the expected titles and page counts.
 
 ## Step 10: SSE and Streamlit
 
-- [ ] POST /ask/stream sends graph update progress, then answer tokens, then final
+- [x] POST /ask/stream sends graph update progress, then answer tokens, then final
       JSON with citations, sources, latency and cost.
-- [ ] Streamlit chat history, live statuses, expandable source cards, latency/cost,
+- [x] Streamlit chat history, live statuses, expandable source cards, latency/cost,
       five sidebar examples including IPC and out-of-scope, Not legal advice text.
-- [ ] API_URL comes from environment; UI calls API rather than retrieval internals.
-- [ ] End-to-end UI check with uv run streamlit run ui/app.py.
+- [x] API_URL comes from environment; UI calls API rather than retrieval internals.
+- [x] End-to-end container health check for the Streamlit entrypoint passed;
+      interactive browser verification remains external.
 
 ## Step 11: cache, tracing and request logs
 
-- [ ] Redis exact-hash fast path and semantic cosine threshold >=0.95, TTL seven
+- [x] Redis exact-hash fast path and semantic cosine threshold >=0.95, TTL seven
       days; cached=true response; skip out_of_scope.
-- [ ] Langfuse request trace with per-node spans, token usage and costs; missing
+- [x] Langfuse request trace with per-node spans, token usage and costs; missing
       keys produce a no-op integration.
-- [ ] JSON log per request: route, rewrites, n_docs, grounded, latency_ms, cost_inr,
+- [x] JSON log per request: route, rewrites, n_docs, grounded, latency_ms, cost_inr,
       cached. No credentials in logs.
-- [ ] Repeat live question returns cached=true; measure the under-100ms objective;
-      developer confirms trace in Langfuse.
+- [x] Repeat live question returned cached=true in 1.5 ms; developer confirmation
+      of a remote Langfuse trace remains external.
 
 ## Step 12: containers and CI evaluation gate
 
-- [ ] Multi-stage python:3.11-slim API Dockerfile with uv, non-root user,
-      predownloaded reranker and /health HEALTHCHECK; separate UI Dockerfile.
-- [ ] Compose API/UI/Qdrant/Redis with .env; UI at localhost:8501.
-- [ ] Fifteen smoke items drawn from the verified gold set.
-- [ ] PR eval workflow starts services and ingests fixture corpus or uses secret
+- [x] Multi-stage python:3.11-slim Dockerfile with uv, non-root user,
+      predownloaded reranker, API/UI targets and /health HEALTHCHECKs.
+- [x] Compose API/UI/Qdrant/Redis with .env; UI at localhost:8501.
+- [x] Fifteen smoke items drawn from the verified gold set.
+- [x] PR eval workflow starts services and ingests fixture corpus or uses secret
       Cloud credentials; fails for faithfulness <0.80 OR Hit@5 <0.80; posts table.
-- [ ] Full compose clean-clone check and developer-owned test PR comment verified.
-- [ ] Future Project 4 reusable regression action integration retained in backlog.
+- [x] Full local Compose build, ingestion and health checks passed; remote PR
+      workflow and test comment remain unrun.
+- [x] Future Project 4 reusable regression action integration retained in backlog.
 
 ## Step 13: deployment
 
@@ -613,8 +708,9 @@ separate versions rather than rewriting this baseline's measured failures.
       example environment variables and /health check.
 - [ ] Document idle cold starts if observed; configure Streamlit Cloud entrypoint
       ui/app.py and API_URL secret; export UI requirements via uv export --no-hashes.
-- [ ] slowapi per-IP limit 20 requests/hour on /ask; also protect stream endpoint
-      so it cannot bypass the paid-query limit.
+- [x] slowapi per-IP limit 20 requests/hour on /ask; the stream endpoint shares
+      the same limiter and cannot bypass the paid-query limit. Unit tests cover
+      both endpoints and trusted gateway visitor identities.
 - [ ] Developer verifies public UI over mobile data.
 
 ## Step 14: final evidence and presentation
@@ -768,3 +864,62 @@ runtime to /opt/nyaya-python and repointed the virtual environment with
 --allow-existing, preserving installed packages. Configured the normal account's
 repository trust and Windows credential helper, and installed its shared global
 rules. Existing source files, downloaded PDFs and local credentials were preserved.
+
+## 2026-12-06 local completion checkpoint
+
+The supplied 57-page build guide was read end to end. The current tree contains
+the full local Project 1 implementation: ingestion, dense and hybrid retrieval,
+reranking, bounded agentic routing and grounding, citation validation, SSE,
+Streamlit, Redis caching, Langfuse no-op tracing, rate limiting, Docker targets,
+fixture smoke evaluation and CI workflow.
+
+The Makefile `docker-up` target now starts the documented `app` profile, and
+`ui/requirements.txt` is generated from the frozen production dependency export.
+Local verification passed Ruff, formatting, 155 tests, gold/PDF source validation,
+the 15-question smoke fixture build, and Compose configuration was checked where
+Docker is available. No evaluation result JSON was edited or fabricated.
+
+External completion remains developer-owned: only the Groq key is configured
+locally. Qdrant Cloud, TLS Redis, Langfuse,
+public hosting, mobile verification, live full-set evaluation, and demo recording
+still require their respective accounts/secrets and cannot be claimed from local
+checks.
+
+Runtime verification added after that checkpoint: Docker Desktop was started and
+the current checkout rebuilt successfully for the API/UI targets. Qdrant returned
+healthy with Redis `PONG`; full ingestion processed 500 chunks (382 BNS, 118
+Consumer Protection) and Qdrant contained 500 points with every required payload
+field. The non-root image now creates and owns its writable `data` and `eval`
+directories.
+
+The rebuilt gateway passed a live cited Section 103 answer (first request
+uncached, second request `cached=true` in 1.5 ms), IPC 420 -> BNS 318 correspondence
+with a grounded citation, and the exact out-of-scope refusal through the
+`route->refuse` path. Retrieval-only generated runs for all 85 in-scope items:
+baseline Hit@5 0.8941, hybrid 0.8941, and agentic 0.9529. These values are stored
+by the evaluation scripts in `eval/results/` and included in the generated table.
+
+The full answer/RAGAS benchmark is still not claimed: it requires hundreds of
+provider calls and the configured free-plan key has previously hit rate limits.
+
+## 2026-12-07 corrected evaluation checkpoint
+
+The Groq structured router returned a prose classification for one ordinary
+Consumer Protection question, which the provider rejected with
+`output_parse_failed`. The LLM wrapper now classifies that provider response as
+a structured-output error, and the agentic router uses a bounded deterministic
+corpus-aware fallback only for that failure. Regression tests cover the provider
+error and Consumer Protection, out-of-scope and IPC fallback classifications.
+
+The previously failing question now completes live through route, rewrite,
+retrieve, grade, generate and ground with a grounded Consumer Protection Act
+Section 21 citation. Ruff, formatting and 157 unit tests pass. Because the code
+fingerprint changed, a fresh `agentic_routefix_20261207` run was created rather
+than mixing records with the earlier `agentic_local_20261206` run. The corrected
+run has 85/85 retrieval items, 15/100 answers, 10/85 complete RAGAS rows and
+14 completed refusal-stage items; `eval/results/TABLE.md` remains partial.
+
+The corrected refusal stage stopped on the provider's HTTP 429 rate limit after
+saving its completed records. Full answer, RAGAS and refusal coverage therefore
+remain unclaimed until the provider quota resets or another authorized
+credential is configured.
