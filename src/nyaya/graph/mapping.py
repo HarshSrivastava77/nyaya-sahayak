@@ -44,7 +44,11 @@ def rewrite_query(question: str, path: Path) -> tuple[str, list[str]]:
             ]
             if candidates:
                 title_matches = candidates
-        if len(title_matches) > 1 and "punishment" not in lowered:
+        if "attempt" in lowered:
+            candidates = [item for item in title_matches if "attempt" in item.title.casefold()]
+            if candidates:
+                title_matches = candidates
+        elif len(title_matches) > 1 and "punishment" not in lowered:
             candidates = [item for item in title_matches if "punishment" in item.title.casefold()]
             if candidates:
                 title_matches = candidates
