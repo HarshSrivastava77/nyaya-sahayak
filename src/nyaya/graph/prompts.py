@@ -8,8 +8,9 @@ LEGACY_NOT_FOUND = (
     "I couldn't find this in the laws and circulars I have. "
     "Please consult a lawyer or the official text."
 )
-NOT_FOUND = "Out of scope / not found. " + LEGACY_NOT_FOUND
-REFUSAL_ANSWERS = frozenset({NOT_FOUND, LEGACY_NOT_FOUND})
+PREVIOUS_NOT_FOUND = "Out of scope / not found. " + LEGACY_NOT_FOUND
+NOT_FOUND = "Out of scope / not found in the available laws and circulars."
+REFUSAL_ANSWERS = frozenset({NOT_FOUND, PREVIOUS_NOT_FOUND, LEGACY_NOT_FOUND})
 
 
 def cache_equivalence_messages(first: str, second: str) -> list[ChatCompletionMessageParam]:

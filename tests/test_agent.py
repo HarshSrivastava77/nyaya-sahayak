@@ -79,7 +79,8 @@ def test_out_of_scope_ends_without_retrieval_or_generation(
     retrieve = MagicMock()
     result = AgenticService(baseline_settings, retrieve).answer("Weather?")
     assert result.answer == NOT_FOUND
-    assert result.answer.startswith("Out of scope / not found.")
+    assert result.answer == "Out of scope / not found in the available laws and circulars."
+    assert "lawyer" not in result.answer.casefold()
     assert [event.node for event in result.trace] == ["route", "refuse"]
     retrieve.assert_not_called()
     generate.assert_not_called()
