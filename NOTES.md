@@ -923,3 +923,7 @@ The corrected refusal stage stopped on the provider's HTTP 429 rate limit after
 saving its completed records. Full answer, RAGAS and refusal coverage therefore
 remain unclaimed until the provider quota resets or another authorized
 credential is configured.
+
+The optional GROQ_FALLBACK_API_KEY remains documented for a separate Groq
+credential. It is used only after a quota response, within the existing bounded
+attempt budget; credentials are excluded from logs and evaluation identities.

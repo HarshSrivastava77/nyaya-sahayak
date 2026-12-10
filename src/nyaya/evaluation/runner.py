@@ -130,7 +130,12 @@ def make_config(
         code.update(path.read_bytes())
     return EvalConfig(
         mode=mode,
-        groq_fallback_enabled=bool(settings.groq_fallback_api_key.get_secret_value().strip()),
+        groq_fallback_enabled=(
+            any(model.startswith("groq/") for model in (settings.llm_model, settings.judge_model))
+            and bool(settings.groq_fallback_api_key.get_secret_value().strip())
+            and settings.groq_fallback_api_key.get_secret_value().strip()
+            != settings.groq_api_key.get_secret_value().strip()
+        ),
         generation_top_k=5 if mode == "baseline" else settings.top_k_rerank,
         judge_max_output_tokens=settings.eval_judge_max_output_tokens,
         rerank_model="" if mode == "baseline" else settings.rerank_model,
