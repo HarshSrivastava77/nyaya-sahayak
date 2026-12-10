@@ -118,7 +118,7 @@ def test_ipc_mapping_answer_is_deterministic_and_grounded(
     generation = MagicMock()
     monkeypatch.setattr("nyaya.llm.chat", generation)
     result = AgenticService(baseline_settings, lambda _query, _k: [source]).answer(
-        "Which IPC section covers attempt to murder?"
+        "Explain IPC 307"
     )
     assert result.grounded
     assert "IPC 307 corresponds to Bharatiya Nyaya Sanhita Section 109" in result.answer
@@ -184,11 +184,13 @@ def test_success_returns_only_grounded_citations_and_progress(
     )
     progress = MagicMock()
     settings = baseline_settings.model_copy(update={"graph_token_budget": 64000})
-    result = AgenticService(settings, lambda q, k: sample_sources).answer("IPC 420", progress)
+    result = AgenticService(settings, lambda q, k: sample_sources).answer(
+        "What does the supplied section say?", progress
+    )
     assert result.grounded and result.citation_fixed
     assert len(result.citations) == 1
     assert "Invented Act" not in result.answer
-    assert result.mapping_notes
+    assert not result.mapping_notes
     assert progress.call_count == len(result.trace)
 
 

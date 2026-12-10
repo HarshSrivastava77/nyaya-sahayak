@@ -206,8 +206,6 @@ def deterministic_mapping_answer(
 ) -> str | None:
     if not re.search(r"\b(?:IPC|Indian Penal Code)\b", question, re.I):
         return None
-    if re.search(r"\b(?:IPC|Indian Penal Code)\s*\d", question, re.I):
-        return None
     for note in mapping_notes:
         match = _MAPPING_NOTE.fullmatch(note)
         if match is None:
