@@ -12,6 +12,7 @@ from nyaya import llm
 from nyaya.config import Settings, get_settings
 from nyaya.cost import cost_inr
 from nyaya.embeddings import DenseEmbedder
+from nyaya.graph.mapping import normalize_legal_query
 from nyaya.graph.prompts import NOT_FOUND, REFUSAL_ANSWERS, generation_messages
 from nyaya.ingest.index import get_client
 from nyaya.models import AskRequest, AskResponse, Chunk, Citation, TokenUsage
@@ -20,6 +21,12 @@ from nyaya.retrieval.hybrid import dense_search
 logger = logging.getLogger(__name__)
 _CITATION = re.compile(r"\[([^\[\]\n]+?),\s*Section\s+(\d+(?:\.\d+)*[A-Za-z]?)\]", re.IGNORECASE)
 _CITATION_LABEL = re.compile(r"\[[^\[\]\n]*\bSection\b[^\[\]\n]*\]", re.IGNORECASE)
+_PROSE_CITATION = re.compile(
+    r"(?<!\[)\b(?P<act>Bharatiya Nyaya Sanhita|Consumer Protection Act)\b"
+    r"(?:,\s*Chapter\s+[IVXLCDM]+)?\s*,\s*Section\s+"
+    r"(?P<section>\d+(?:\.\d+)*[A-Za-z]?)",
+    re.IGNORECASE,
+)
 
 
 def pack_context(question: str, chunks: list[Chunk], settings: Settings) -> list[Chunk]:
@@ -39,9 +46,16 @@ def validate_answer(answer: str, sources: list[Chunk]) -> tuple[str, list[Citati
     answer = answer.strip()
     original_answer = answer
     answer = answer.translate(str.maketrans({"【": "[", "】": "]"}))
+    available = {(source.act.casefold(), source.section_no): source.act for source in sources}
+
+    def canonicalize_prose_citation(match: re.Match[str]) -> str:
+        key = (match["act"].strip().casefold(), match["section"])
+        act = available.get(key)
+        return f"[{act}, Section {match['section']}]" if act is not None else match.group(0)
+
+    answer = _PROSE_CITATION.sub(canonicalize_prose_citation, answer)
     if answer in REFUSAL_ANSWERS:
         return NOT_FOUND, [], False
-    available = {(source.act.casefold(), source.section_no): source.act for source in sources}
     matches = list(_CITATION.finditer(answer))
     if (
         not matches
@@ -75,14 +89,17 @@ class BaselineService:
         self._client: QdrantClient | None = None
 
     def _retrieve(self, question: str) -> list[Chunk]:
+        query = normalize_legal_query(question)
+        if query == question.casefold():
+            query = question
         if self.retriever is not None:
-            return self.retriever(question, 5)
+            return self.retriever(query, 5)
         if self._dense is None:
             self._dense = DenseEmbedder(self.settings)
         if self._client is None:
             self._client = get_client(self.settings)
         return dense_search(
-            question,
+            query,
             5,
             client=self._client,
             embedder=self._dense,

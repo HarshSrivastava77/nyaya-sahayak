@@ -11,7 +11,7 @@ from nyaya.graph.agent import (
     RouteDecision,
     fallback_route,
 )
-from nyaya.graph.mapping import rewrite_query
+from nyaya.graph.mapping import normalize_legal_query, rewrite_query
 from nyaya.graph.prompts import NOT_FOUND
 from nyaya.models import Chunk, TokenUsage
 
@@ -77,6 +77,25 @@ def test_mapping_understands_plain_language_offence_phrasing() -> None:
     )
     assert any("IPC 307 maps to Bharatiya Nyaya Sanhita Section 109" in note for note in notes)
     assert "Attempt to murder" in query
+
+
+@pytest.mark.parametrize(
+    ("question", "intent"),
+    [
+        ("someone tries to kill another person", "attempt to murder"),
+        ("someone stole my phone", "snatching"),
+        ("he keeps following me everywhere", "stalking"),
+        ("my product is defective", "product liability"),
+        ("how long to file consumer complaint", "limitation period"),
+        ("What punishmant applies to a fake document?", "forgery"),
+    ],
+)
+def test_normalizer_understands_informal_and_misspelled_intent(question: str, intent: str) -> None:
+    assert intent in normalize_legal_query(question)
+
+
+def test_fallback_route_recognizes_indirect_section_lookup() -> None:
+    assert fallback_route("What does provision 103 in BNS say?").route == "section_lookup"
 
 
 def test_ipc_mapping_answer_is_deterministic_and_grounded(

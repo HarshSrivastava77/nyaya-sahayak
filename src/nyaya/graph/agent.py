@@ -14,7 +14,7 @@ from nyaya import llm
 from nyaya.baseline import validate_answer
 from nyaya.config import Settings
 from nyaya.cost import cost_inr, total_cost_inr
-from nyaya.graph.mapping import rewrite_query
+from nyaya.graph.mapping import normalize_legal_query, rewrite_query
 from nyaya.graph.prompts import (
     NOT_FOUND,
     agent_generation_messages,
@@ -45,6 +45,7 @@ _MAPPING_NOTE = re.compile(
 class RouteDecision(DomainModel):
     route: Literal["legal_question", "section_lookup", "out_of_scope"]
     act: Literal["Bharatiya Nyaya Sanhita", "Consumer Protection Act"] | None = None
+    normalized_query: str | None = Field(default=None, max_length=1000)
 
 
 class RelevanceGrade(DomainModel):
@@ -76,14 +77,24 @@ def fallback_route(question: str) -> RouteDecision:
     ):
         return RouteDecision(route="out_of_scope")
     act = None
-    if any(marker in lowered for marker in ("consumer", "advertisement", "central authority")):
+    if any(
+        marker in lowered
+        for marker in ("consumer", "advertisement", "central authority", "product liability")
+    ):
         act = "Consumer Protection Act"
     elif any(marker in lowered for marker in ("bns", "bharatiya nyaya")):
         act = "Bharatiya Nyaya Sanhita"
-    section_lookup = "ipc" in lowered or "section" in lowered
+    section_lookup = bool(
+        re.search(
+            r"\b(?:ipc|indian penal code|bns|bharatiya nyaya sanhita)\b|"
+            r"\b(?:section|provision|provision no\.?|law)\s*\d+[a-z]?\b",
+            lowered,
+        )
+    )
     return RouteDecision(
         route="section_lookup" if section_lookup else "legal_question",
         act=act,
+        normalized_query=normalize_legal_query(question),
     )
 
 
@@ -94,7 +105,11 @@ def pack_agent_context(
     for document in documents:
         candidate = [*selected, document]
         messages = agent_generation_messages(
-            state.question, candidate, state.mapping_notes, state.feedback
+            state.question,
+            candidate,
+            state.mapping_notes,
+            state.feedback,
+            state.intent_query or None,
         )
         if llm.estimate_prompt_tokens(messages) <= settings.llm_prompt_token_budget:
             selected.append(document)
@@ -107,6 +122,7 @@ class GraphState(DomainModel):
     question: str
     route: str = "legal_question"
     act: str | None = None
+    intent_query: str = ""
     rewritten_query: str = ""
     rewrites: int = 0
     documents: list[Chunk] = Field(default_factory=list)
@@ -239,14 +255,24 @@ class AgenticService:
             except llm.LLMResponseError:
                 logger.warning("Structured route output failed; using deterministic fallback")
                 decision = fallback_route(state.question)
-            if decision.route == "out_of_scope" and re.search(
-                r"\b(?:IPC|Indian Penal Code)\b", state.question, re.I
-            ):
-                decision = fallback_route(state.question)
-            return {"route": decision.route, "act": decision.act}
+            fallback = fallback_route(state.question)
+            if decision.route == "out_of_scope" and fallback.route != "out_of_scope":
+                decision = fallback
+            elif decision.route != "out_of_scope" and decision.act is None and fallback.act:
+                decision = decision.model_copy(update={"act": fallback.act})
+            if not decision.normalized_query and fallback.route != "out_of_scope":
+                decision = decision.model_copy(
+                    update={"normalized_query": fallback.normalized_query}
+                )
+            intent_query = (decision.normalized_query or "").strip()
+            if len(intent_query) > 1000:
+                intent_query = ""
+            return {"route": decision.route, "act": decision.act, "intent_query": intent_query}
 
         def rewrite(state: GraphState) -> dict[str, Any]:
             query, mappings = rewrite_query(state.question, self.settings.ipc_mapping_path)
+            if state.intent_query and state.intent_query.casefold() not in query.casefold():
+                query = f"{state.intent_query} {query}"
             if state.rewrites:
                 query += " statutory definition conditions punishment subsection"
             return {
@@ -294,6 +320,7 @@ class AgenticService:
                 documents,
                 state.mapping_notes,
                 state.feedback,
+                state.intent_query or None,
             )
             budget.reserve(messages)
             answer, _ = llm.chat(messages, settings=self.settings)
@@ -317,6 +344,7 @@ class AgenticService:
                     state.answer,
                     state.documents,
                     state.mapping_notes,
+                    state.intent_query or None,
                 ),
                 GroundingGrade,
             )

@@ -113,6 +113,22 @@ def test_citation_normalization_deduplicates_and_preserves_source_names(
     assert fixed is True
 
 
+def test_prose_source_citations_are_canonicalized(
+    sample_sources: list[Chunk],
+) -> None:
+    answer = (
+        "A product liability action is available under Consumer Protection Act, "
+        "Chapter VI, Section 83."
+    )
+    source = sample_sources[0].model_copy(
+        update={"act": "Consumer Protection Act", "section_no": "83"}
+    )
+    normalized, citations, fixed = validate_answer(answer, [source])
+    assert normalized.endswith("[Consumer Protection Act, Section 83].")
+    assert citations[0].section_no == "83"
+    assert fixed is True
+
+
 @pytest.mark.parametrize(
     "text",
     [

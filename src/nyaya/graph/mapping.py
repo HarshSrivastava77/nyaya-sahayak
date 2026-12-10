@@ -1,5 +1,6 @@
 import csv
 import re
+import unicodedata
 from pathlib import Path
 
 from nyaya.models import DomainModel
@@ -13,21 +14,129 @@ class Mapping(DomainModel):
     title: str
 
 
+_TYPO_ALIASES = {
+    "cheeting": "cheating",
+    "harasment": "harassment",
+    "kidnaping": "kidnapping",
+    "murderd": "murder",
+    "punishmant": "punishment",
+    "punshment": "punishment",
+    "provison": "provision",
+    "stalkng": "stalking",
+}
+
+_INTENT_ALIASES = (
+    (
+        r"\b(?:trying|tries|tried|attempting|attempted|wants? to)\s+(?:to\s+)?"
+        r"(?:kill|murder|finish off)\b",
+        "attempt to murder",
+    ),
+    (
+        r"\b(?:trying|tries|tried|attempting|attempted)\s+to\s+take\s+"
+        r"(?:someone's|a person's|another person's)\s+life\b",
+        "attempt to murder",
+    ),
+    (
+        r"\b(?:killing|kills|killed|taking)\s+(?:someone's|a person's|another person's)\s+life\b",
+        "murder",
+    ),
+    (
+        r"\b(?:accidentally|negligently|carelessly)\s+(?:killed|caused the death of)\b",
+        "causing death by negligence",
+    ),
+    (r"\b(?:fraud|deception|deceit|scammed|scam|tricked|cheated)\b", "cheating"),
+    (
+        r"\b(?:stole|steal|stealing|took|taking)\s+(?:my|someone's|another person's)?\s*property\b",
+        "theft",
+    ),
+    (
+        r"\b(?:stole|steal|stealing|took|taking)\s+(?:my\s+)?(?:phone|bag|chain|purse)\b",
+        "snatching",
+    ),
+    (r"\b(?:took|take|taking)\s+(?:money|property)\s+by\s+(?:force|threat)\b", "robbery"),
+    (r"\b(?:demanded|demanding|asked for)\s+(?:money|property)\s+by\s+threat\b", "extortion"),
+    (
+        r"\b(?:keeps? following|repeatedly follows?|follows? me everywhere|"
+        r"being followed|tracking me)\b",
+        "stalking",
+    ),
+    (
+        r"\b(?:secretly records?|secretly watches?|secretly films?|films? without consent)\b",
+        "voyeurism",
+    ),
+    (r"\b(?:unwanted sexual comments?|sexual remarks?|unwanted touching)\b", "sexual harassment"),
+    (
+        r"\b(?:threatens?|threatening|threatened)\s+(?:to\s+)?(?:hurt|kill|harm)\b",
+        "criminal intimidation",
+    ),
+    (r"\b(?:threatens?|threatening|threatened)\s+(?:me|someone)\b", "criminal intimidation"),
+    (r"\b(?:ruin|damage|destroy)\s+(?:my|someone's)\s+reputation\b", "defamation"),
+    (
+        r"\b(?:false accusation|false statement)\s+(?:about|against)\s+(?:me|someone)\b",
+        "defamation",
+    ),
+    (r"\b(?:beat|beaten|hit|hits|injured|injure|bodily pain)\b", "hurt"),
+    (r"\b(?:broken|fractured|fracture)\s+(?:bone|tooth|teeth)\b", "grievous hurt"),
+    (r"\b(?:threw|throwing|thrown)\s+acid\b", "grievous hurt by use of acid"),
+    (
+        r"\b(?:entered|entering|goes? into)\s+(?:my|someone's)\s+"
+        r"(?:house|property)\s+without permission\b",
+        "criminal trespass",
+    ),
+    (
+        r"\b(?:locked|locks?|held|holding)\s+(?:someone|me)\s+"
+        r"(?:inside|against (?:my|their) will)\b",
+        "wrongful confinement",
+    ),
+    (r"\b(?:forced|forcing|made)\s+(?:someone|me)\s+to\s+work\b", "unlawful compulsory labour"),
+    (r"\b(?:damaged|destroyed|set fire to)\s+(?:my|someone's)\s+property\b", "mischief"),
+    (r"\b(?:fake|forged|falsified)\s+(?:document|signature|certificate)\b", "forgery"),
+    (r"\b(?:paid|offered|took|accepted)\s+(?:a\s+)?bribe\b", "bribery"),
+    (r"\b(?:took|take|taking|carried)\s+(?:a\s+)?child\s+away\b", "kidnapping"),
+    (
+        r"\b(?:(?:bad|defective|faulty)\s+(?:product|goods)|(?:product|goods)\s+is\s+(?:bad|defective|faulty))\b",
+        "product liability",
+    ),
+    (
+        r"\b(?:false|misleading|deceptive)\s+(?:advertisement|advertising|ad)\b",
+        "false or misleading advertisement",
+    ),
+    (
+        r"\b(?:how long|time limit|deadline)\s+(?:to\s+)?(?:file|filing)\s+"
+        r"(?:a\s+)?consumer complaint\b",
+        "limitation period",
+    ),
+    (
+        r"\b(?:file|filing|make)\s+(?:a\s+)?consumer complaint\b",
+        "manner in which complaint shall be made",
+    ),
+    (
+        r"\b(?:consumer|commission)\s+(?:appeal|appealing)\b",
+        "appeal against order of District Commission",
+    ),
+    (r"\b(?:settle|settlement|resolve)\s+(?:a\s+)?consumer dispute\b", "mediation settlement"),
+)
+
+
+def normalize_legal_query(question: str) -> str:
+    normalized = unicodedata.normalize("NFKC", question).casefold()
+    normalized = normalized.replace("’", "'").replace("–", "-").replace("—", "-")
+    normalized = " ".join(normalized.split())
+    for typo, correction in _TYPO_ALIASES.items():
+        normalized = re.sub(rf"\b{re.escape(typo)}\b", correction, normalized)
+    expanded = normalized
+    concepts: list[str] = []
+    for pattern, replacement in _INTENT_ALIASES:
+        if re.search(pattern, expanded):
+            expanded = re.sub(pattern, replacement, expanded)
+            concepts.append(replacement)
+    if concepts:
+        expanded = f"{expanded} {' '.join(dict.fromkeys(concepts))}"
+    return " ".join(expanded.split())
+
+
 def _expand_offence_phrasing(question: str) -> str:
-    aliases = (
-        (r"\b(?:trying|tries|tried|attempting|attempted)\s+to\s+kill\b", "attempt to murder"),
-        (
-            r"\b(?:trying|tries|tried|attempting|attempted)\s+to\s+take\s+"
-            r"(?:someone's|a person's)\s+life\b",
-            "attempt to murder",
-        ),
-        (r"\b(?:killing|kills|killed|taking)\s+(?:someone's|a person's)\s+life\b", "murder"),
-        (r"\b(?:fraud|deception|deceit)\b", "cheating"),
-    )
-    expanded = question.casefold()
-    for pattern, replacement in aliases:
-        expanded = re.sub(pattern, replacement, expanded)
-    return expanded
+    return normalize_legal_query(question)
 
 
 def rewrite_query(question: str, path: Path) -> tuple[str, list[str]]:
@@ -77,6 +186,7 @@ def rewrite_query(question: str, path: Path) -> tuple[str, list[str]]:
             for item in mappings
             if item.old_code == "IPC" and item.old_section.upper() in sections
         ]
-    expanded = re.sub(r"\bBNS\b", "Bharatiya Nyaya Sanhita", question, flags=re.I)
+    expanded = normalize_legal_query(question)
+    expanded = re.sub(r"\bBNS\b", "Bharatiya Nyaya Sanhita", expanded, flags=re.I)
     expanded = re.sub(r"\bCPA\b", "Consumer Protection Act", expanded, flags=re.I)
     return " ".join([expanded, *notes]).strip(), notes
