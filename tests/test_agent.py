@@ -54,6 +54,14 @@ def test_mapping_supports_both_orders_and_one_to_many() -> None:
     assert rewrite_query("IPC 9999", path)[1] == []
 
 
+def test_mapping_resolves_ipc_offence_name_without_a_section_number() -> None:
+    query, notes = rewrite_query(
+        "Tell me the IPC section for murder", Path("data/ipc_bns_mapping.csv")
+    )
+    assert any("IPC 302 maps to Bharatiya Nyaya Sanhita Section 103" in note for note in notes)
+    assert "Punishment for murder" in query
+
+
 def test_fallback_route_handles_structured_output_failure() -> None:
     consumer = fallback_route(
         "What direction can the Central Authority issue about a false advertisement?"

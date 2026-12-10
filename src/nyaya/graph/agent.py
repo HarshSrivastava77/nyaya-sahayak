@@ -212,6 +212,10 @@ class AgenticService:
             except llm.LLMResponseError:
                 logger.warning("Structured route output failed; using deterministic fallback")
                 decision = fallback_route(state.question)
+            if decision.route == "out_of_scope" and re.search(
+                r"\b(?:IPC|Indian Penal Code)\b", state.question, re.I
+            ):
+                decision = fallback_route(state.question)
             return {"route": decision.route, "act": decision.act}
 
         def rewrite(state: GraphState) -> dict[str, Any]:

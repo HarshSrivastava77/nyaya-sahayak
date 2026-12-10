@@ -22,9 +22,34 @@ def rewrite_query(question: str, path: Path) -> tuple[str, list[str]]:
         match.upper() for pattern in patterns for match in re.findall(pattern, question, re.I)
     }
     notes: list[str] = []
+    with path.open(encoding="utf-8", newline="") as stream:
+        mappings = [Mapping.model_validate(row) for row in csv.DictReader(stream)]
+    if not sections and re.search(r"\b(?:IPC|Indian Penal Code)\b", question, re.I):
+        lowered = question.casefold()
+        stopwords = {"a", "an", "and", "definition", "for", "of", "punishment", "the", "to"}
+        title_matches = [
+            item
+            for item in mappings
+            if item.old_code == "IPC"
+            and all(
+                word in lowered
+                for word in re.findall(r"[a-z]+", item.title.casefold())
+                if word not in stopwords
+            )
+            and not ("attempt" in item.title.casefold() and "attempt" not in lowered)
+        ]
+        if "definition" not in lowered:
+            candidates = [
+                item for item in title_matches if "definition" not in item.title.casefold()
+            ]
+            if candidates:
+                title_matches = candidates
+        if len(title_matches) > 1 and "punishment" not in lowered:
+            candidates = [item for item in title_matches if "punishment" in item.title.casefold()]
+            if candidates:
+                title_matches = candidates
+        sections = {item.old_section.upper() for item in title_matches}
     if sections:
-        with path.open(encoding="utf-8", newline="") as stream:
-            mappings = [Mapping.model_validate(row) for row in csv.DictReader(stream)]
         notes = [
             f"IPC {item.old_section} maps to Bharatiya Nyaya Sanhita Section "
             f"{item.new_section}: {item.title}"
