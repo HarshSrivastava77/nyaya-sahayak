@@ -41,7 +41,7 @@
     "judge_profile": "ragas-no-examples-relevancy-strictness-1"
   },
   "created_at": "2026-12-06T18:47:32.839046+00:00",
-  "updated_at": "2026-12-06T19:16:49.219203+00:00",
+  "updated_at": "2026-12-06T19:29:41.891810+00:00",
   "in_scope_count": 85,
   "out_of_scope_count": 15,
   "retrieval": {
@@ -6115,11 +6115,53 @@
       ],
       "cost_inr": "0",
       "error": "LLMRateLimitError: Provider rate limit reached; wait for the quota reset before retrying"
+    },
+    {
+      "item_id": "m14",
+      "stage": "answer",
+      "metric": null,
+      "latency_ms": 93431.06641000122,
+      "usage": [
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 297,
+            "completion_tokens": 40
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 899,
+            "completion_tokens": 80
+          }
+        },
+        {
+          "model": "groq/openai/gpt-oss-20b",
+          "usage": {
+            "prompt_tokens": 492,
+            "completion_tokens": 88
+          }
+        }
+      ],
+      "cost_inr": "0",
+      "error": "LLMRateLimitError: Provider rate limit reached; wait for the quota reset before retrying"
+    },
+    {
+      "item_id": "d51",
+      "stage": "answer",
+      "metric": null,
+      "latency_ms": 1128.2406930004072,
+      "usage": [],
+      "cost_inr": "0",
+      "error": "LLMRateLimitError: Provider rate limit reached; wait for the quota reset before retrying"
     }
   ],
   "stops": [
     "refusal: LLMRateLimitError: Provider rate limit reached; wait for the quota reset before retrying",
-    "ragas: LLMRateLimitError: Provider rate limit reached; wait for the quota reset before retrying"
+    "ragas: LLMRateLimitError: Provider rate limit reached; wait for the quota reset before retrying",
+    "ragas: LLMRateLimitError: Provider rate limit reached; wait for the quota reset before retrying",
+    "refusal: LLMRateLimitError: Provider rate limit reached; wait for the quota reset before retrying"
   ],
   "summary": {
     "retrieval_completed": 85,
@@ -6142,9 +6184,9 @@
     "retrieval_p95_ms": 3956.9413200049894,
     "avg_cost_inr": "0",
     "total_attempt_cost_inr": "0",
-    "prompt_tokens": 44728,
-    "completion_tokens": 5631,
-    "observed_completions": 63,
+    "prompt_tokens": 46416,
+    "completion_tokens": 5839,
+    "observed_completions": 66,
     "faithfulness": 0.5416666666666666,
     "faithfulness_count": 10,
     "answer_relevancy": 0.8154824206690199,
