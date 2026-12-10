@@ -2,7 +2,7 @@ from decimal import Decimal
 
 from nyaya.evaluation.dataset import GoldItem
 from nyaya.evaluation.results import METRICS, RetrievalResult, RunResult, percentile
-from nyaya.graph.prompts import NOT_FOUND
+from nyaya.graph.prompts import REFUSAL_ANSWERS
 from nyaya.models import AskResponse, Chunk, Citation
 
 
@@ -22,7 +22,7 @@ def retrieval_result(row: GoldItem, chunks: list[Chunk], latency_ms: float) -> R
 
 
 def is_refusal(response: AskResponse) -> bool:
-    return response.answer.strip() == NOT_FOUND
+    return response.answer.strip() in REFUSAL_ANSWERS
 
 
 def summarize(result: RunResult, rows: list[GoldItem]) -> None:

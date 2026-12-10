@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import Field, model_validator
 
-from nyaya.graph.prompts import NOT_FOUND
+from nyaya.graph.prompts import REFUSAL_ANSWERS
 from nyaya.models import DomainModel
 
 Act = Literal["Bharatiya Nyaya Sanhita", "Consumer Protection Act"]
@@ -42,7 +42,7 @@ class GoldItem(DomainModel):
                 or self.evidence
                 or self.ipc_section
                 or not self.scope_reason
-                or self.reference_answer != NOT_FOUND
+                or self.reference_answer not in REFUSAL_ANSWERS
             ):
                 raise ValueError("Out-of-scope rows need the exact refusal and a scope reason only")
             return self

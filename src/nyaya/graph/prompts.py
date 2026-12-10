@@ -4,10 +4,12 @@ from openai.types.chat import ChatCompletionMessageParam
 
 from nyaya.models import Chunk
 
-NOT_FOUND = (
+LEGACY_NOT_FOUND = (
     "I couldn't find this in the laws and circulars I have. "
     "Please consult a lawyer or the official text."
 )
+NOT_FOUND = "Out of scope / not found. " + LEGACY_NOT_FOUND
+REFUSAL_ANSWERS = frozenset({NOT_FOUND, LEGACY_NOT_FOUND})
 
 
 def cache_equivalence_messages(first: str, second: str) -> list[ChatCompletionMessageParam]:

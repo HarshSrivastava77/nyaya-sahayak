@@ -12,7 +12,7 @@ from nyaya import llm
 from nyaya.config import Settings, get_settings
 from nyaya.cost import cost_inr
 from nyaya.embeddings import DenseEmbedder
-from nyaya.graph.prompts import NOT_FOUND, generation_messages
+from nyaya.graph.prompts import NOT_FOUND, REFUSAL_ANSWERS, generation_messages
 from nyaya.ingest.index import get_client
 from nyaya.models import AskRequest, AskResponse, Chunk, Citation, TokenUsage
 from nyaya.retrieval.hybrid import dense_search
@@ -39,7 +39,7 @@ def validate_answer(answer: str, sources: list[Chunk]) -> tuple[str, list[Citati
     answer = answer.strip()
     original_answer = answer
     answer = answer.translate(str.maketrans({"【": "[", "】": "]"}))
-    if answer == NOT_FOUND:
+    if answer in REFUSAL_ANSWERS:
         return NOT_FOUND, [], False
     available = {(source.act.casefold(), source.section_no): source.act for source in sources}
     matches = list(_CITATION.finditer(answer))
