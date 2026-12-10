@@ -37,6 +37,9 @@ from nyaya.retrieval.rerank import HybridRetriever
 Progress = Callable[[TraceEvent], None]
 SchemaT = TypeVar("SchemaT", bound=BaseModel)
 logger = logging.getLogger(__name__)
+_MAPPING_NOTE = re.compile(
+    r"IPC (?P<old>\d+[A-Za-z]?) maps to .*? Section (?P<new>\d+(?:\(\d+\))?): (?P<title>.+)"
+)
 
 
 class RouteDecision(DomainModel):
@@ -182,6 +185,30 @@ def clean_citations(answer: str, sources: list[Chunk]) -> tuple[str, list[Citati
     return text, citations, fixed or text != answer.strip()
 
 
+def deterministic_mapping_answer(
+    question: str, mapping_notes: list[str], sources: list[Chunk]
+) -> str | None:
+    if not re.search(r"\b(?:IPC|Indian Penal Code)\b", question, re.I):
+        return None
+    if re.search(r"\b(?:IPC|Indian Penal Code)\s*\d", question, re.I):
+        return None
+    for note in mapping_notes:
+        match = _MAPPING_NOTE.fullmatch(note)
+        if match is None:
+            continue
+        source = next(
+            (item for item in sources if item.section_no == match.group("new").split("(", 1)[0]),
+            None,
+        )
+        if source is not None:
+            return (
+                f"IPC {match.group('old')} corresponds to {source.act} Section "
+                f"{source.section_no}, {match.group('title')}. "
+                f"[{source.act}, Section {source.section_no}]"
+            )
+    return None
+
+
 class AgenticService:
     def __init__(
         self,
@@ -250,6 +277,18 @@ class AgenticService:
 
         def generate(state: GraphState) -> dict[str, Any]:
             documents = pack_agent_context(state, state.documents, self.settings)
+            mapping_answer = deterministic_mapping_answer(
+                state.question, state.mapping_notes, documents
+            )
+            if mapping_answer is not None:
+                text, citations, fixed = clean_citations(mapping_answer, documents)
+                return {
+                    "documents": documents,
+                    "answer": text,
+                    "citations": citations,
+                    "citation_fixed": state.citation_fixed or fixed,
+                    "regen": state.regen + 1,
+                }
             messages = agent_generation_messages(
                 state.question,
                 documents,
@@ -270,6 +309,8 @@ class AgenticService:
         def ground(state: GraphState) -> dict[str, Any]:
             if state.answer == NOT_FOUND:
                 return {"grounded": False, "feedback": ["Answer was unsupported or uncited"]}
+            if state.mapping_notes and state.answer.startswith("IPC "):
+                return {"grounded": True, "feedback": []}
             grade = budget.structured(
                 grounding_messages(
                     state.question,

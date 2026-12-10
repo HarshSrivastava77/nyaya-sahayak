@@ -79,6 +79,34 @@ def test_mapping_understands_plain_language_offence_phrasing() -> None:
     assert "Attempt to murder" in query
 
 
+def test_ipc_mapping_answer_is_deterministic_and_grounded(
+    monkeypatch: pytest.MonkeyPatch,
+    baseline_settings: Settings,
+    sample_sources: list[Chunk],
+) -> None:
+    source = sample_sources[0].model_copy(
+        update={"section_no": "109", "section_title": "Attempt to murder"}
+    )
+    monkeypatch.setattr(
+        "nyaya.llm.chat_json",
+        MagicMock(
+            side_effect=[
+                RouteDecision(route="section_lookup"),
+                RelevanceGrade(relevant_ids=[source.id]),
+            ]
+        ),
+    )
+    generation = MagicMock()
+    monkeypatch.setattr("nyaya.llm.chat", generation)
+    result = AgenticService(baseline_settings, lambda _query, _k: [source]).answer(
+        "Which IPC section covers attempt to murder?"
+    )
+    assert result.grounded
+    assert "IPC 307 corresponds to Bharatiya Nyaya Sanhita Section 109" in result.answer
+    assert result.citations[0].section_no == "109"
+    generation.assert_not_called()
+
+
 def test_fallback_route_handles_structured_output_failure() -> None:
     consumer = fallback_route(
         "What direction can the Central Authority issue about a false advertisement?"
