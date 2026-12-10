@@ -13,6 +13,23 @@ class Mapping(DomainModel):
     title: str
 
 
+def _expand_offence_phrasing(question: str) -> str:
+    aliases = (
+        (r"\b(?:trying|tries|tried|attempting|attempted)\s+to\s+kill\b", "attempt to murder"),
+        (
+            r"\b(?:trying|tries|tried|attempting|attempted)\s+to\s+take\s+"
+            r"(?:someone's|a person's)\s+life\b",
+            "attempt to murder",
+        ),
+        (r"\b(?:killing|kills|killed|taking)\s+(?:someone's|a person's)\s+life\b", "murder"),
+        (r"\b(?:fraud|deception|deceit)\b", "cheating"),
+    )
+    expanded = question.casefold()
+    for pattern, replacement in aliases:
+        expanded = re.sub(pattern, replacement, expanded)
+    return expanded
+
+
 def rewrite_query(question: str, path: Path) -> tuple[str, list[str]]:
     patterns = (
         r"\bIPC\s*(?:section\s*)?(\d+[A-Za-z]?)\b",
@@ -25,7 +42,7 @@ def rewrite_query(question: str, path: Path) -> tuple[str, list[str]]:
     with path.open(encoding="utf-8", newline="") as stream:
         mappings = [Mapping.model_validate(row) for row in csv.DictReader(stream)]
     if not sections and re.search(r"\b(?:IPC|Indian Penal Code)\b", question, re.I):
-        lowered = question.casefold()
+        lowered = _expand_offence_phrasing(question)
         stopwords = {"a", "an", "and", "definition", "for", "of", "punishment", "the", "to"}
         title_matches = [
             item

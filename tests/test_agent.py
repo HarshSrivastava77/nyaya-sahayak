@@ -70,6 +70,15 @@ def test_mapping_prefers_attempt_to_murder_over_murder() -> None:
     assert "Attempt to murder" in query
 
 
+def test_mapping_understands_plain_language_offence_phrasing() -> None:
+    query, notes = rewrite_query(
+        "What IPC section applies when someone tries to kill another person",
+        Path("data/ipc_bns_mapping.csv"),
+    )
+    assert any("IPC 307 maps to Bharatiya Nyaya Sanhita Section 109" in note for note in notes)
+    assert "Attempt to murder" in query
+
+
 def test_fallback_route_handles_structured_output_failure() -> None:
     consumer = fallback_route(
         "What direction can the Central Authority issue about a false advertisement?"
