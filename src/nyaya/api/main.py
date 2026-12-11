@@ -25,7 +25,13 @@ from nyaya.cache import AnswerCache
 from nyaya.config import Settings, get_settings
 from nyaya.cost import UnpricedModelError, total_cost_inr
 from nyaya.graph.agent import AgenticService, Progress
-from nyaya.llm import LLMConfigurationError, LLMError, LLMRateLimitError, PromptBudgetExceeded
+from nyaya.llm import (
+    LLMConfigurationError,
+    LLMError,
+    LLMRateLimitError,
+    PromptBudgetExceeded,
+    RequestDeadlineExceeded,
+)
 from nyaya.models import AskRequest, AskResponse, TraceEvent, UsageRecord
 from nyaya.observability import configure_logging
 from nyaya.retrieval.hybrid import IndexNotReadyError
@@ -43,6 +49,8 @@ def api_error(error: Exception) -> HTTPException:
             else None
         )
         return HTTPException(429, "Provider quota reached; retry later", headers=headers)
+    if isinstance(error, RequestDeadlineExceeded):
+        return HTTPException(504, "The request took too long; try again")
     if isinstance(error, PromptBudgetExceeded):
         return HTTPException(413, "Question and complete sources exceed the prompt budget")
     if isinstance(error, (LLMConfigurationError, UnpricedModelError)):
@@ -190,7 +198,13 @@ def create_app(
     ) -> AskResponse:
         validate_mode(payload, mode)
         try:
-            return await run_in_threadpool(process, payload.question, mode)
+            return await asyncio.wait_for(
+                run_in_threadpool(process, payload.question, mode), config.request_timeout_seconds
+            )
+        except TimeoutError:
+            expired = RequestDeadlineExceeded("Request deadline passed")
+            log_failure(expired, mode, "/ask", uuid4().hex)
+            raise api_error(expired) from None
         except SERVICE_ERRORS as error:
             raise api_error(error) from None
 
@@ -207,6 +221,7 @@ def create_app(
             queue: asyncio.Queue[TraceEvent] = asyncio.Queue()
             loop = asyncio.get_running_loop()
             cancelled = Event()
+            deadline = loop.time() + config.request_timeout_seconds
 
             def progress(event: TraceEvent) -> None:
                 if cancelled.is_set():
@@ -221,6 +236,10 @@ def create_app(
                 while not task.done() or not queue.empty():
                     if await request.is_disconnected():
                         return
+                    if loop.time() > deadline:
+                        expired = RequestDeadlineExceeded("Request deadline passed")
+                        log_failure(expired, mode, "/ask/stream", uuid4().hex)
+                        raise expired
                     try:
                         event = await asyncio.wait_for(queue.get(), timeout=0.25)
                         yield StreamEvent(event="progress", progress=event).encode()

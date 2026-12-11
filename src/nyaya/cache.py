@@ -86,7 +86,8 @@ class AnswerCache:
         with self._lock:
             if self._embedder is None:
                 self._embedder = DenseEmbedder(self.settings)
-            return self._embedder.embed([question], query=True)[0]
+            embedder = self._embedder
+        return embedder.embed([question], query=True)[0]
 
     def get(self, question: str) -> AskResponse | None:
         if not self.settings.cache_enabled:

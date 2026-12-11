@@ -29,7 +29,9 @@ class Reranker:
                     threads=self.settings.embed_threads,
                     providers=["CPUExecutionProvider"],
                 )
-            scores = list(self._model.rerank(query, [chunk.text for chunk in chunks]))
+            model = self._model
+        # ONNX Runtime sessions allow concurrent inference, so scoring runs outside the lock.
+        scores = list(model.rerank(query, [chunk.text for chunk in chunks]))
         if len(scores) != len(chunks) or not all(math.isfinite(score) for score in scores):
             raise ValueError("Reranker returned invalid scores")
         ranked = sorted(zip(chunks, scores, strict=True), key=lambda item: item[1], reverse=True)
@@ -51,16 +53,17 @@ class HybridRetriever:
                 self._dense = DenseEmbedder(self.settings)
             if self._sparse is None:
                 self._sparse = SparseEmbedder(self.settings)
-            chunks = hybrid_search(
-                query,
-                max(k, self.settings.top_k_retrieve),
-                client=self.client,
-                dense=self._dense,
-                sparse=self._sparse,
-                settings=self.settings,
-                act=act,
-            )
-            return self.reranker.rank(query, chunks, k)
+            dense, sparse = self._dense, self._sparse
+        chunks = hybrid_search(
+            query,
+            max(k, self.settings.top_k_retrieve),
+            client=self.client,
+            dense=dense,
+            sparse=sparse,
+            settings=self.settings,
+            act=act,
+        )
+        return self.reranker.rank(query, chunks, k)
 
     def close(self) -> None:
         with self._lock:
@@ -77,12 +80,15 @@ class HybridService:
 
         self.settings = settings
         self._retriever: HybridRetriever | None = None
+        self._lock = Lock()
         self._baseline = BaselineService(settings, retriever=self.retrieve)
 
     def retrieve(self, query: str, k: int) -> list[Chunk]:
-        if self._retriever is None:
-            self._retriever = HybridRetriever(self.settings)
-        return self._retriever.retrieve(query, self.settings.top_k_rerank)
+        with self._lock:
+            if self._retriever is None:
+                self._retriever = HybridRetriever(self.settings)
+            retriever = self._retriever
+        return retriever.retrieve(query, self.settings.top_k_rerank)
 
     def answer(self, question: str) -> AskResponse:
         return self._baseline.answer(question).model_copy(update={"route": "hybrid"})

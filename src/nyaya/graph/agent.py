@@ -4,7 +4,7 @@ from collections.abc import Callable
 from contextvars import ContextVar
 from decimal import Decimal
 from threading import Lock
-from time import perf_counter
+from time import monotonic, perf_counter
 from typing import Any, Literal, TypeVar
 
 from langgraph.graph import END, START, StateGraph
@@ -136,6 +136,7 @@ class RequestBudget:
         self.settings = settings
         self.calls = 0
         self.tokens = 0
+        self.deadline = monotonic() + settings.request_timeout_seconds
 
     def reserve(
         self,
@@ -144,6 +145,8 @@ class RequestBudget:
         *,
         prompt_limit: int | None = None,
     ) -> None:
+        if monotonic() > self.deadline:
+            raise llm.RequestDeadlineExceeded("Request deadline passed")
         response_format = None
         if schema is not None:
             response_format = {
@@ -270,9 +273,11 @@ class AgenticService:
     def retrieve(self, query: str, k: int, act: str | None = None) -> list[Chunk]:
         if self._retriever is not None:
             return self._retriever(query, k)
-        if self._hybrid is None:
-            self._hybrid = HybridRetriever(self.settings)
-        return self._hybrid.retrieve(query, k, act=act)
+        with self._lock:
+            if self._hybrid is None:
+                self._hybrid = HybridRetriever(self.settings)
+            hybrid = self._hybrid
+        return hybrid.retrieve(query, k, act=act)
 
     def _build_graph(self) -> Any:
         def route(state: GraphState) -> dict[str, Any]:
@@ -466,7 +471,7 @@ class AgenticService:
         budget = RequestBudget(self.settings)
 
         state = GraphState(question=question)
-        with self._lock, self._tracer.span("ask"), llm.capture_usage() as usage:
+        with self._tracer.span("ask"), llm.capture_usage() as usage:
             token = _REQUEST.set(_Request(budget, progress))
             try:
                 state = GraphState.model_validate(

@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     api_url: str = "http://localhost:8000"
     ui_proxy_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
     api_timeout_seconds: float = Field(default=180, gt=0, le=600)
+    request_timeout_seconds: float = Field(default=120, gt=0, le=600)
     cache_enabled: bool = True
     cache_ttl_seconds: int = Field(default=604800, ge=60, le=604800)
     cache_similarity: float = Field(default=0.95, ge=0.95, le=1)

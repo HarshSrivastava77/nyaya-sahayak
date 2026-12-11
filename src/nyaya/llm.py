@@ -67,6 +67,10 @@ class LLMResponseError(LLMError):
     pass
 
 
+class RequestDeadlineExceeded(LLMError):
+    pass
+
+
 class LLMRateLimitError(LLMError):
     def __init__(self, retry_after: float | None) -> None:
         super().__init__("Provider rate limit reached; wait for the quota reset before retrying")

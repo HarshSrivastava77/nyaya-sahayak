@@ -96,57 +96,52 @@ class BaselineService:
             query = question
         if self.retriever is not None:
             return self.retriever(query, 5)
-        if self._dense is None:
-            self._dense = DenseEmbedder(self.settings)
-        if self._client is None:
-            self._client = get_client(self.settings)
-        return dense_search(
-            query,
-            5,
-            client=self._client,
-            embedder=self._dense,
-            settings=self.settings,
-        )
+        with self._lock:
+            if self._dense is None:
+                self._dense = DenseEmbedder(self.settings)
+            if self._client is None:
+                self._client = get_client(self.settings)
+            dense, client = self._dense, self._client
+        return dense_search(query, 5, client=client, embedder=dense, settings=self.settings)
 
     def answer(self, question: str) -> AskResponse:
         started = perf_counter()
         question = AskRequest(question=question).question
-        with self._lock:
-            retrieved = self._retrieve(question)
-            sources = pack_context(question, retrieved, self.settings)
-            cost = Decimal(0)
-            answer, citations, fixed = NOT_FOUND, [], False
-            if sources:
-                cost_inr(
-                    TokenUsage(prompt_tokens=0, completion_tokens=0),
-                    self.settings.llm_model,
-                    self.settings.model_prices_inr,
-                )
-                text, usage = llm.chat(
-                    generation_messages(question, sources),
-                    settings=self.settings,
-                )
-                cost = cost_inr(usage, self.settings.llm_model, self.settings.model_prices_inr)
-                answer, citations, fixed = validate_answer(text, sources)
-            response = AskResponse(
-                answer=answer,
-                citations=citations,
-                sources=sources,
-                route="baseline",
-                latency_ms=(perf_counter() - started) * 1000,
-                cost_inr=cost,
-                citation_fixed=fixed,
+        retrieved = self._retrieve(question)
+        sources = pack_context(question, retrieved, self.settings)
+        cost = Decimal(0)
+        answer, citations, fixed = NOT_FOUND, [], False
+        if sources:
+            cost_inr(
+                TokenUsage(prompt_tokens=0, completion_tokens=0),
+                self.settings.llm_model,
+                self.settings.model_prices_inr,
             )
-            logger.info(
-                "Baseline answer",
-                extra={
-                    "retrieved": len(retrieved),
-                    "context_sources": len(sources),
-                    "latency_ms": response.latency_ms,
-                    "citation_fixed": fixed,
-                },
+            text, usage = llm.chat(
+                generation_messages(question, sources),
+                settings=self.settings,
             )
-            return response
+            cost = cost_inr(usage, self.settings.llm_model, self.settings.model_prices_inr)
+            answer, citations, fixed = validate_answer(text, sources)
+        response = AskResponse(
+            answer=answer,
+            citations=citations,
+            sources=sources,
+            route="baseline",
+            latency_ms=(perf_counter() - started) * 1000,
+            cost_inr=cost,
+            citation_fixed=fixed,
+        )
+        logger.info(
+            "Baseline answer",
+            extra={
+                "retrieved": len(retrieved),
+                "context_sources": len(sources),
+                "latency_ms": response.latency_ms,
+                "citation_fixed": fixed,
+            },
+        )
+        return response
 
     def close(self) -> None:
         with self._lock:
