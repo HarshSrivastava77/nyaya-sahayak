@@ -276,9 +276,7 @@ class AgenticService:
                 logger.warning("Structured route output failed; using deterministic fallback")
                 decision = fallback_route(state.question)
             fallback = fallback_route(state.question)
-            if decision.route == "out_of_scope" and fallback.route != "out_of_scope":
-                decision = fallback
-            elif decision.route != "out_of_scope" and decision.act is None and fallback.act:
+            if decision.route != "out_of_scope" and decision.act is None and fallback.act:
                 decision = decision.model_copy(update={"act": fallback.act})
             if not decision.normalized_query and fallback.route != "out_of_scope":
                 decision = decision.model_copy(

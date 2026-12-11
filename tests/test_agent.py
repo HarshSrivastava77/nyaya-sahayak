@@ -391,3 +391,22 @@ def test_substantive_ipc_questions_are_left_to_the_generator(
 ) -> None:
     source = sample_sources[0].model_copy(update={"section_no": "103"})
     assert deterministic_mapping_answer(question, [_NOTE], [source]) is None
+
+
+def test_llm_out_of_scope_verdict_is_not_overridden_by_the_keyword_fallback(
+    monkeypatch: pytest.MonkeyPatch,
+    baseline_settings: Settings,
+) -> None:
+    question = "What are the rules for patent infringement?"
+    assert fallback_route(question).route != "out_of_scope"
+    monkeypatch.setattr(
+        "nyaya.llm.chat_json", MagicMock(return_value=RouteDecision(route="out_of_scope"))
+    )
+    generate = MagicMock()
+    monkeypatch.setattr("nyaya.llm.chat", generate)
+    retrieve = MagicMock()
+    result = AgenticService(baseline_settings, retrieve).answer(question)
+    assert result.answer == NOT_FOUND
+    assert [event.node for event in result.trace] == ["route", "refuse"]
+    retrieve.assert_not_called()
+    generate.assert_not_called()
