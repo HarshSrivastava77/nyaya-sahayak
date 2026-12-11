@@ -486,3 +486,36 @@ def test_fallback_keywords_match_whole_words_only(question: str) -> None:
 )
 def test_fallback_still_refuses_whole_word_keywords(question: str) -> None:
     assert fallback_route(question).route == "out_of_scope"
+
+
+def test_mapping_table_is_parsed_once_per_file(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    from nyaya.graph.mapping import Mapping
+
+    table = tmp_path / "mapping.csv"
+    table.write_text(Path("data/ipc_bns_mapping.csv").read_text(encoding="utf-8"), encoding="utf-8")
+    parsed = MagicMock(wraps=Mapping.model_validate)
+    monkeypatch.setattr(Mapping, "model_validate", parsed)
+    rewrite_query("IPC 420", table)
+    first = parsed.call_count
+    rewrite_query("IPC 302", table)
+    assert first > 0
+    assert parsed.call_count == first
+
+
+def test_graph_is_compiled_once_and_reused_across_requests(
+    monkeypatch: pytest.MonkeyPatch, baseline_settings: Settings
+) -> None:
+    from langgraph.graph import StateGraph
+
+    compiled = MagicMock(wraps=StateGraph.compile, autospec=True)
+    monkeypatch.setattr(StateGraph, "compile", lambda self, *a, **k: compiled(self, *a, **k))
+    monkeypatch.setattr(
+        "nyaya.llm.chat_json", MagicMock(return_value=RouteDecision(route="out_of_scope"))
+    )
+    service = AgenticService(baseline_settings, MagicMock())
+    first = service.answer("Weather?")
+    second = service.answer("Weather again?")
+    assert first.answer == second.answer == NOT_FOUND
+    assert compiled.call_count == 1

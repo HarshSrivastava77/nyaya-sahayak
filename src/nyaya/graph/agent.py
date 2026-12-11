@@ -1,6 +1,7 @@
 import logging
 import re
 from collections.abc import Callable
+from contextvars import ContextVar
 from decimal import Decimal
 from threading import Lock
 from time import perf_counter
@@ -236,6 +237,23 @@ def deterministic_mapping_answer(
     return None
 
 
+class _Request:
+    def __init__(self, budget: RequestBudget, progress: Progress | None) -> None:
+        self.budget = budget
+        self.progress = progress
+
+
+_REQUEST: ContextVar[_Request] = ContextVar("agent_request")
+
+
+def _budget() -> RequestBudget:
+    return _REQUEST.get().budget
+
+
+def _current() -> _Request:
+    return _REQUEST.get()
+
+
 class AgenticService:
     def __init__(
         self,
@@ -247,6 +265,7 @@ class AgenticService:
         self._hybrid: HybridRetriever | None = None
         self._lock = Lock()
         self._tracer = Tracer(settings)
+        self._graph = self._build_graph()
 
     def retrieve(self, query: str, k: int, act: str | None = None) -> list[Chunk]:
         if self._retriever is not None:
@@ -255,14 +274,10 @@ class AgenticService:
             self._hybrid = HybridRetriever(self.settings)
         return self._hybrid.retrieve(query, k, act=act)
 
-    def answer(self, question: str, progress: Progress | None = None) -> AskResponse:
-        question = AskRequest(question=question).question
-        started = perf_counter()
-        budget = RequestBudget(self.settings)
-
+    def _build_graph(self) -> Any:
         def route(state: GraphState) -> dict[str, Any]:
             try:
-                decision = budget.structured(routing_messages(state.question), RouteDecision)
+                decision = _budget().structured(routing_messages(state.question), RouteDecision)
             except llm.LLMResponseError:
                 logger.warning("Structured route output failed; using deterministic fallback")
                 decision = fallback_route(state.question)
@@ -302,7 +317,7 @@ class AgenticService:
         def grade(state: GraphState) -> dict[str, Any]:
             if not state.documents:
                 return {"documents": []}
-            result = budget.structured(
+            result = _budget().structured(
                 relevance_messages(state.rewritten_query or state.question, state.documents),
                 RelevanceGrade,
             )
@@ -337,7 +352,7 @@ class AgenticService:
                 state.feedback,
                 state.intent_query or None,
             )
-            budget.reserve(messages)
+            _budget().reserve(messages)
             answer, _ = llm.chat(messages, settings=self.settings)
             text, citations, fixed = clean_citations(answer, documents)
             return {
@@ -355,7 +370,7 @@ class AgenticService:
                 return {"grounded": False, "feedback": ["Answer was unsupported or uncited"]}
             if state.deterministic:
                 return {"grounded": True, "feedback": []}
-            grade = budget.structured(
+            grade = _budget().structured(
                 grounding_messages(
                     state.question,
                     state.answer,
@@ -393,9 +408,10 @@ class AgenticService:
                 event = TraceEvent(
                     node=name,
                     latency_ms=(perf_counter() - begin) * 1000,
-                    calls=budget.calls,
+                    calls=_budget().calls,
                 )
                 updates["trace"] = [*state.trace, event]
+                progress = _current().progress
                 if progress:
                     progress(event)
                 return updates
@@ -442,14 +458,19 @@ class AgenticService:
             ),
         )
         graph.add_edge("refuse", END)
+        return graph.compile()
+
+    def answer(self, question: str, progress: Progress | None = None) -> AskResponse:
+        question = AskRequest(question=question).question
+        started = perf_counter()
+        budget = RequestBudget(self.settings)
+
         state = GraphState(question=question)
         with self._lock, self._tracer.span("ask"), llm.capture_usage() as usage:
+            token = _REQUEST.set(_Request(budget, progress))
             try:
                 state = GraphState.model_validate(
-                    graph.compile().invoke(
-                        state,
-                        config={"recursion_limit": 24},
-                    )
+                    self._graph.invoke(state, config={"recursion_limit": 24})
                 )
             except llm.PromptBudgetExceeded:
                 state = GraphState(
@@ -458,6 +479,8 @@ class AgenticService:
                     answer=BUDGET_EXHAUSTED,
                     trace=[TraceEvent(node="budget_exhausted")],
                 )
+            finally:
+                _REQUEST.reset(token)
             cost = total_cost_inr(usage, self.settings.model_prices_inr)
         return AskResponse(
             answer=state.answer,

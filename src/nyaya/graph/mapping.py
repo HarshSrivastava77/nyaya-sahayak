@@ -1,6 +1,7 @@
 import csv
 import re
 import unicodedata
+from functools import lru_cache
 from pathlib import Path
 
 from nyaya.models import DomainModel
@@ -139,6 +140,16 @@ def _expand_offence_phrasing(question: str) -> str:
     return normalize_legal_query(question)
 
 
+@lru_cache(maxsize=8)
+def _load_mappings(path: str, mtime_ns: int) -> tuple[Mapping, ...]:
+    with Path(path).open(encoding="utf-8", newline="") as stream:
+        return tuple(Mapping.model_validate(row) for row in csv.DictReader(stream))
+
+
+def load_mappings(path: Path) -> tuple[Mapping, ...]:
+    return _load_mappings(str(path), path.stat().st_mtime_ns)
+
+
 def rewrite_query(question: str, path: Path) -> tuple[str, list[str]]:
     patterns = (
         r"\bIPC\s*(?:section\s*)?(\d+[A-Za-z]?)\b",
@@ -148,8 +159,7 @@ def rewrite_query(question: str, path: Path) -> tuple[str, list[str]]:
         match.upper() for pattern in patterns for match in re.findall(pattern, question, re.I)
     }
     notes: list[str] = []
-    with path.open(encoding="utf-8", newline="") as stream:
-        mappings = [Mapping.model_validate(row) for row in csv.DictReader(stream)]
+    mappings = load_mappings(path)
     if not sections and re.search(r"\b(?:IPC|Indian Penal Code)\b", question, re.I):
         lowered = _expand_offence_phrasing(question)
         stopwords = {"a", "an", "and", "definition", "for", "of", "punishment", "the", "to"}

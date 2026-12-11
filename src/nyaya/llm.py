@@ -2,10 +2,11 @@ import json
 import logging
 import math
 from collections.abc import Callable, Iterator, Sequence
-from contextlib import ExitStack, contextmanager
+from contextlib import contextmanager
 from contextvars import ContextVar
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
+from threading import Lock
 from typing import Any, TypeVar, cast
 
 import tiktoken
@@ -24,6 +25,21 @@ _call_reservation: ContextVar[Callable[[], None] | None] = ContextVar(
     "call_reservation",
     default=None,
 )
+
+
+_clients: dict[tuple[Any, str, str, float], OpenAI] = {}
+_clients_lock = Lock()
+
+
+def _client(base_url: str, api_key: str, timeout: float) -> OpenAI:
+    # Keyed by the OpenAI class too, so a patched class never inherits a cached real client.
+    cache_key = (OpenAI, base_url, api_key, timeout)
+    with _clients_lock:
+        if cache_key not in _clients:
+            _clients[cache_key] = OpenAI(
+                api_key=api_key, base_url=base_url, timeout=timeout, max_retries=0
+            )
+        return _clients[cache_key]
 
 
 @contextmanager
@@ -161,55 +177,42 @@ def chat(
         fallback_key = ""
     fallback_pending = False
     try:
-        with ExitStack() as clients:
-            client = clients.enter_context(
-                OpenAI(
-                    api_key=key.get_secret_value(),
-                    base_url=(
-                        "https://api.groq.com/openai/v1" if is_groq else "https://api.openai.com/v1"
+        client = _client(
+            "https://api.groq.com/openai/v1" if is_groq else "https://api.openai.com/v1",
+            key.get_secret_value(),
+            config.llm_timeout_seconds,
+        )
+        attempts = Retrying(
+            stop=stop_after_attempt(config.llm_max_attempts),
+            retry=retry_if_exception(lambda error: fallback_pending or _retryable(error, config)),
+            wait=lambda state: (
+                0
+                if fallback_pending
+                else min(
+                    config.llm_max_retry_wait_seconds,
+                    _wait_seconds(
+                        cast(BaseException, state.outcome.exception()), state.attempt_number
                     ),
-                    timeout=config.llm_timeout_seconds,
-                    max_retries=0,
                 )
-            )
-            attempts = Retrying(
-                stop=stop_after_attempt(config.llm_max_attempts),
-                retry=retry_if_exception(
-                    lambda error: fallback_pending or _retryable(error, config)
-                ),
-                wait=lambda state: (
-                    0
-                    if fallback_pending
-                    else min(
-                        config.llm_max_retry_wait_seconds,
-                        _wait_seconds(
-                            cast(BaseException, state.outcome.exception()), state.attempt_number
-                        ),
+            ),
+            reraise=True,
+        )
+        for attempt in attempts:
+            with attempt:
+                if fallback_pending:
+                    client = _client(
+                        "https://api.groq.com/openai/v1", fallback_key, config.llm_timeout_seconds
                     )
-                ),
-                reraise=True,
-            )
-            for attempt in attempts:
-                with attempt:
-                    if fallback_pending:
-                        client = clients.enter_context(
-                            OpenAI(
-                                api_key=fallback_key,
-                                base_url="https://api.groq.com/openai/v1",
-                                timeout=config.llm_timeout_seconds,
-                                max_retries=0,
-                            )
-                        )
-                        fallback_key = ""
-                        fallback_pending = False
-                        logger.warning("Groq quota reached; using fallback credential")
-                    try:
-                        completion = client.chat.completions.create(**kwargs)
-                    except RateLimitError:
-                        fallback_pending = bool(fallback_key) and (
-                            attempt.retry_state.attempt_number < config.llm_max_attempts
-                        )
-                        raise
+                    fallback_key = ""
+                    fallback_pending = False
+                    logger.warning("Groq quota reached; using fallback credential")
+                try:
+                    completion = client.chat.completions.create(**kwargs)
+                except RateLimitError:
+                    fallback_pending = bool(fallback_key) and (
+                        attempt.retry_state.attempt_number < config.llm_max_attempts
+                    )
+                    raise
     except RateLimitError as error:
         raise LLMRateLimitError(_retry_after(error)) from None
     except APIConnectionError:

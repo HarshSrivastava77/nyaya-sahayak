@@ -20,7 +20,7 @@ def config() -> Settings:
 @pytest.fixture
 def sdk(monkeypatch: pytest.MonkeyPatch) -> Iterator[MagicMock]:
     factory = MagicMock()
-    client = factory.return_value.__enter__.return_value
+    client = factory.return_value
     client.chat.completions.create.return_value = SimpleNamespace(
         usage=SimpleNamespace(prompt_tokens=20, completion_tokens=5),
         choices=[SimpleNamespace(finish_reason="stop", message=SimpleNamespace(content="Hello"))],
@@ -53,7 +53,7 @@ def test_groq_routes_to_correct_endpoint_with_one_sdk_attempt(
     assert sdk.call_args.kwargs["base_url"] == "https://api.groq.com/openai/v1"
     assert sdk.call_args.kwargs["api_key"] == "local-test-value"
     assert sdk.call_args.kwargs["max_retries"] == 0
-    kwargs = sdk.return_value.__enter__.return_value.chat.completions.create.call_args.kwargs
+    kwargs = sdk.return_value.chat.completions.create.call_args.kwargs
     assert kwargs["model"] == "openai/gpt-oss-20b"
     assert kwargs["max_completion_tokens"] == 1024
     assert kwargs["reasoning_effort"] == "low"
@@ -70,7 +70,7 @@ def test_groq_fallback_is_bounded_and_keeps_credentials_separate(
     config: Settings,
 ) -> None:
     config.groq_fallback_api_key = type(config.groq_api_key)("fallback-fixture")
-    client = sdk.return_value.__enter__.return_value
+    client = sdk.return_value
     completion = client.chat.completions.create.return_value
     client.chat.completions.create.side_effect = [provider_error(RateLimitError, 429), completion]
     assert llm.chat([{"role": "user", "content": "Hello"}], settings=config)[0] == "Hello"
@@ -80,7 +80,7 @@ def test_groq_fallback_is_bounded_and_keeps_credentials_separate(
 
 def test_auth_failure_does_not_switch_to_fallback(sdk: MagicMock, config: Settings) -> None:
     config.groq_fallback_api_key = type(config.groq_api_key)("fallback-fixture")
-    client = sdk.return_value.__enter__.return_value
+    client = sdk.return_value
     client.chat.completions.create.side_effect = provider_error(AuthenticationError, 401)
     with pytest.raises(llm.LLMError):
         llm.chat([{"role": "user", "content": "Hello"}], settings=config)
@@ -107,7 +107,7 @@ def test_structured_schema_budget_is_counted(sdk: MagicMock, config: Settings) -
 
 
 def test_auth_failure_is_not_retried_or_exposed(sdk: MagicMock, config: Settings) -> None:
-    create = sdk.return_value.__enter__.return_value.chat.completions.create
+    create = sdk.return_value.chat.completions.create
     create.side_effect = provider_error(AuthenticationError, 401)
     with pytest.raises(llm.LLMError, match="HTTP 401"):
         llm.chat([{"role": "user", "content": "Hi"}], settings=config)
@@ -115,7 +115,7 @@ def test_auth_failure_is_not_retried_or_exposed(sdk: MagicMock, config: Settings
 
 
 def test_short_rate_limit_retries_once(sdk: MagicMock, config: Settings) -> None:
-    create = sdk.return_value.__enter__.return_value.chat.completions.create
+    create = sdk.return_value.chat.completions.create
     create.side_effect = [provider_error(RateLimitError, 429, "0"), create.return_value]
     llm.chat([{"role": "user", "content": "Hi"}], settings=config)
     assert create.call_count == 2
@@ -125,7 +125,7 @@ def test_short_rate_limit_retries_once(sdk: MagicMock, config: Settings) -> None
 def test_long_wait_or_daily_quota_stops_without_retry(
     sdk: MagicMock, config: Settings, code: str | None, delay: str
 ) -> None:
-    create = sdk.return_value.__enter__.return_value.chat.completions.create
+    create = sdk.return_value.chat.completions.create
     create.side_effect = provider_error(RateLimitError, 429, delay, code)
     with pytest.raises(llm.LLMRateLimitError) as caught:
         llm.chat([{"role": "user", "content": "Hi"}], settings=config)
@@ -134,7 +134,7 @@ def test_long_wait_or_daily_quota_stops_without_retry(
 
 
 def test_repeated_rate_limit_has_bounded_attempts(sdk: MagicMock, config: Settings) -> None:
-    create = sdk.return_value.__enter__.return_value.chat.completions.create
+    create = sdk.return_value.chat.completions.create
     create.side_effect = provider_error(RateLimitError, 429, "0")
     with pytest.raises(llm.LLMRateLimitError):
         llm.chat([{"role": "user", "content": "Hi"}], settings=config)
@@ -142,7 +142,7 @@ def test_repeated_rate_limit_has_bounded_attempts(sdk: MagicMock, config: Settin
 
 
 def test_transient_server_failure_retries_once(sdk: MagicMock, config: Settings) -> None:
-    create = sdk.return_value.__enter__.return_value.chat.completions.create
+    create = sdk.return_value.chat.completions.create
     create.side_effect = [provider_error(APIStatusError, 503, "0"), create.return_value]
     llm.chat([{"role": "user", "content": "Hi"}], settings=config)
     assert create.call_count == 2
@@ -150,7 +150,7 @@ def test_transient_server_failure_retries_once(sdk: MagicMock, config: Settings)
 
 def test_connection_failure_has_bounded_attempts(sdk: MagicMock, config: Settings) -> None:
     config.llm_max_retry_wait_seconds = 0
-    create = sdk.return_value.__enter__.return_value.chat.completions.create
+    create = sdk.return_value.chat.completions.create
     create.side_effect = APIConnectionError(request=MagicMock())
     with pytest.raises(llm.LLMError, match="connection failed"):
         llm.chat([{"role": "user", "content": "Hi"}], settings=config)
@@ -162,7 +162,7 @@ class Decision(BaseModel):
 
 
 def test_structured_output_validation_records_usage(sdk: MagicMock, config: Settings) -> None:
-    create = sdk.return_value.__enter__.return_value.chat.completions.create
+    create = sdk.return_value.chat.completions.create
     create.return_value.choices[0].message.content = '{"relevant":true}'
     with llm.capture_usage() as records:
         result = llm.chat_json([{"role": "user", "content": "Classify"}], Decision, settings=config)
@@ -173,7 +173,7 @@ def test_structured_output_validation_records_usage(sdk: MagicMock, config: Sett
 
 
 def test_malformed_json_is_rejected_and_still_accounted(sdk: MagicMock, config: Settings) -> None:
-    create = sdk.return_value.__enter__.return_value.chat.completions.create
+    create = sdk.return_value.chat.completions.create
     create.return_value.choices[0].message.content = '{"wrong_field":1}'
     with llm.capture_usage() as records, pytest.raises(llm.LLMResponseError):
         llm.chat_json([{"role": "user", "content": "Classify"}], Decision, settings=config)
@@ -184,7 +184,7 @@ def test_malformed_json_is_rejected_and_still_accounted(sdk: MagicMock, config: 
 def test_truncated_response_is_rejected_and_still_accounted(
     sdk: MagicMock, config: Settings
 ) -> None:
-    create = sdk.return_value.__enter__.return_value.chat.completions.create
+    create = sdk.return_value.chat.completions.create
     create.return_value.choices[0].finish_reason = "length"
     with llm.capture_usage() as records, pytest.raises(llm.LLMResponseError):
         llm.chat([{"role": "user", "content": "Hi"}], settings=config)
@@ -194,7 +194,13 @@ def test_truncated_response_is_rejected_and_still_accounted(
 def test_structured_provider_parse_failure_is_response_error(
     sdk: MagicMock, config: Settings
 ) -> None:
-    create = sdk.return_value.__enter__.return_value.chat.completions.create
+    create = sdk.return_value.chat.completions.create
     create.side_effect = provider_error(APIStatusError, 400, code="output_parse_failed")
     with pytest.raises(llm.LLMResponseError, match="structured output"):
         llm.chat([{"role": "user", "content": "Classify"}], settings=config)
+
+
+def test_provider_client_is_reused_across_calls(sdk: MagicMock, config: Settings) -> None:
+    for _ in range(2):
+        llm.chat([{"role": "user", "content": "Hi"}], settings=config)
+    assert sdk.call_count == 1
