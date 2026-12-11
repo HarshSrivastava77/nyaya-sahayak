@@ -399,11 +399,7 @@ class AgenticService:
         graph.add_edge(START, "route")
         graph.add_conditional_edges(
             "route",
-            lambda s: (
-                "refuse"
-                if s.route == "out_of_scope"
-                else ("rewrite" if self.settings.max_rewrites else "retrieve")
-            ),
+            lambda s: "refuse" if s.route == "out_of_scope" else "rewrite",
         )
         graph.add_edge("rewrite", "retrieve")
         graph.add_edge("retrieve", "grade")

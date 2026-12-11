@@ -284,3 +284,19 @@ def test_clean_citations_drops_unsupported_subsection_citations_but_keeps_the_an
     assert "Invented Act" not in text
     assert [c.section_no for c in citations] == ["318"]
     assert fixed is True
+
+
+def test_zero_rewrites_still_applies_ipc_mapping_before_retrieval(
+    monkeypatch: pytest.MonkeyPatch,
+    baseline_settings: Settings,
+) -> None:
+    monkeypatch.setattr(
+        "nyaya.llm.chat_json", MagicMock(return_value=RouteDecision(route="section_lookup"))
+    )
+    retrieve = MagicMock(return_value=[])
+    settings = baseline_settings.model_copy(update={"max_rewrites": 0})
+    result = AgenticService(settings, retrieve).answer("IPC 420")
+    assert result.mapping_notes
+    assert "318" in retrieve.call_args.args[0]
+    assert retrieve.call_count == 1
+    assert result.answer == NOT_FOUND
