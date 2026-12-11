@@ -203,10 +203,30 @@ def clean_citations(answer: str, sources: list[Chunk]) -> tuple[str, list[Citati
     return text, citations, fixed or text != answer.strip()
 
 
+_MAPPING_CUE = re.compile(r"\b(?:correspond\w*|counterparts?|equivalents?|replac\w+)\b", re.I)
+_SUBSTANCE_CUE = re.compile(
+    r"\b(?:explain|describe|define|definition|summari[sz]e|punishable|ingredients?)\b"
+    r"|\bwhat (?:is|are) (?:the )?(?:punishment|penalty|penalties)\b"
+    r"|\band\b.*\b(?:punishment|penalty|penalties)\b",
+    re.I,
+)
+_MAPPING_FILLER = re.compile(
+    r"\b(?:ipc|indian penal code|section|of|the|what|is|\d+[a-z]?)\b|[^\w]", re.I
+)
+
+
+def is_pure_mapping_question(question: str) -> bool:
+    if not re.search(r"\b(?:IPC|Indian Penal Code)\b", question, re.I):
+        return False
+    if _SUBSTANCE_CUE.search(question):
+        return False
+    return bool(_MAPPING_CUE.search(question)) or not _MAPPING_FILLER.sub("", question)
+
+
 def deterministic_mapping_answer(
     question: str, mapping_notes: list[str], sources: list[Chunk]
 ) -> str | None:
-    if not re.search(r"\b(?:IPC|Indian Penal Code)\b", question, re.I):
+    if not is_pure_mapping_question(question):
         return None
     for note in mapping_notes:
         match = _MAPPING_NOTE.fullmatch(note)

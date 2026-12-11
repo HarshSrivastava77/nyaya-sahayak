@@ -10,6 +10,7 @@ from nyaya.graph.agent import (
     RelevanceGrade,
     RouteDecision,
     clean_citations,
+    deterministic_mapping_answer,
     fallback_route,
 )
 from nyaya.graph.mapping import normalize_legal_query, rewrite_query
@@ -119,7 +120,7 @@ def test_ipc_mapping_answer_is_deterministic_and_grounded(
     generation = MagicMock()
     monkeypatch.setattr("nyaya.llm.chat", generation)
     result = AgenticService(baseline_settings, lambda _query, _k: [source]).answer(
-        "Explain IPC 307"
+        "Which BNS section corresponds to IPC 307?"
     )
     assert result.grounded
     assert "IPC 307 corresponds to Bharatiya Nyaya Sanhita Section 109" in result.answer
@@ -353,3 +354,40 @@ def test_uncited_draft_is_still_regenerated_with_feedback(
     result = AgenticService(settings, lambda _query, _k: sample_sources).answer("A legal question")
     assert generation.call_count == 2
     assert result.grounded
+
+
+_NOTE = "IPC 302 maps to Bharatiya Nyaya Sanhita Section 103: Punishment for murder"
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Which BNS section corresponds to IPC 302?",
+        "What BNS section corresponds to section 302 IPC?",
+        "Where does IPC 302 appear in the IPC-to-BNS correspondence table?",
+        "IPC 302",
+        "What is IPC 302?",
+    ],
+)
+def test_pure_mapping_questions_get_the_deterministic_answer(
+    question: str, sample_sources: list[Chunk]
+) -> None:
+    source = sample_sources[0].model_copy(update={"section_no": "103"})
+    answer = deterministic_mapping_answer(question, [_NOTE], [source])
+    assert answer is not None
+    assert "IPC 302 corresponds to" in answer
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "What is the punishment under IPC 302?",
+        "Explain IPC 302",
+        "Which BNS section corresponds to IPC 302 and what is its punishment?",
+    ],
+)
+def test_substantive_ipc_questions_are_left_to_the_generator(
+    question: str, sample_sources: list[Chunk]
+) -> None:
+    source = sample_sources[0].model_copy(update={"section_no": "103"})
+    assert deterministic_mapping_answer(question, [_NOTE], [source]) is None
