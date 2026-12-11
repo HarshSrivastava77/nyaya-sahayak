@@ -352,3 +352,19 @@ def test_agentic_answer_latency_excludes_throttle_sleep(
     stored = result.answers[rows[0].id].latency_ms
     assert stored == pytest.approx(25_000, abs=500)
     assert result.attempts[0].latency_ms < 1_000
+
+
+def test_agentic_retrieval_eval_applies_the_routed_act_filter(
+    monkeypatch: pytest.MonkeyPatch, eval_settings: Settings
+) -> None:
+    from nyaya.evaluation.runner import LocalPipeline
+
+    service = MagicMock()
+    monkeypatch.setattr("nyaya.evaluation.runner.get_client", MagicMock())
+    monkeypatch.setattr("nyaya.evaluation.runner.AgenticService", MagicMock(return_value=service))
+    pipeline = LocalPipeline(eval_settings, "agentic")
+    pipeline.retrieve("What can a consumer do about a false advertisement?", 5)
+    pipeline.retrieve("What is the punishment for cheating?", 5)
+    first, second = service.retrieve.call_args_list
+    assert first.args[2] == "Consumer Protection Act"
+    assert second.args[2] is None

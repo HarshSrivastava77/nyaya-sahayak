@@ -28,7 +28,7 @@ from nyaya.evaluation.results import (
     atomic_write,
     digest,
 )
-from nyaya.graph.agent import AgenticService
+from nyaya.graph.agent import AgenticService, fallback_route
 from nyaya.graph.mapping import rewrite_query
 from nyaya.ingest.index import get_client
 from nyaya.models import Chunk, TokenUsage
@@ -63,8 +63,11 @@ class LocalPipeline:
 
     def retrieve(self, question: str, k: int) -> list[Chunk]:
         if self.mode == "agentic":
+            # Production also lets the LLM router name the Act; retrieval eval makes no provider
+            # calls, so only the deterministic router's Act is applied here.
+            act = fallback_route(question).act
             question, _ = rewrite_query(question, self.settings.ipc_mapping_path)
-            return self.service.retrieve(question, k)
+            return self.service.retrieve(question, k, act)
         if self.mode == "hybrid":
             if self.hybrid is None:
                 self.hybrid = HybridRetriever(self.settings)
