@@ -14,7 +14,7 @@ from nyaya.graph.agent import (
     fallback_route,
 )
 from nyaya.graph.mapping import normalize_legal_query, rewrite_query
-from nyaya.graph.prompts import NOT_FOUND
+from nyaya.graph.prompts import BUDGET_EXHAUSTED, NOT_FOUND
 from nyaya.models import Chunk, TokenUsage
 
 
@@ -236,7 +236,10 @@ def test_request_budget_refuses_without_unbounded_calls(
     monkeypatch.setattr("nyaya.llm.chat_json", structured)
     settings = baseline_settings.model_copy(update={"graph_max_calls": 1})
     result = AgenticService(settings, lambda q, k: sample_sources).answer("A legal question")
-    assert result.answer == NOT_FOUND
+    assert result.answer == BUDGET_EXHAUSTED
+    assert result.answer != NOT_FOUND
+    assert result.route == "budget_exhausted"
+    assert not result.grounded and not result.citations and not result.sources
     assert structured.call_count == 1
     assert result.trace[-1].node == "budget_exhausted"
 

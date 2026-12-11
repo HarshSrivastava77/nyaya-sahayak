@@ -16,6 +16,7 @@ from nyaya.config import Settings
 from nyaya.cost import cost_inr, total_cost_inr
 from nyaya.graph.mapping import normalize_legal_query, rewrite_query
 from nyaya.graph.prompts import (
+    BUDGET_EXHAUSTED,
     NOT_FOUND,
     REFUSAL_ANSWERS,
     agent_generation_messages,
@@ -461,7 +462,12 @@ class AgenticService:
                     )
                 )
             except llm.PromptBudgetExceeded:
-                state = GraphState(question=question, trace=[TraceEvent(node="budget_exhausted")])
+                state = GraphState(
+                    question=question,
+                    route="budget_exhausted",
+                    answer=BUDGET_EXHAUSTED,
+                    trace=[TraceEvent(node="budget_exhausted")],
+                )
             cost = total_cost_inr(usage, self.settings.model_prices_inr)
         return AskResponse(
             answer=state.answer,

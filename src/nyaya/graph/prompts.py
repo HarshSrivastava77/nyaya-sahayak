@@ -11,6 +11,10 @@ LEGACY_NOT_FOUND = (
 PREVIOUS_NOT_FOUND = "Out of scope / not found. " + LEGACY_NOT_FOUND
 NOT_FOUND = "Out of scope / not found in the available laws and circulars."
 REFUSAL_ANSWERS = frozenset({NOT_FOUND, PREVIOUS_NOT_FOUND, LEGACY_NOT_FOUND})
+BUDGET_EXHAUSTED = (
+    "This question needed more processing than the per-request limit allows, so no answer "
+    "was produced. Try a narrower question."
+)
 
 
 def cache_equivalence_messages(first: str, second: str) -> list[ChatCompletionMessageParam]:
