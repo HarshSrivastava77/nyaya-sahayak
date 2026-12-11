@@ -237,3 +237,36 @@ def test_request_budget_refuses_without_unbounded_calls(
     assert result.answer == NOT_FOUND
     assert structured.call_count == 1
     assert result.trace[-1].node == "budget_exhausted"
+
+
+def test_model_draft_starting_with_ipc_is_still_grounded_by_the_checker(
+    monkeypatch: pytest.MonkeyPatch,
+    baseline_settings: Settings,
+    sample_sources: list[Chunk],
+) -> None:
+    source = sample_sources[1]
+    structured = MagicMock(
+        side_effect=[
+            RouteDecision(route="section_lookup"),
+            RelevanceGrade(relevant_ids=[source.id]),
+            GroundingGrade(grounded=False, unsupported_claims=["Invented fine"]),
+            GroundingGrade(grounded=False, unsupported_claims=["Invented fine"]),
+        ]
+    )
+    monkeypatch.setattr("nyaya.llm.chat_json", structured)
+    monkeypatch.setattr(
+        "nyaya.llm.chat",
+        MagicMock(
+            return_value=(
+                f"IPC 420 carries an invented fine [Bharatiya Nyaya Sanhita, Section "
+                f"{source.section_no}]",
+                TokenUsage(prompt_tokens=1, completion_tokens=1),
+            )
+        ),
+    )
+    settings = baseline_settings.model_copy(update={"graph_token_budget": 64000})
+    result = AgenticService(settings, lambda _query, _k: [source]).answer("What does IPC 420 say?")
+    assert result.mapping_notes
+    assert not result.grounded
+    assert result.answer == NOT_FOUND
+    assert structured.call_count == 4

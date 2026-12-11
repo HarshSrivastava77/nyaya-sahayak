@@ -130,6 +130,7 @@ class GraphState(DomainModel):
     citations: list[Citation] = Field(default_factory=list)
     grounded: bool = False
     regen: int = 0
+    deterministic: bool = False
     citation_fixed: bool = False
     feedback: list[str] = Field(default_factory=list)
     mapping_notes: list[str] = Field(default_factory=list)
@@ -312,6 +313,7 @@ class AgenticService:
                     "citations": citations,
                     "citation_fixed": state.citation_fixed or fixed,
                     "regen": state.regen + 1,
+                    "deterministic": True,
                 }
             messages = agent_generation_messages(
                 state.question,
@@ -329,12 +331,13 @@ class AgenticService:
                 "citations": citations,
                 "citation_fixed": state.citation_fixed or fixed,
                 "regen": state.regen + 1,
+                "deterministic": False,
             }
 
         def ground(state: GraphState) -> dict[str, Any]:
             if state.answer == NOT_FOUND:
                 return {"grounded": False, "feedback": ["Answer was unsupported or uncited"]}
-            if state.mapping_notes and state.answer.startswith("IPC "):
+            if state.deterministic:
                 return {"grounded": True, "feedback": []}
             grade = budget.structured(
                 grounding_messages(
