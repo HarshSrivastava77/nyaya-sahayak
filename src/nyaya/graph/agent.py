@@ -59,24 +59,14 @@ class GroundingGrade(DomainModel):
     unsupported_claims: list[str] = Field(default_factory=list)
 
 
+_OUT_OF_SCOPE = re.compile(
+    r"\b(?:rbi|bnss|bsa|gst|ipl|weather|income tax|divorce|trademark|medicine|supreme court)\b"
+)
+
+
 def fallback_route(question: str) -> RouteDecision:
     lowered = question.casefold()
-    if any(
-        marker in lowered
-        for marker in (
-            "rbi",
-            "bnss",
-            "bsa",
-            "gst",
-            "ipl",
-            "weather",
-            "income tax",
-            "divorce",
-            "trademark",
-            "medicine",
-            "supreme court",
-        )
-    ):
+    if _OUT_OF_SCOPE.search(lowered):
         return RouteDecision(route="out_of_scope")
     act = None
     if any(

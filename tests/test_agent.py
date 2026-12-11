@@ -467,3 +467,22 @@ def test_retries_are_bounded_and_counted_apart_from_the_initial_rewrite(
     assert retrieve.call_count == 3
     assert result.rewrites == 2
     assert result.answer == NOT_FOUND
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "What is the punishment for multiple offences?",
+        "Is arbitrary arrest an offence?",
+        "Is a subsequent GSTIN dispute covered?",
+    ],
+)
+def test_fallback_keywords_match_whole_words_only(question: str) -> None:
+    assert fallback_route(question).route != "out_of_scope"
+
+
+@pytest.mark.parametrize(
+    "question", ["What are the RBI rules?", "Explain the RBI's circular", "Is GST payable?"]
+)
+def test_fallback_still_refuses_whole_word_keywords(question: str) -> None:
+    assert fallback_route(question).route == "out_of_scope"
