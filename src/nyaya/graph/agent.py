@@ -291,12 +291,13 @@ class AgenticService:
             query, mappings = rewrite_query(state.question, self.settings.ipc_mapping_path)
             if state.intent_query and state.intent_query.casefold() not in query.casefold():
                 query = f"{state.intent_query} {query}"
-            if state.rewrites:
+            retry = bool(state.rewritten_query)
+            if retry:
                 query += " statutory definition conditions punishment subsection"
             return {
                 "rewritten_query": query,
                 "mapping_notes": mappings,
-                "rewrites": state.rewrites + 1,
+                "rewrites": state.rewrites + int(retry),
             }
 
         def retrieve(state: GraphState) -> dict[str, Any]:
@@ -315,9 +316,13 @@ class AgenticService:
                 RelevanceGrade,
             )
             relevant = [doc for doc in state.documents if doc.id in result.relevant_ids]
-            # A judge miss must not erase the retriever's only evidence. Generation and
-            # grounding still validate any answer against these candidate passages.
-            return {"documents": relevant or state.documents}
+            if relevant:
+                return {"documents": relevant}
+            if state.rewrites < self.settings.max_rewrites:
+                return {"documents": []}
+            # After the last retry a judge miss must not erase the retriever's only evidence.
+            # Generation and grounding still validate any answer against these passages.
+            return {"documents": state.documents}
 
         def generate(state: GraphState) -> dict[str, Any]:
             documents = pack_agent_context(state, state.documents, self.settings)

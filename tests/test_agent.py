@@ -206,7 +206,7 @@ def test_rewrite_and_regeneration_are_bounded(
     monkeypatch.setattr("nyaya.llm.chat_json", structured)
     retrieve = MagicMock(return_value=[])
     result = AgenticService(settings, retrieve).answer("A legal question")
-    assert retrieve.call_count == 2
+    assert retrieve.call_count == 3
     assert result.answer == NOT_FOUND
     structured.side_effect = [
         RouteDecision(route="legal_question"),
@@ -410,3 +410,57 @@ def test_llm_out_of_scope_verdict_is_not_overridden_by_the_keyword_fallback(
     assert [event.node for event in result.trace] == ["route", "refuse"]
     retrieve.assert_not_called()
     generate.assert_not_called()
+
+
+def test_grader_finding_nothing_relevant_triggers_a_retry_retrieval(
+    monkeypatch: pytest.MonkeyPatch,
+    baseline_settings: Settings,
+    sample_sources: list[Chunk],
+) -> None:
+    source = sample_sources[0]
+    monkeypatch.setattr(
+        "nyaya.llm.chat_json",
+        MagicMock(
+            side_effect=[
+                RouteDecision(route="legal_question"),
+                RelevanceGrade(relevant_ids=[]),
+                RelevanceGrade(relevant_ids=[source.id]),
+                GroundingGrade(grounded=True),
+            ]
+        ),
+    )
+    usage = TokenUsage(prompt_tokens=1, completion_tokens=1)
+    monkeypatch.setattr(
+        "nyaya.llm.chat",
+        MagicMock(return_value=("Fact [Bharatiya Nyaya Sanhita, Section 318]", usage)),
+    )
+    retrieve = MagicMock(return_value=[source])
+    settings = baseline_settings.model_copy(update={"graph_token_budget": 64000})
+    result = AgenticService(settings, retrieve).answer("A legal question")
+    assert retrieve.call_count == 2
+    assert result.rewrites == 1
+    assert result.grounded
+
+
+def test_retries_are_bounded_and_counted_apart_from_the_initial_rewrite(
+    monkeypatch: pytest.MonkeyPatch,
+    baseline_settings: Settings,
+    sample_sources: list[Chunk],
+) -> None:
+    monkeypatch.setattr(
+        "nyaya.llm.chat_json",
+        MagicMock(
+            side_effect=[
+                RouteDecision(route="legal_question"),
+                *[RelevanceGrade(relevant_ids=[]) for _ in range(3)],
+            ]
+        ),
+    )
+    usage = TokenUsage(prompt_tokens=1, completion_tokens=1)
+    monkeypatch.setattr("nyaya.llm.chat", MagicMock(return_value=(NOT_FOUND, usage)))
+    retrieve = MagicMock(return_value=sample_sources[:1])
+    settings = baseline_settings.model_copy(update={"graph_token_budget": 64000, "max_rewrites": 2})
+    result = AgenticService(settings, retrieve).answer("A legal question")
+    assert retrieve.call_count == 3
+    assert result.rewrites == 2
+    assert result.answer == NOT_FOUND
