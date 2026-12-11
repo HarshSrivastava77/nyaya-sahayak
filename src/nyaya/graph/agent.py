@@ -11,7 +11,7 @@ from openai.types.chat import ChatCompletionMessageParam
 from pydantic import BaseModel, Field
 
 from nyaya import llm
-from nyaya.baseline import validate_answer
+from nyaya.baseline import CITATION, validate_answer
 from nyaya.config import Settings
 from nyaya.cost import cost_inr, total_cost_inr
 from nyaya.graph.mapping import normalize_legal_query, rewrite_query
@@ -193,8 +193,7 @@ class RequestBudget:
 def clean_citations(answer: str, sources: list[Chunk]) -> tuple[str, list[Citation], bool]:
     available = {(source.act.casefold(), source.section_no) for source in sources}
     normalized = answer.translate(str.maketrans({"【": "[", "】": "]"}))
-    pattern = re.compile(r"\[([^\[\]\n]+?),\s*Section\s+(\d+(?:\.\d+)*[A-Za-z]?)\]", re.I)
-    cleaned = pattern.sub(
+    cleaned = CITATION.sub(
         lambda match: match[0] if (match[1].strip().casefold(), match[2]) in available else "",
         normalized,
     )

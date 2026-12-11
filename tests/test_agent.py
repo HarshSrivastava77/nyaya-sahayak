@@ -9,6 +9,7 @@ from nyaya.graph.agent import (
     GroundingGrade,
     RelevanceGrade,
     RouteDecision,
+    clean_citations,
     fallback_route,
 )
 from nyaya.graph.mapping import normalize_legal_query, rewrite_query
@@ -270,3 +271,16 @@ def test_model_draft_starting_with_ipc_is_still_grounded_by_the_checker(
     assert not result.grounded
     assert result.answer == NOT_FOUND
     assert structured.call_count == 4
+
+
+def test_clean_citations_drops_unsupported_subsection_citations_but_keeps_the_answer(
+    sample_sources: list[Chunk],
+) -> None:
+    text, citations, fixed = clean_citations(
+        "Fact [Bharatiya Nyaya Sanhita, Section 318(4)] [Invented Act, Section 9(1)]",
+        sample_sources,
+    )
+    assert text.startswith("Fact [Bharatiya Nyaya Sanhita, Section 318]")
+    assert "Invented Act" not in text
+    assert [c.section_no for c in citations] == ["318"]
+    assert fixed is True

@@ -19,7 +19,9 @@ from nyaya.models import AskRequest, AskResponse, Chunk, Citation, TokenUsage
 from nyaya.retrieval.hybrid import dense_search
 
 logger = logging.getLogger(__name__)
-_CITATION = re.compile(r"\[([^\[\]\n]+?),\s*Section\s+(\d+(?:\.\d+)*[A-Za-z]?)\]", re.IGNORECASE)
+CITATION = re.compile(
+    r"\[([^\[\]\n]+?),\s*Section\s+(\d+(?:\.\d+)*[A-Za-z]?)(?:\(\w+\))*\]", re.IGNORECASE
+)
 _CITATION_LABEL = re.compile(r"\[[^\[\]\n]*\bSection\b[^\[\]\n]*\]", re.IGNORECASE)
 _PROSE_CITATION = re.compile(
     r"(?<!\[)\b(?P<act>Bharatiya Nyaya Sanhita|Consumer Protection Act)\b"
@@ -56,7 +58,7 @@ def validate_answer(answer: str, sources: list[Chunk]) -> tuple[str, list[Citati
     answer = _PROSE_CITATION.sub(canonicalize_prose_citation, answer)
     if answer in REFUSAL_ANSWERS:
         return NOT_FOUND, [], False
-    matches = list(_CITATION.finditer(answer))
+    matches = list(CITATION.finditer(answer))
     if (
         not matches
         or len(_CITATION_LABEL.findall(answer)) != len(matches)
@@ -72,7 +74,7 @@ def validate_answer(answer: str, sources: list[Chunk]) -> tuple[str, list[Citati
             citations.append(citation)
         return f"[{act}, Section {match[2]}]"
 
-    normalized = _CITATION.sub(canonical, answer)
+    normalized = CITATION.sub(canonical, answer)
     return normalized, citations, normalized != original_answer
 
 

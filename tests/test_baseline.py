@@ -199,3 +199,22 @@ def test_unpriced_model_is_detected_before_a_provider_call(
     with pytest.raises(UnpricedModelError):
         BaselineService(baseline_settings, lambda q, k: sample_sources).answer("A question?")
     chat.assert_not_called()
+
+
+@pytest.mark.parametrize("subsection", ["(4)", "(1)(a)"])
+def test_subsection_citations_resolve_to_the_retrieved_section(
+    sample_sources: list[Chunk], subsection: str
+) -> None:
+    answer = f"Cheating is punishable [Bharatiya Nyaya Sanhita, Section 318{subsection}]."
+    text, citations, fixed = validate_answer(answer, sample_sources)
+    assert text == "Cheating is punishable [Bharatiya Nyaya Sanhita, Section 318]."
+    assert [(c.act, c.section_no) for c in citations] == [("Bharatiya Nyaya Sanhita", "318")]
+    assert fixed is True
+
+
+def test_subsection_of_an_unretrieved_section_is_rejected(sample_sources: list[Chunk]) -> None:
+    text, citations, _ = validate_answer(
+        "Claim [Bharatiya Nyaya Sanhita, Section 999(2)].", sample_sources
+    )
+    assert text == NOT_FOUND
+    assert citations == []
