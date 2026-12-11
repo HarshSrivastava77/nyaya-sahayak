@@ -300,3 +300,56 @@ def test_zero_rewrites_still_applies_ipc_mapping_before_retrieval(
     assert "318" in retrieve.call_args.args[0]
     assert retrieve.call_count == 1
     assert result.answer == NOT_FOUND
+
+
+def test_model_not_found_reply_is_final_and_not_regenerated(
+    monkeypatch: pytest.MonkeyPatch,
+    baseline_settings: Settings,
+    sample_sources: list[Chunk],
+) -> None:
+    monkeypatch.setattr(
+        "nyaya.llm.chat_json",
+        MagicMock(
+            side_effect=[
+                RouteDecision(route="legal_question"),
+                RelevanceGrade(relevant_ids=[sample_sources[0].id]),
+            ]
+        ),
+    )
+    usage = TokenUsage(prompt_tokens=1, completion_tokens=1)
+    generation = MagicMock(return_value=(NOT_FOUND, usage))
+    monkeypatch.setattr("nyaya.llm.chat", generation)
+    settings = baseline_settings.model_copy(update={"graph_token_budget": 64000})
+    result = AgenticService(settings, lambda _query, _k: sample_sources).answer("A legal question")
+    assert generation.call_count == 1
+    assert result.answer == NOT_FOUND
+    assert [event.node for event in result.trace][-3:] == ["generate", "ground", "refuse"]
+
+
+def test_uncited_draft_is_still_regenerated_with_feedback(
+    monkeypatch: pytest.MonkeyPatch,
+    baseline_settings: Settings,
+    sample_sources: list[Chunk],
+) -> None:
+    monkeypatch.setattr(
+        "nyaya.llm.chat_json",
+        MagicMock(
+            side_effect=[
+                RouteDecision(route="legal_question"),
+                RelevanceGrade(relevant_ids=[sample_sources[0].id]),
+                GroundingGrade(grounded=True),
+            ]
+        ),
+    )
+    usage = TokenUsage(prompt_tokens=1, completion_tokens=1)
+    generation = MagicMock(
+        side_effect=[
+            ("A claim with no citation", usage),
+            ("A claim [Bharatiya Nyaya Sanhita, Section 318]", usage),
+        ]
+    )
+    monkeypatch.setattr("nyaya.llm.chat", generation)
+    settings = baseline_settings.model_copy(update={"graph_token_budget": 64000})
+    result = AgenticService(settings, lambda _query, _k: sample_sources).answer("A legal question")
+    assert generation.call_count == 2
+    assert result.grounded

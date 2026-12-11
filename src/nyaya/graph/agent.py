@@ -17,6 +17,7 @@ from nyaya.cost import cost_inr, total_cost_inr
 from nyaya.graph.mapping import normalize_legal_query, rewrite_query
 from nyaya.graph.prompts import (
     NOT_FOUND,
+    REFUSAL_ANSWERS,
     agent_generation_messages,
     grounding_messages,
     relevance_messages,
@@ -131,6 +132,7 @@ class GraphState(DomainModel):
     grounded: bool = False
     regen: int = 0
     deterministic: bool = False
+    model_refused: bool = False
     citation_fixed: bool = False
     feedback: list[str] = Field(default_factory=list)
     mapping_notes: list[str] = Field(default_factory=list)
@@ -331,6 +333,7 @@ class AgenticService:
                 "citation_fixed": state.citation_fixed or fixed,
                 "regen": state.regen + 1,
                 "deterministic": False,
+                "model_refused": answer.strip() in REFUSAL_ANSWERS,
             }
 
         def ground(state: GraphState) -> dict[str, Any]:
@@ -415,7 +418,14 @@ class AgenticService:
         )
         graph.add_edge("generate", "ground")
         graph.add_conditional_edges(
-            "ground", lambda s: END if s.grounded else "generate" if s.regen < 2 else "refuse"
+            "ground",
+            lambda s: (
+                END
+                if s.grounded
+                else "generate"
+                if s.regen < 2 and not s.model_refused
+                else "refuse"
+            ),
         )
         graph.add_edge("refuse", END)
         state = GraphState(question=question)
