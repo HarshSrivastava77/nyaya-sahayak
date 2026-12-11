@@ -2,10 +2,12 @@ import asyncio
 import logging
 import math
 import re
+import traceback
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from threading import Event
 from time import perf_counter
+from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -48,6 +50,25 @@ def api_error(error: Exception) -> HTTPException:
     if isinstance(error, LLMError):
         return HTTPException(502, "Answer provider unavailable")
     return HTTPException(503, "Local search unavailable; check services and configuration")
+
+
+def log_failure(error: Exception, mode: str, route: str, request_id: str) -> None:
+    expected = isinstance(error, (LLMRateLimitError, PromptBudgetExceeded))
+    # Frames only: exception messages can echo the user's question.
+    frames = "".join(traceback.format_tb(error.__traceback__))[-4000:]
+    logger.log(
+        logging.WARNING if expected else logging.ERROR,
+        "Request failed",
+        extra={
+            "request_metrics": {
+                "request_id": request_id,
+                "mode": mode,
+                "route": route,
+                "error_type": type(error).__name__,
+                "traceback": frames,
+            }
+        },
+    )
 
 
 def create_app(
@@ -94,10 +115,12 @@ def create_app(
         allow_headers=["Content-Type", "Accept"],
     )
 
-    def process(question: str, mode: Mode, progress: Progress | None = None) -> AskResponse:
+    def process(
+        question: str, mode: Mode, progress: Progress | None = None, route: str = "/ask"
+    ) -> AskResponse:
         started = perf_counter()
         with llm.capture_usage() as usage:
-            return process_captured(question, mode, progress, started, usage)
+            return process_captured(question, mode, progress, started, usage, route, uuid4().hex)
 
     def process_captured(
         question: str,
@@ -105,6 +128,8 @@ def create_app(
         progress: Progress | None,
         started: float,
         usage: list[UsageRecord],
+        route: str,
+        request_id: str,
     ) -> AskResponse:
         answer = None
         try:
@@ -124,11 +149,15 @@ def create_app(
                     update={"cost_inr": total_cost_inr(usage, config.model_prices_inr)}
                 )
             return answer.model_copy(update={"latency_ms": (perf_counter() - started) * 1000})
+        except Exception as error:
+            log_failure(error, mode, route, request_id)
+            raise
         finally:
             logger.info(
                 "Request completed",
                 extra={
                     "request_metrics": {
+                        "request_id": request_id,
                         "mode": mode,
                         "route": answer.route if answer else "error",
                         "rewrites": answer.rewrites if answer else 0,
@@ -184,7 +213,9 @@ def create_app(
                     raise RuntimeError("Request disconnected")
                 loop.call_soon_threadsafe(queue.put_nowait, event)
 
-            task = asyncio.create_task(run_in_threadpool(process, payload.question, mode, progress))
+            task = asyncio.create_task(
+                run_in_threadpool(process, payload.question, mode, progress, "/ask/stream")
+            )
             try:
                 yield StreamEvent(event="start").encode()
                 while not task.done() or not queue.empty():

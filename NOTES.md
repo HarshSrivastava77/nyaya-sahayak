@@ -928,3 +928,4 @@ The optional GROQ_FALLBACK_API_KEY remains documented for a separate Groq
 credential. It is used only after a quota response, within the existing bounded
 attempt budget; credentials are excluded from logs and evaluation identities.
 2026-12-11 | item 7 | A model NOT_FOUND reply was regenerated with misleading feedback, wasting a call | ground edge now refuses when the model itself declined (model_refused flag) | test_model_not_found_reply_is_final_and_not_regenerated
+2026-12-11 | item 9 | API failures were converted to safe HTTP errors but never logged | process_captured now logs request id, mode, endpoint, error type and traceback frames (no message or question text) | test_unexpected_errors_are_logged_without_question_text_or_message

@@ -1,4 +1,5 @@
 import asyncio
+import logging
 from threading import Event
 from unittest.mock import MagicMock
 
@@ -121,3 +122,26 @@ async def test_slow_generation_does_not_block_health() -> None:
         finally:
             release.set()
         assert (await post).status_code == 200
+
+
+@pytest.mark.parametrize("path", ["/ask", "/ask/stream"])
+def test_unexpected_errors_are_logged_without_question_text_or_message(
+    path: str, caplog: pytest.LogCaptureFixture
+) -> None:
+    service = _service()
+    service.answer.side_effect = RuntimeError("leak: My confidential question")
+    with caplog.at_level(logging.WARNING, logger="nyaya.api.main"):
+        with TestClient(_app(Settings(_env_file=None), service)) as client:
+            response = client.post(path, json={"question": "My confidential question"})
+    assert "confidential" not in response.text
+    failures = [r for r in caplog.records if hasattr(r, "request_metrics")]
+    failure = next(r for r in failures if r.request_metrics.get("error_type"))
+    metrics = failure.request_metrics
+    assert failure.levelno == logging.ERROR
+    assert metrics["error_type"] == "RuntimeError"
+    assert metrics["route"] == path
+    assert metrics["mode"] == "agentic"
+    assert len(metrics["request_id"]) >= 8
+    assert "service.answer" in metrics["traceback"] or "process_captured" in metrics["traceback"]
+    assert "confidential" not in caplog.text
+    assert "confidential" not in str(metrics)
