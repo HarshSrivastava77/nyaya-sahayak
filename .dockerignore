@@ -1,5 +1,7 @@
 .git
 .venv
+.venv-local/
+.uv-cache/
 .env
 .env.*
 !.env.example

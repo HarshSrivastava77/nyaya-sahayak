@@ -2,6 +2,8 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
+.venv-local/
+.uv-cache/
 .env
 .env.*
 !.env.example
