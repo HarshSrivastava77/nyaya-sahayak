@@ -312,3 +312,43 @@ def test_percentiles_use_linear_interpolation() -> None:
     assert percentile([], 0.5) is None
     assert percentile([10, 20], 0.5) == 15
     assert percentile([10, 20], 0.95) == 19.5
+
+
+def test_budget_records_time_spent_throttling(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        "nyaya.evaluation.budget.time.monotonic", MagicMock(side_effect=[10, 11, 11])
+    )
+    monkeypatch.setattr("nyaya.evaluation.budget.time.sleep", MagicMock())
+    budget = CallBudget(2, 15)
+    budget.reserve()
+    budget.reserve()
+    assert budget.slept == 14
+
+
+def test_agentic_answer_latency_excludes_throttle_sleep(
+    eval_settings: Settings,
+    tmp_path: Path,
+    sample_sources: list[Chunk],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr("nyaya.evaluation.budget.time.sleep", MagicMock())
+    settings = eval_settings.model_copy(update={"eval_call_interval_seconds": 15})
+    rows = load_gold(ROOT / "eval/gold.jsonl")[:1]
+    result = fresh(settings)
+    result.config = result.config.model_copy(update={"mode": "agentic"})
+    pipeline = MagicMock()
+
+    def agentic_answer(_question: str) -> AskResponse:
+        reserve = llm._call_reservation.get()
+        assert reserve is not None
+        reserve()
+        reserve()
+        return answer(sample_sources).model_copy(update={"latency_ms": 40_000})
+
+    pipeline.service.answer.side_effect = agentic_answer
+    store = ResultStore(tmp_path / "fixture.json")
+    options = dict(limit=None, max_calls=5, cache_dir=tmp_path / "cache")
+    assert run_stage("refusal", result, rows, pipeline, store, settings, **options)
+    stored = result.answers[rows[0].id].latency_ms
+    assert stored == pytest.approx(25_000, abs=500)
+    assert result.attempts[0].latency_ms < 1_000

@@ -10,6 +10,7 @@ class CallBudget:
         self.limit = limit
         self.interval_seconds = interval_seconds
         self.used = 0
+        self.slept = 0.0
         self.last_call: float | None = None
 
     def reserve(self) -> None:
@@ -19,5 +20,6 @@ class CallBudget:
             delay = self.interval_seconds - (time.monotonic() - self.last_call)
             if delay > 0:
                 time.sleep(delay)
+                self.slept += delay
         self.used += 1
         self.last_call = time.monotonic()

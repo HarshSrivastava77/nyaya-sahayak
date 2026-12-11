@@ -179,6 +179,11 @@ def selection(rows: list[GoldItem], stage: Stage, seed: int, limit: int | None) 
     return selected[:limit] if limit is not None else selected
 
 
+def elapsed_ms(started: float, budget: CallBudget, slept_before: float) -> float:
+    """Wall time since `started`, without the pacing sleeps the budget added."""
+    return max(0.0, (perf_counter() - started) * 1000 - (budget.slept - slept_before) * 1000)
+
+
 def safe_error(error: Exception) -> str:
     if isinstance(error, llm.LLMError):
         return f"{type(error).__name__}: {error}"
@@ -223,6 +228,7 @@ def run_stage(
                 if result.config.mode != "agentic":
                     budget.reserve()
                 started = perf_counter()
+                slept_before = budget.slept
                 failure: str | None = None
                 with llm.capture_usage() as usage:
                     try:
@@ -231,7 +237,15 @@ def run_stage(
                             if result.config.mode == "agentic"
                             else nullcontext()
                         ):
-                            result.answers[row.id] = pipeline.service.answer(row.question)
+                            response = pipeline.service.answer(row.question)
+                            result.answers[row.id] = response.model_copy(
+                                update={
+                                    "latency_ms": max(
+                                        0.0,
+                                        response.latency_ms - (budget.slept - slept_before) * 1000,
+                                    )
+                                }
+                            )
                     except Exception as error:
                         failure = safe_error(error)
                         raise
@@ -241,7 +255,7 @@ def run_stage(
                                 item_id=row.id,
                                 stage="answer",
                                 usage=usage,
-                                latency_ms=(perf_counter() - started) * 1000,
+                                latency_ms=elapsed_ms(started, budget, slept_before),
                                 cost_inr=total_cost_inr(usage, settings.model_prices_inr),
                                 error=failure,
                             )
@@ -268,6 +282,7 @@ def run_stage(
                 if name in scores:
                     continue
                 started = perf_counter()
+                slept_before = budget.slept
                 failure = None
                 with llm.capture_usage() as usage:
                     try:
@@ -300,7 +315,7 @@ def run_stage(
                                 stage="ragas",
                                 metric=name,
                                 usage=usage,
-                                latency_ms=(perf_counter() - started) * 1000,
+                                latency_ms=elapsed_ms(started, budget, slept_before),
                                 cost_inr=total_cost_inr(usage, settings.model_prices_inr),
                                 error=failure,
                             )
